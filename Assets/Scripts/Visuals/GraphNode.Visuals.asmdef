@@ -2,6 +2,7 @@
     "name": "GraphNode.Visuals",
     "rootNamespace": "GraphNode.Visuals",
     "references": [
+        "GraphNode.Core",
         "GraphNode.Data",
         "GraphNode.Foundation",
         "UniTask"

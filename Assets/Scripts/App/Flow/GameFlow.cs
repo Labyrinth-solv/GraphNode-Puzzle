@@ -12,6 +12,7 @@ namespace GraphNode.App.Flow
         private readonly ISceneTransition _transition;
 
         public LevelRequest CurrentRequest { get; private set; }
+        public string PendingProduct { get; private set; }
 
         public GameFlow(ISceneTransition transition)
         {
@@ -21,12 +22,21 @@ namespace GraphNode.App.Flow
         public UniTask StartLevelAsync(LevelRequest request, CancellationToken ct)
         {
             CurrentRequest = request ?? throw new ArgumentNullException(nameof(request));
+            PendingProduct = null;
             return _transition.GoToAsync(SceneIds.Gameplay, ct);
         }
 
         public UniTask ReturnHomeAsync(CancellationToken ct)
         {
             CurrentRequest = null;
+            PendingProduct = null;
+            return _transition.GoToAsync(SceneIds.Home, ct);
+        }
+
+        public UniTask SewProductAsync(string productId, CancellationToken ct)
+        {
+            CurrentRequest = null;
+            PendingProduct = productId ?? throw new ArgumentNullException(nameof(productId));
             return _transition.GoToAsync(SceneIds.Home, ct);
         }
     }

@@ -33,6 +33,15 @@ namespace GraphNode.UI.Common
             SetVerticesDirty();
         }
 
+        /// <summary>Nét viền (đơn vị Canvas): dày, vạch, khoảng trống (0 là nét liền).</summary>
+        public void SetLineStyle(float width, float dashLength, float gapLength)
+        {
+            lineWidth = width;
+            dash = Mathf.Max(0.01f, dashLength);
+            gap = Mathf.Max(0f, gapLength);
+            SetVerticesDirty();
+        }
+
         /// <summary>Như trên, kèm màu viền riêng (mảnh vải dùng nét mực đồng tông của chính nó).</summary>
         public void SetShape(IReadOnlyList<Vector2> points, IReadOnlyList<int> triangles, Color fill, Color line)
         {

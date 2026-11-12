@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GraphNode.Gameplay.View
+namespace GraphNode.Visuals.Shapes
 {
     /// <summary>
     /// Dựng nét dày (sợi chỉ, viền nét đứt) thành mesh dải trên cùng một đối tượng Mesh, tái dùng danh sách đệm nên mỗi

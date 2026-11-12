@@ -5,7 +5,7 @@ using GraphNode.Core.Levels;
 using GraphNode.Core.Shapes;
 using UnityEngine;
 
-namespace GraphNode.Gameplay.View
+namespace GraphNode.Visuals.Shapes
 {
     /// <summary>
     /// Viền lời giải của một mảnh (đúng hình miếng vải sau khi cắt), dựng từ dữ liệu level mà không cần phiên chơi:

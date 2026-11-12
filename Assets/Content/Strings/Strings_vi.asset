@@ -21,3 +21,7 @@ MonoBehaviour:
     value: "\u0110\u1ED9 kh\u1EDBp"
   - key: booster.hint
     value: "G\u1EE3i \xFD"
+  - key: sew.done
+    value: "Ho\xE0n th\xE0nh!"
+  - key: sew.next
+    value: "M\xE0n ti\u1EBFp"

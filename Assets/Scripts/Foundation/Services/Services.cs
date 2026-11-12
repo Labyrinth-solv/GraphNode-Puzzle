@@ -70,8 +70,14 @@ namespace GraphNode.Foundation.Services
         /// <summary>Yêu cầu của màn đang chơi; Gameplay đọc lúc dựng phạm vi.</summary>
         LevelRequest CurrentRequest { get; }
 
+        /// <summary>Sản phẩm đã đủ mảnh đang chờ ghép ở Home (tiệm may), hoặc null.</summary>
+        string PendingProduct { get; }
+
         UniTask StartLevelAsync(LevelRequest request, CancellationToken ct);
         UniTask ReturnHomeAsync(CancellationToken ct);
+
+        /// <summary>Đủ mảnh của một sản phẩm: về Home để đặt mảnh lên khung và hoàn thiện.</summary>
+        UniTask SewProductAsync(string productId, CancellationToken ct);
     }
 
     /// <summary>Tên scene dùng chung (khớp Build Settings).</summary>

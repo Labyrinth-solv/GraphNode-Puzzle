@@ -42,4 +42,18 @@ PRODUCTS.forEach((p, pi) => {
   });
 });
 fs.writeFileSync(path.join(root, 'Fabrics', 'web-fabrics.json'), JSON.stringify({ source: 'Prototype/web-demo', fabrics }, null, 2) + '\n');
-console.log('wrote ' + fabrics.length + ' levels and fabrics');
+// sản phẩm: mảnh theo thứ tự chơi, chỗ trên khung (place: góc trên trái khung vải và tỉ lệ, pt bố cục 390 × 844),
+// thứ tự vẽ từ sau ra trước, màu nền sân khấu (STAGE_BG trong game.js)
+const gameJs = fs.readFileSync(path.join(dir, 'game.js'), 'utf8');
+const stage = {};
+const stageBlock = /var STAGE_BG = \{([^}]*)\}/.exec(gameJs);
+if (stageBlock) stageBlock[1].replace(/(\w+):\s*'(#[0-9A-Fa-f]{6})'/g, (m, k, v) => { stage[k] = v; });
+const products = PRODUCTS.map(p => ({
+  id: p.id,
+  pieces: p.levels.map(li => ({ levelId: LEVELS[li].id, origin: [p.place[li][0], p.place[li][1]], scale: p.place[li][2] || 250 })),
+  backToFront: p.order.map(li => LEVELS[li].id),
+  stage: stage[p.id] || '#F0CF83'
+}));
+fs.mkdirSync(path.join(root, 'Products'), { recursive: true });
+fs.writeFileSync(path.join(root, 'Products', 'web-products.json'), JSON.stringify({ source: 'Prototype/web-demo', products }, null, 2) + '\n');
+console.log('wrote ' + fabrics.length + ' levels and fabrics, ' + products.length + ' products');

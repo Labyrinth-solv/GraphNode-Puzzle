@@ -6,7 +6,10 @@
         "GraphNode.Foundation",
         "GraphNode.UI",
         "GraphNode.Visuals",
-        "UniTask"
+        "UniTask",
+        "GraphNode.Core",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

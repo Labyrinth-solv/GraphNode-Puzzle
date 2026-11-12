@@ -10,7 +10,9 @@
         "GraphNode.Foundation",
         "UniTask",
         "GraphNode.Core",
-        "GraphNode.UI"
+        "GraphNode.UI",
+        "GraphNode.Meta",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

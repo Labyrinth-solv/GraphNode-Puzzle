@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GraphNode.Gameplay.View
+namespace GraphNode.Visuals.Shapes
 {
     /// <summary>
     /// Tam giác hóa đa giác đơn (không tự cắt) bằng cắt tai. Dùng một lần lúc vào màn cho hình mẫu, không gọi mỗi khung.

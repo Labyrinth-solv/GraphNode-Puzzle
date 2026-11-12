@@ -11,6 +11,7 @@ using GraphNode.Foundation.Services;
 using GraphNode.Gameplay.Hud;
 using GraphNode.Gameplay.Input;
 using GraphNode.Gameplay.View;
+using GraphNode.Visuals.Shapes;
 using UnityEngine;
 
 namespace GraphNode.Gameplay.Session

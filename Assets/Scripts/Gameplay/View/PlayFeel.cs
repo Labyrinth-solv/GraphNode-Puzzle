@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using GraphNode.Core.Geometry;
 using GraphNode.Core.Session;
+using GraphNode.Visuals.Shapes;
 using UnityEngine;
 
 namespace GraphNode.Gameplay.View

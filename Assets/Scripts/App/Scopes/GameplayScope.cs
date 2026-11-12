@@ -103,8 +103,12 @@ namespace GraphNode.App.Scopes
             Publish(LevelOutcome.Won);
             // chờ theo vòng đời scene này; đổi scene theo token phạm vi App (xem HomeScope.StartLevelAsync)
             await UniTask.Delay(System.TimeSpan.FromSeconds(replayDelaySeconds), cancellationToken: this.GetCancellationTokenOnDestroy());
-            // chưa có Meta chọn màn kế: tạm đi lần lượt theo thứ tự catalog (mảnh kế của sản phẩm, hết sản phẩm sang sản phẩm sau)
-            await _app.Flow.StartLevelAsync(Flow.DevLevelChain.Next(catalog, Request), _app.LifetimeToken);
+            // chưa có Meta chọn màn kế: tạm đi lần lượt theo thứ tự catalog. Còn mảnh của sản phẩm thì sang mảnh kế;
+            // xong mảnh cuối thì về tiệm may để đặt mảnh lên khung và hoàn thiện sản phẩm.
+            var next = Flow.DevLevelChain.Next(catalog, Request);
+            string product = catalog.TryGetEntry(Request.LevelId, out var entry) ? entry.productId : null;
+            if (next.DonePieces.Count == 0 && !string.IsNullOrEmpty(product)) await _app.Flow.SewProductAsync(product, _app.LifetimeToken);
+            else await _app.Flow.StartLevelAsync(next, _app.LifetimeToken);
         }
 
         /// <summary>Thoát giữa màn: vẫn phát LevelResult (bỏ) để Meta trừ booster đã dùng, rồi về Home.</summary>

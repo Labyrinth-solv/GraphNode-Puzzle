@@ -8,8 +8,10 @@
         "GraphNode.Foundation",
         "GraphNode.Services",
         "GraphNode.Gameplay",
+        "GraphNode.Visuals",
         "GraphNode.UI",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "GraphNode.Meta"
     ],
     "includePlatforms": [
         "Editor"

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GraphNode.Visuals.Shapes;
 using UnityEngine;
 
 namespace GraphNode.Gameplay.View
