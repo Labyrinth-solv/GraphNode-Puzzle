@@ -66,9 +66,11 @@ namespace GraphNode.Gameplay.Hud
 
         private void Awake()
         {
-            // Canvas Screen Space - Camera trong prefab không tham chiếu được camera của scene
+            // Canvas Screen Space - Camera trong prefab không tham chiếu được camera của scene. Không xét renderMode:
+            // khi chưa có camera Unity báo renderMode là Overlay, nên điều kiện cũ không bao giờ đúng và HUD chạy như Overlay
+            // (toạ độ ô là pixel màn hình, mảnh bay ra ngoài khung hình)
             var canvas = GetComponentInParent<Canvas>();
-            if (canvas != null && canvas.renderMode == RenderMode.ScreenSpaceCamera && canvas.worldCamera == null) canvas.worldCamera = Camera.main;
+            if (canvas != null && canvas.worldCamera == null) canvas.worldCamera = Camera.main;
             if (hintButton != null) hintButton.onClick.AddListener(() => HintPressed?.Invoke());
         }
 
