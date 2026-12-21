@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "snail_body",
+  "displayName": "Thân ốc",
+  "chapterId": "ch02",
+  "productId": "snail",
+  "slotIndex": 1,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.08,
+        0.82
+      ],
+      "startPos": [
+        0.08,
+        0.82
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.6,
+        0.52
+      ],
+      "startPos": [
+        0.53382,
+        0.327582
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.78,
+        0.16
+      ],
+      "startPos": [
+        0.94,
+        0.306651
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.94,
+        0.42
+      ],
+      "startPos": [
+        0.94,
+        0.532309
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.8,
+        0.68
+      ],
+      "startPos": [
+        0.8,
+        0.68
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.48,
+        0.9
+      ],
+      "startPos": [
+        0.49886,
+        0.699889
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0
+  ],
+  "startBend": [
+    0.0,
+    0.004472,
+    -0.037342,
+    -0.027599,
+    -0.026717,
+    -0.02
+  ],
+  "fabricId": "snail_body",
+  "solBendOverride": {
+    "0": 0.03,
+    "5": -0.02
+  }
+}

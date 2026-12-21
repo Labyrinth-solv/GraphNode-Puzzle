@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cloud_star",
+  "displayName": "Ngôi sao",
+  "chapterId": "ch04",
+  "productId": "cloudpillow",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.11
+      ],
+      "startPos": [
+        0.919552,
+        0.06
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.6264,
+        0.3561
+      ],
+      "startPos": [
+        0.6264,
+        0.3561
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.8994,
+        0.4002
+      ],
+      "startPos": [
+        0.06,
+        0.71747
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.7045,
+        0.5964
+      ],
+      "startPos": [
+        0.7045,
+        0.5964
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.7469,
+        0.8698
+      ],
+      "startPos": [
+        0.191165,
+        0.94
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.5,
+        0.745
+      ],
+      "startPos": [
+        0.5,
+        0.745
+      ]
+    },
+    {
+      "id": 6,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.2531,
+        0.8698
+      ],
+      "startPos": [
+        0.94,
+        0.647949
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.2955,
+        0.5964
+      ],
+      "startPos": [
+        0.2955,
+        0.5964
+      ]
+    },
+    {
+      "id": 8,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.1006,
+        0.4002
+      ],
+      "startPos": [
+        0.643403,
+        0.06
+      ]
+    },
+    {
+      "id": 9,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.3736,
+        0.3561
+      ],
+      "startPos": [
+        0.3736,
+        0.3561
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "innerEdges": [],
+  "bendFree": [],
+  "startBend": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fabricId": "cloud_star"
+}

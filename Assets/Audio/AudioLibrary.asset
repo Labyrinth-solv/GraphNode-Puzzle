@@ -110,6 +110,16 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 48154c456b3807b499bf4734ce2114a8, type: 3}
   - id: pin_snap_last_05
     clip: {fileID: 8300000, guid: 2d82da99335670042b69450f5325766c, type: 3}
+  - id: press_down
+    clip: {fileID: 8300000, guid: 23e849464f896f045a9d50ba3d4cb0ab, type: 3}
+  - id: press_hit
+    clip: {fileID: 8300000, guid: d47841e6e134841438c5f13465eda09a, type: 3}
+  - id: press_reveal
+    clip: {fileID: 8300000, guid: 811bb82b1b975b94a859f14e76ffd611, type: 3}
+  - id: press_steam
+    clip: {fileID: 8300000, guid: 934db75fce5884d42a4be4ff3a7f72b4, type: 3}
+  - id: product_done
+    clip: {fileID: 8300000, guid: 854d63acc38e32f488a57d136b1ad6bb, type: 3}
   - id: ready_pluck
     clip: {fileID: 8300000, guid: 03fc7fcc4bf16314f8221875260c09d2, type: 3}
   - id: rustle_loop

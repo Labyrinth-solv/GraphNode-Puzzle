@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "balloon_envelope",
+  "displayName": "Bóng khí cầu",
+  "chapterId": "ch10",
+  "productId": "balloon",
+  "slotIndex": 0,
+  "difficulty": "hell",
+  "winThreshold": 0.98,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.34,
+        0.09
+      ],
+      "startPos": [
+        0.706488,
+        0.348532
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.66,
+        0.09
+      ],
+      "startPos": [
+        0.668718,
+        0.631491
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.87,
+        0.22
+      ],
+      "startPos": [
+        0.87,
+        0.22
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.93,
+        0.46
+      ],
+      "startPos": [
+        0.138645,
+        0.89748
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.8,
+        0.7
+      ],
+      "startPos": [
+        0.169585,
+        0.631868
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.61,
+        0.92
+      ],
+      "startPos": [
+        0.261561,
+        0.286041
+      ]
+    },
+    {
+      "id": 6,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.39,
+        0.92
+      ],
+      "startPos": [
+        0.39,
+        0.92
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.2,
+        0.7
+      ],
+      "startPos": [
+        0.846343,
+        0.526373
+      ]
+    },
+    {
+      "id": 8,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.07,
+        0.46
+      ],
+      "startPos": [
+        0.471136,
+        0.367911
+      ]
+    },
+    {
+      "id": 9,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.13,
+        0.22
+      ],
+      "startPos": [
+        0.907795,
+        0.731241
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    4,
+    6
+  ],
+  "startBend": [
+    0,
+    -0.021307,
+    -0.022283,
+    -0.014334,
+    0,
+    0,
+    0,
+    -0.014334,
+    -0.022283,
+    -0.021307
+  ],
+  "fabricId": "balloon_envelope",
+  "solBendOverride": {
+    "0": -0.045,
+    "4": 0.03,
+    "6": 0.03
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "stocking_toe",
+  "displayName": "Miếng mũi",
+  "chapterId": "ch07",
+  "productId": "stocking",
+  "slotIndex": 3,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.82,
+        0.14
+      ],
+      "startPos": [
+        0.82,
+        0.14
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.84,
+        0.86
+      ],
+      "startPos": [
+        0.82572,
+        0.437969
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.44,
+        0.86
+      ],
+      "startPos": [
+        0.731476,
+        0.764394
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.14,
+        0.56
+      ],
+      "startPos": [
+        0.06,
+        0.372011
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.4,
+        0.22
+      ],
+      "startPos": [
+        0.285466,
+        0.550889
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    2,
+    3
+  ],
+  "startBend": [
+    0.01,
+    -0.03,
+    0,
+    0,
+    -0.04
+  ],
+  "fabricId": "stocking_toe",
+  "solBendOverride": {
+    "0": 0.01,
+    "1": -0.03,
+    "4": -0.04
+  }
+}

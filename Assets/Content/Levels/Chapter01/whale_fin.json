@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "whale_fin",
+  "displayName": "Vây",
+  "chapterId": "ch06",
+  "productId": "whale",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.1,
+        0.34
+      ],
+      "startPos": [
+        0.1,
+        0.34
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.38,
+        0.12
+      ],
+      "startPos": [
+        0.730317,
+        0.099386
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.76,
+        0.56
+      ],
+      "startPos": [
+        0.662639,
+        0.94
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.82,
+        0.88
+      ],
+      "startPos": [
+        0.94,
+        0.874215
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.44,
+        0.7
+      ],
+      "startPos": [
+        0.523951,
+        0.388447
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    4
+  ],
+  "startBend": [
+    -0.02,
+    0,
+    -0.039545,
+    -0.027707,
+    0
+  ],
+  "fabricId": "whale_fin",
+  "solBendOverride": {
+    "0": -0.02,
+    "1": -0.05,
+    "4": -0.06
+  }
+}

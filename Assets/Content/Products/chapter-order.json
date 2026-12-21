@@ -1,0 +1,132 @@
+{
+  "note": "Thứ tự chương (ch01…) và nguồn của từng sản phẩm. Sinh bởi Tools/ProductsV1/export-unity.js từ Tools/ProductsV1/chapters.js.",
+  "chapters": [
+    {
+      "chapterId": "ch01",
+      "productId": "icecream",
+      "source": "Prototype/web-v2"
+    },
+    {
+      "chapterId": "ch02",
+      "productId": "snail",
+      "source": "Prototype/products-v1"
+    },
+    {
+      "chapterId": "ch03",
+      "productId": "peartote",
+      "source": "Prototype/products-v1"
+    },
+    {
+      "chapterId": "ch04",
+      "productId": "cloudpillow",
+      "source": "Prototype/products-v1"
+    },
+    {
+      "chapterId": "ch05",
+      "productId": "teacozy",
+      "source": "Prototype/products-v1"
+    },
+    {
+      "chapterId": "ch06",
+      "productId": "whale",
+      "source": "Prototype/products-v1"
+    },
+    {
+      "chapterId": "ch07",
+      "productId": "stocking",
+      "source": "Prototype/products-v1"
+    },
+    {
+      "chapterId": "ch08",
+      "productId": "owl",
+      "source": "Prototype/products-v1"
+    },
+    {
+      "chapterId": "ch09",
+      "productId": "catbox",
+      "source": "Prototype/web-v2"
+    },
+    {
+      "chapterId": "ch10",
+      "productId": "balloon",
+      "source": "Prototype/products-hell-v1"
+    }
+  ],
+  "retired": [
+    "cupcake",
+    "duck",
+    "mushroom",
+    "acorn",
+    "sunflower",
+    "bonsai",
+    "strawberry"
+  ],
+  "tierOverrides": [
+    {
+      "levelId": "scoop",
+      "difficulty": "easy",
+      "winThreshold": 0.94,
+      "reason": "Kem là màn hướng dẫn"
+    },
+    {
+      "levelId": "cone",
+      "difficulty": "easy",
+      "winThreshold": 0.94,
+      "reason": "Kem là màn hướng dẫn"
+    },
+    {
+      "levelId": "tote_bag",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "tote_handle",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "tote_pear",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "cloud_body",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "cloud_moon",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "cloud_star",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "cozy_dome",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "cozy_spout",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    },
+    {
+      "levelId": "cozy_bud",
+      "difficulty": "hard",
+      "winThreshold": 0.97,
+      "reason": "đa số màn là hard"
+    }
+  ]
+}

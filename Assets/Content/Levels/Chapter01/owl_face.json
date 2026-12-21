@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "owl_face",
+  "displayName": "Mặt cú",
+  "chapterId": "ch08",
+  "productId": "owl",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.5,
+        0.34
+      ],
+      "startPos": [
+        0.5,
+        0.34
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.24,
+        0.16
+      ],
+      "startPos": [
+        0.321983,
+        0.488893
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.08,
+        0.48
+      ],
+      "startPos": [
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.28,
+        0.8
+      ],
+      "startPos": [
+        0.62842,
+        0.94
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.5,
+        0.66
+      ],
+      "startPos": [
+        0.5,
+        0.66
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.72,
+        0.8
+      ],
+      "startPos": [
+        0.365672,
+        0.94
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.92,
+        0.48
+      ],
+      "startPos": [
+        0.94,
+        0.199975
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.76,
+        0.16
+      ],
+      "startPos": [
+        0.94,
+        0.419904
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    7
+  ],
+  "startBend": [
+    0,
+    0.03969,
+    0.035377,
+    0.02,
+    0.02,
+    0.035377,
+    0.03969,
+    0
+  ],
+  "fabricId": "owl_face",
+  "solBendOverride": {
+    "0": -0.03,
+    "3": 0.02,
+    "4": 0.02,
+    "7": -0.03
+  }
+}

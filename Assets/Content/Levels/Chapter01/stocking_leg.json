@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "stocking_leg",
+  "displayName": "Thân tất",
+  "chapterId": "ch07",
+  "productId": "stocking",
+  "slotIndex": 0,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.36,
+        0.08
+      ],
+      "startPos": [
+        0.36,
+        0.08
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.8,
+        0.08
+      ],
+      "startPos": [
+        0.628093,
+        0.397042
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.8,
+        0.58
+      ],
+      "startPos": [
+        0.94,
+        0.431843
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.7,
+        0.88
+      ],
+      "startPos": [
+        0.94,
+        0.729287
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.3,
+        0.9
+      ],
+      "startPos": [
+        0.632893,
+        0.773949
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.07,
+        0.78
+      ],
+      "startPos": [
+        0.06,
+        0.415746
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.16,
+        0.56
+      ],
+      "startPos": [
+        0.06,
+        0.635807
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.38,
+        0.5
+      ],
+      "startPos": [
+        0.38,
+        0.5
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    2,
+    3
+  ],
+  "startBend": [
+    0,
+    -0.012,
+    0,
+    0,
+    -0.027465,
+    -0.027451,
+    0.013868,
+    -0.01
+  ],
+  "fabricId": "stocking_leg",
+  "solBendOverride": {
+    "1": -0.012,
+    "7": -0.01
+  }
+}

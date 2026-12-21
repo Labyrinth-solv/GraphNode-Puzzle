@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cozy_spout",
+  "displayName": "Vòi ấm",
+  "chapterId": "ch05",
+  "productId": "teacozy",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.86,
+        0.84
+      ],
+      "startPos": [
+        0.86,
+        0.84
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.86,
+        0.46
+      ],
+      "startPos": [
+        0.94,
+        0.128729
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.52,
+        0.4
+      ],
+      "startPos": [
+        0.678159,
+        0.06
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.22,
+        0.12
+      ],
+      "startPos": [
+        0.114889,
+        0.625911
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.1,
+        0.32
+      ],
+      "startPos": [
+        0.06,
+        0.244502
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.38,
+        0.72
+      ],
+      "startPos": [
+        0.38,
+        0.72
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    2,
+    4
+  ],
+  "startBend": [
+    0,
+    0.03,
+    0,
+    0,
+    0,
+    -0.03
+  ],
+  "fabricId": "cozy_spout",
+  "solBendOverride": {
+    "1": 0.03,
+    "2": 0.035,
+    "4": -0.04,
+    "5": -0.03
+  }
+}

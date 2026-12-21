@@ -1,0 +1,247 @@
+{
+  "source": "Prototype/web-v2",
+  "gameHash": "7daafa42f1c0f40c7e2003f588071a7d3a4f30e899a5025fbc80197a2eab2350",
+  "hashes": {
+    "core.js": "a5c0266e261057ce60c64f322078ae839a4dffdc71737cf257928b730ab4db56",
+    "levels.js": "e9afa8bc68a84146c656f934cb1d68d4d6f913c906b052318f44e5f98809ecb9",
+    "startgen.js": "9344b806390ead381eefd088992896aa84f581b57bd9cd0911da84ee77d26a54",
+    "game.js": "7daafa42f1c0f40c7e2003f588071a7d3a4f30e899a5025fbc80197a2eab2350"
+  },
+  "scale": 2,
+  "shared": {
+    "plate": {
+      "name": "press_plate",
+      "rect": [
+        27.5,
+        227.5,
+        335,
+        335
+      ]
+    },
+    "ring": {
+      "name": "press_ring",
+      "rect": [
+        31.5,
+        231,
+        327,
+        328
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "icecream",
+      "top": 245,
+      "bottom": 540,
+      "decor": [
+        {
+          "name": "icecream_decor_0",
+          "at": [
+            195,
+            455
+          ],
+          "global": false,
+          "rect": [
+            127.5,
+            370.5,
+            128,
+            159.5
+          ],
+          "frames": 10,
+          "columns": 4
+        },
+        {
+          "name": "icecream_decor_1",
+          "at": [
+            255,
+            270
+          ],
+          "global": false,
+          "rect": [
+            245.5,
+            211,
+            45,
+            66.5
+          ],
+          "frames": 10,
+          "columns": 4
+        },
+        {
+          "name": "icecream_decor_2",
+          "at": [
+            195,
+            295
+          ],
+          "global": false,
+          "rect": [
+            107,
+            245.5,
+            184.5,
+            146.5
+          ],
+          "frames": 10,
+          "columns": 4
+        },
+        {
+          "name": "icecream_decor_3",
+          "at": [
+            195,
+            300
+          ],
+          "global": false,
+          "rect": [
+            124.5,
+            261,
+            131,
+            103
+          ],
+          "frames": 10,
+          "columns": 4
+        },
+        {
+          "name": "icecream_decor_4",
+          "at": [
+            190,
+            240
+          ],
+          "global": true,
+          "rect": [
+            158,
+            202.5,
+            49,
+            54.5
+          ],
+          "frames": 10,
+          "columns": 4
+        }
+      ],
+      "base": {
+        "name": "icecream_base",
+        "rect": [
+          93.5,
+          242,
+          202.5,
+          302.5
+        ]
+      },
+      "mask": {
+        "name": "icecream_mask",
+        "rect": [
+          96.5,
+          244,
+          196.5,
+          297
+        ]
+      },
+      "background": {
+        "name": "icecream_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "icecream_reference",
+        "rect": [
+          93.5,
+          206,
+          202.5,
+          338.5
+        ]
+      }
+    },
+    {
+      "id": "catbox",
+      "top": 259,
+      "bottom": 532.662,
+      "decor": [
+        {
+          "name": "catbox_decor_0",
+          "at": [
+            199.5,
+            501.06
+          ],
+          "global": false,
+          "rect": [
+            139,
+            469.5,
+            124,
+            56
+          ],
+          "frames": 10,
+          "columns": 4
+        },
+        {
+          "name": "catbox_decor_1",
+          "at": [
+            193.9,
+            408.04
+          ],
+          "global": false,
+          "rect": [
+            96.5,
+            353,
+            197,
+            125
+          ],
+          "frames": 10,
+          "columns": 4
+        },
+        {
+          "name": "catbox_decor_2",
+          "at": [
+            193.8,
+            327.4
+          ],
+          "global": false,
+          "rect": [
+            120,
+            259.5,
+            155,
+            143
+          ],
+          "frames": 10,
+          "columns": 4
+        }
+      ],
+      "base": {
+        "name": "catbox_base",
+        "rect": [
+          92.5,
+          256,
+          205,
+          282.5
+        ]
+      },
+      "mask": {
+        "name": "catbox_mask",
+        "rect": [
+          95.5,
+          258,
+          199,
+          276
+        ]
+      },
+      "background": {
+        "name": "catbox_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "catbox_reference",
+        "rect": [
+          92.5,
+          256,
+          205,
+          282.5
+        ]
+      }
+    }
+  ]
+}

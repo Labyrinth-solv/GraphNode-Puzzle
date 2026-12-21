@@ -1,0 +1,44 @@
+{
+  "source": "Prototype/products-hell-v1",
+  "hashes": {
+    "shapes.json": "5805e5f18b5324864f8395b6d088968981cdbbc183efcbe3e5b5f2efed128cd9"
+  },
+  "products": [
+    {
+      "id": "balloon",
+      "displayName": "Khinh khí cầu chắp vải",
+      "pieces": [
+        {
+          "levelId": "balloon_envelope",
+          "origin": [
+            100,
+            251
+          ],
+          "scale": 190
+        },
+        {
+          "levelId": "balloon_basket",
+          "origin": [
+            153,
+            451
+          ],
+          "scale": 84
+        },
+        {
+          "levelId": "balloon_bunting",
+          "origin": [
+            125,
+            283
+          ],
+          "scale": 140
+        }
+      ],
+      "backToFront": [
+        "balloon_envelope",
+        "balloon_basket",
+        "balloon_bunting"
+      ],
+      "stage": "#E6ECF5"
+    }
+  ]
+}

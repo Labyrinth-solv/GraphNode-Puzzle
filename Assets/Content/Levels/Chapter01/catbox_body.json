@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "catbox_body",
+  "displayName": "Thân mèo",
+  "chapterId": "ch09",
+  "productId": "catbox",
+  "slotIndex": 1,
+  "difficulty": "hell",
+  "winThreshold": 0.98,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.21,
+        0.13
+      ],
+      "startPos": [
+        0.651503,
+        0.296577
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.07
+      ],
+      "startPos": [
+        0.571149,
+        0.831607
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.79,
+        0.13
+      ],
+      "startPos": [
+        0.79,
+        0.13
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.92,
+        0.4
+      ],
+      "startPos": [
+        0.35821,
+        0.519832
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.95,
+        0.71
+      ],
+      "startPos": [
+        0.088381,
+        0.547907
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.82,
+        0.9
+      ],
+      "startPos": [
+        0.864246,
+        0.428636
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.94
+      ],
+      "startPos": [
+        0.206149,
+        0.37606
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.18,
+        0.9
+      ],
+      "startPos": [
+        0.18,
+        0.9
+      ]
+    },
+    {
+      "id": 8,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.06,
+        0.71
+      ],
+      "startPos": [
+        0.101901,
+        0.068408
+      ]
+    },
+    {
+      "id": 9,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.09,
+        0.4
+      ],
+      "startPos": [
+        0.605398,
+        0.497953
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    2,
+    3,
+    5,
+    6,
+    8
+  ],
+  "startBend": [
+    0,
+    -0.022223,
+    0,
+    0,
+    -0.027583,
+    0,
+    0,
+    -0.027506,
+    0,
+    -0.021195
+  ],
+  "fabricId": "catbox_body",
+  "solBendOverride": {
+    "0": -0.029,
+    "2": -0.032,
+    "3": -0.03,
+    "5": -0.032,
+    "6": -0.032,
+    "8": -0.03
+  }
+}

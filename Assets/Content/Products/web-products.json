@@ -1,8 +1,15 @@
 {
-  "source": "Prototype/web-demo",
+  "source": "Prototype/web-v2",
+  "hashes": {
+    "core.js": "a5c0266e261057ce60c64f322078ae839a4dffdc71737cf257928b730ab4db56",
+    "levels.js": "e9afa8bc68a84146c656f934cb1d68d4d6f913c906b052318f44e5f98809ecb9",
+    "startgen.js": "9344b806390ead381eefd088992896aa84f581b57bd9cd0911da84ee77d26a54",
+    "game.js": "7daafa42f1c0f40c7e2003f588071a7d3a4f30e899a5025fbc80197a2eab2350"
+  },
   "products": [
     {
       "id": "icecream",
+      "displayName": "Màn 1",
       "pieces": [
         {
           "levelId": "scoop",
@@ -28,179 +35,40 @@
       "stage": "#D9F0E7"
     },
     {
-      "id": "cupcake",
+      "id": "catbox",
+      "displayName": "Màn 9",
       "pieces": [
         {
-          "levelId": "cupcake_base",
+          "levelId": "catbox_box",
           "origin": [
-            53.2,
-            319.6
+            130.5,
+            401.7
           ],
-          "scale": 280
+          "scale": 138
         },
         {
-          "levelId": "cupcake_frosting",
+          "levelId": "catbox_body",
           "origin": [
-            55,
-            252.4
+            87.9,
+            276.6
           ],
-          "scale": 280
+          "scale": 212
         },
         {
-          "levelId": "cupcake_heart",
+          "levelId": "catbox_head",
           "origin": [
-            172.6,
-            249.6
+            103.8,
+            248.2
           ],
-          "scale": 160
+          "scale": 180
         }
       ],
       "backToFront": [
-        "cupcake_base",
-        "cupcake_frosting",
-        "cupcake_heart"
+        "catbox_box",
+        "catbox_body",
+        "catbox_head"
       ],
-      "stage": "#FCE6EF"
-    },
-    {
-      "id": "duck",
-      "pieces": [
-        {
-          "levelId": "duck_body",
-          "origin": [
-            66.2,
-            300
-          ],
-          "scale": 243
-        },
-        {
-          "levelId": "duck_head",
-          "origin": [
-            127,
-            253.8
-          ],
-          "scale": 196
-        },
-        {
-          "levelId": "duck_waves",
-          "origin": [
-            60,
-            340
-          ],
-          "scale": 270
-        }
-      ],
-      "backToFront": [
-        "duck_body",
-        "duck_head",
-        "duck_waves"
-      ],
-      "stage": "#E1EEF8"
-    },
-    {
-      "id": "mushroom",
-      "pieces": [
-        {
-          "levelId": "mushroom_stem",
-          "origin": [
-            122.3,
-            363
-          ],
-          "scale": 145.4
-        },
-        {
-          "levelId": "mushroom_cap",
-          "origin": [
-            57.2,
-            180.9
-          ],
-          "scale": 275.6
-        },
-        {
-          "levelId": "mushroom_grass",
-          "origin": [
-            96.2,
-            395.4
-          ],
-          "scale": 192.1
-        }
-      ],
-      "backToFront": [
-        "mushroom_stem",
-        "mushroom_cap",
-        "mushroom_grass"
-      ],
-      "stage": "#EFF2E4"
-    },
-    {
-      "id": "acorn",
-      "pieces": [
-        {
-          "levelId": "oak_leaf",
-          "origin": [
-            55.8,
-            261
-          ],
-          "scale": 272.7
-        },
-        {
-          "levelId": "acorn_nut",
-          "origin": [
-            113.4,
-            325.8
-          ],
-          "scale": 208.7
-        },
-        {
-          "levelId": "acorn_cap",
-          "origin": [
-            118.2,
-            263.4
-          ],
-          "scale": 214.3
-        }
-      ],
-      "backToFront": [
-        "oak_leaf",
-        "acorn_nut",
-        "acorn_cap"
-      ],
-      "stage": "#F2E7D5"
-    },
-    {
-      "id": "sunflower",
-      "pieces": [
-        {
-          "levelId": "sunflower_leaves",
-          "origin": [
-            79.3,
-            323
-          ],
-          "scale": 240.7
-        },
-        {
-          "levelId": "sunflower_petals",
-          "origin": [
-            80.6,
-            256.7
-          ],
-          "scale": 232.1
-        },
-        {
-          "levelId": "sunflower_center",
-          "origin": [
-            113.9,
-            289.2
-          ],
-          "scale": 166.7
-        }
-      ],
-      "backToFront": [
-        "sunflower_leaves",
-        "sunflower_petals",
-        "sunflower_center"
-      ],
-      "stage": "#E3EFE4"
+      "stage": "#E4F2F6"
     }
   ]
 }

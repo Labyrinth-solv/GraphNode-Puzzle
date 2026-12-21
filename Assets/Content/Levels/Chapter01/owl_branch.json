@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "owl_branch",
+  "displayName": "Cành cây",
+  "chapterId": "ch08",
+  "productId": "owl",
+  "slotIndex": 0,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.06,
+        0.54
+      ],
+      "startPos": [
+        0.06,
+        0.54
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.34,
+        0.44
+      ],
+      "startPos": [
+        0.06,
+        0.335286
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.56,
+        0.42
+      ],
+      "startPos": [
+        0.587737,
+        0.06
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.72,
+        0.14
+      ],
+      "startPos": [
+        0.939127,
+        0.323837
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.78,
+        0.4
+      ],
+      "startPos": [
+        0.759352,
+        0.670169
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.94,
+        0.54
+      ],
+      "startPos": [
+        0.94,
+        0.839557
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.7,
+        0.62
+      ],
+      "startPos": [
+        0.406825,
+        0.812255
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.46,
+        0.62
+      ],
+      "startPos": [
+        0.706571,
+        0.34944
+      ]
+    },
+    {
+      "id": 8,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.22,
+        0.67
+      ],
+      "startPos": [
+        0.22,
+        0.67
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    2
+  ],
+  "startBend": [
+    0,
+    0.011883,
+    0,
+    0.03,
+    -0.00388,
+    -0.016207,
+    -0.001875,
+    -0.006934,
+    -0.02777
+  ],
+  "fabricId": "owl_branch",
+  "solBendOverride": {
+    "2": 0.03,
+    "3": 0.03
+  }
+}

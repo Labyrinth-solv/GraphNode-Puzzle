@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa68b871be185a4fac72359420e738a, type: 3}
+  m_Name: owl_branch
+  m_EditorClassIdentifier: 
+  id: owl_branch
+  baseColor: {r: 0.6039216, g: 0.45490196, b: 0.34509805, a: 1}
+  light: {r: 0.74509805, g: 0.59607846, b: 0.47058824, a: 1}
+  dark: {r: 0.47843137, g: 0.3372549, b: 0.23529412, a: 1}
+  line: {r: 0.21960784, g: 0.14509805, b: 0.09803922, a: 1}

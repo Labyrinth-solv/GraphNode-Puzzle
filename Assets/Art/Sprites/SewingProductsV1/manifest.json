@@ -1,0 +1,686 @@
+{
+  "source": "Prototype/products-v1",
+  "generatedBy": "Tools/ProductsV1/export-sewing-art.js",
+  "hashes": {
+    "shapes.json": "3a15ea3d04e336e370da417e2199a6859b39dcf1979c628b4a757ab549f00a7b",
+    "design.js": "9c2afe2ee91148511077bab73bfc01c2bcdf61b7dde30f0e283bb85c31adf152"
+  },
+  "scale": 2,
+  "products": [
+    {
+      "id": "cloudpillow",
+      "top": 273.74043139,
+      "bottom": 516.259544,
+      "base": {
+        "name": "cloudpillow_base",
+        "rect": [
+          90,
+          271.5,
+          211,
+          249.5
+        ]
+      },
+      "mask": {
+        "name": "cloudpillow_mask",
+        "rect": [
+          91.5,
+          272.5,
+          207,
+          245
+        ]
+      },
+      "background": {
+        "name": "cloudpillow_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "cloudpillow_reference",
+        "rect": [
+          90,
+          271.5,
+          211,
+          249.5
+        ]
+      },
+      "decor": [
+        {
+          "name": "cloudpillow_decor_0",
+          "rect": [
+            109.5,
+            467,
+            168,
+            40
+          ],
+          "at": [
+            193.25,
+            486.75
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "cloud_body"
+        },
+        {
+          "name": "cloudpillow_decor_1",
+          "rect": [
+            234,
+            310.5,
+            23,
+            22
+          ],
+          "at": [
+            245.25,
+            321.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "cloud_moon"
+        },
+        {
+          "name": "cloudpillow_decor_2",
+          "rect": [
+            118.5,
+            327.5,
+            20,
+            14
+          ],
+          "at": [
+            128.5,
+            334.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "cloud_star"
+        }
+      ]
+    },
+    {
+      "id": "teacozy",
+      "top": 280.4004,
+      "bottom": 477,
+      "base": {
+        "name": "teacozy_base",
+        "rect": [
+          62,
+          278.5,
+          239,
+          203
+        ]
+      },
+      "mask": {
+        "name": "teacozy_mask",
+        "rect": [
+          63,
+          279,
+          235.5,
+          199
+        ]
+      },
+      "background": {
+        "name": "teacozy_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "teacozy_reference",
+        "rect": [
+          62,
+          278.5,
+          239,
+          203
+        ]
+      },
+      "decor": [
+        {
+          "name": "teacozy_decor_0",
+          "rect": [
+            82.5,
+            398.5,
+            40,
+            32
+          ],
+          "at": [
+            103,
+            414.5
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "cozy_spout"
+        },
+        {
+          "name": "teacozy_decor_1",
+          "rect": [
+            115.5,
+            345,
+            183,
+            133
+          ],
+          "at": [
+            207,
+            414.5
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "cozy_dome"
+        },
+        {
+          "name": "teacozy_decor_2",
+          "rect": [
+            194,
+            294.5,
+            26,
+            27
+          ],
+          "at": [
+            207,
+            307.5
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "cozy_bud"
+        }
+      ]
+    },
+    {
+      "id": "peartote",
+      "top": 256.82705849999996,
+      "bottom": 533.1729624,
+      "base": {
+        "name": "peartote_base",
+        "rect": [
+          103,
+          254.5,
+          185,
+          283.5
+        ]
+      },
+      "mask": {
+        "name": "peartote_mask",
+        "rect": [
+          104.5,
+          255.5,
+          181,
+          279
+        ]
+      },
+      "background": {
+        "name": "peartote_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "peartote_reference",
+        "rect": [
+          103,
+          254.5,
+          185,
+          283.5
+        ]
+      },
+      "decor": [
+        {
+          "name": "peartote_decor_0",
+          "rect": [
+            153,
+            274,
+            84,
+            85
+          ],
+          "at": [
+            195,
+            318.5
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "tote_handle"
+        },
+        {
+          "name": "peartote_decor_1",
+          "rect": [
+            105.5,
+            358,
+            180,
+            115
+          ],
+          "at": [
+            195.5,
+            412.75
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "tote_bag"
+        },
+        {
+          "name": "peartote_decor_2",
+          "rect": [
+            167.5,
+            368.5,
+            70,
+            111
+          ],
+          "at": [
+            202.75,
+            424
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "tote_pear"
+        }
+      ]
+    },
+    {
+      "id": "snail",
+      "top": 252.88626,
+      "bottom": 537.1137466800001,
+      "base": {
+        "name": "snail_base",
+        "rect": [
+          72,
+          250.5,
+          246.5,
+          291.5
+        ]
+      },
+      "mask": {
+        "name": "snail_mask",
+        "rect": [
+          74,
+          251.5,
+          242,
+          287
+        ]
+      },
+      "background": {
+        "name": "snail_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "snail_reference",
+        "rect": [
+          72,
+          221,
+          246.5,
+          321
+        ]
+      },
+      "decor": [
+        {
+          "name": "snail_decor_0",
+          "rect": [
+            74,
+            401.5,
+            242,
+            110
+          ],
+          "at": [
+            192.25,
+            456
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "snail_leaf"
+        },
+        {
+          "name": "snail_decor_1",
+          "rect": [
+            227,
+            215.5,
+            75,
+            122
+          ],
+          "at": [
+            264.5,
+            276.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "snail_body"
+        },
+        {
+          "name": "snail_decor_2",
+          "rect": [
+            118,
+            262.5,
+            86,
+            84
+          ],
+          "at": [
+            161,
+            304.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "snail_shell"
+        }
+      ]
+    },
+    {
+      "id": "stocking",
+      "top": 304.2,
+      "bottom": 504.91200000000003,
+      "base": {
+        "name": "stocking_base",
+        "rect": [
+          97.5,
+          301,
+          205,
+          208.5
+        ]
+      },
+      "mask": {
+        "name": "stocking_mask",
+        "rect": [
+          99.5,
+          303,
+          200.5,
+          203
+        ]
+      },
+      "background": {
+        "name": "stocking_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "stocking_reference",
+        "rect": [
+          97.5,
+          254.5,
+          205,
+          255
+        ]
+      },
+      "decor": [
+        {
+          "name": "stocking_decor_0",
+          "rect": [
+            177,
+            375.5,
+            67,
+            77
+          ],
+          "at": [
+            212,
+            414.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "stocking_leg"
+        },
+        {
+          "name": "stocking_decor_1",
+          "rect": [
+            217,
+            435.5,
+            48,
+            48
+          ],
+          "at": [
+            241,
+            459.5
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "stocking_heel"
+        },
+        {
+          "name": "stocking_decor_2",
+          "rect": [
+            159.5,
+            426.5,
+            6,
+            60
+          ],
+          "at": [
+            162.5,
+            456
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "stocking_toe"
+        },
+        {
+          "name": "stocking_decor_3",
+          "rect": [
+            165.5,
+            249,
+            127,
+            121
+          ],
+          "at": [
+            229,
+            309.5
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "stocking_cuff"
+        }
+      ]
+    },
+    {
+      "id": "whale",
+      "top": 301.409734,
+      "bottom": 488.5902852500001,
+      "base": {
+        "name": "whale_base",
+        "rect": [
+          56,
+          298.5,
+          278.5,
+          195
+        ]
+      },
+      "mask": {
+        "name": "whale_mask",
+        "rect": [
+          57.5,
+          300.5,
+          274.5,
+          189.5
+        ]
+      },
+      "background": {
+        "name": "whale_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "whale_reference",
+        "rect": [
+          56,
+          245,
+          278.5,
+          248.5
+        ]
+      },
+      "decor": [
+        {
+          "name": "whale_decor_0",
+          "rect": [
+            66,
+            236,
+            137,
+            203
+          ],
+          "at": [
+            135,
+            337.5
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "whale_body"
+        },
+        {
+          "name": "whale_decor_1",
+          "rect": [
+            94.5,
+            420.5,
+            108,
+            54
+          ],
+          "at": [
+            150.75,
+            447
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "whale_belly"
+        },
+        {
+          "name": "whale_decor_2",
+          "rect": [
+            195.5,
+            389.5,
+            55,
+            58
+          ],
+          "at": [
+            222.75,
+            418.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "whale_fin"
+        }
+      ]
+    },
+    {
+      "id": "owl",
+      "top": 291.50744972,
+      "bottom": 498.4925416,
+      "base": {
+        "name": "owl_base",
+        "rect": [
+          59,
+          288.5,
+          273,
+          214.5
+        ]
+      },
+      "mask": {
+        "name": "owl_mask",
+        "rect": [
+          60.5,
+          290.5,
+          269,
+          209
+        ]
+      },
+      "background": {
+        "name": "owl_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "owl_reference",
+        "rect": [
+          59,
+          288.5,
+          277,
+          214.5
+        ]
+      },
+      "decor": [
+        {
+          "name": "owl_decor_0",
+          "rect": [
+            60.5,
+            304,
+            289,
+            173
+          ],
+          "at": [
+            201.25,
+            392.75
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "owl_branch"
+        },
+        {
+          "name": "owl_decor_1",
+          "rect": [
+            143,
+            398,
+            105,
+            32
+          ],
+          "at": [
+            195.25,
+            413.75
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "owl_body"
+        },
+        {
+          "name": "owl_decor_2",
+          "rect": [
+            146.5,
+            324,
+            98,
+            49
+          ],
+          "at": [
+            195.25,
+            349.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "owl_face"
+        }
+      ]
+    }
+  ]
+}

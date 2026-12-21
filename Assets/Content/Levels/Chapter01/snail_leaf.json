@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "snail_leaf",
+  "displayName": "Lá cải",
+  "chapterId": "ch02",
+  "productId": "snail",
+  "slotIndex": 0,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.08,
+        0.58
+      ],
+      "startPos": [
+        0.08,
+        0.58
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.3,
+        0.3
+      ],
+      "startPos": [
+        0.06,
+        0.24171
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.64,
+        0.26
+      ],
+      "startPos": [
+        0.3909,
+        0.06
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.92,
+        0.48
+      ],
+      "startPos": [
+        0.92,
+        0.48
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.64,
+        0.76
+      ],
+      "startPos": [
+        0.857711,
+        0.94
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.3,
+        0.8
+      ],
+      "startPos": [
+        0.56756,
+        0.681445
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    4
+  ],
+  "startBend": [
+    -0.04,
+    0.0,
+    -0.04,
+    -0.04,
+    0.0,
+    -0.04
+  ],
+  "fabricId": "snail_leaf",
+  "solBendOverride": {
+    "0": -0.04,
+    "2": -0.04,
+    "3": -0.04,
+    "5": -0.04
+  }
+}

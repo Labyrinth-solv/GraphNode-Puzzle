@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cozy_dome",
+  "displayName": "Vỏ ủ",
+  "chapterId": "ch05",
+  "productId": "teacozy",
+  "slotIndex": 0,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.08,
+        0.86
+      ],
+      "startPos": [
+        0.08,
+        0.86
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.1,
+        0.48
+      ],
+      "startPos": [
+        0.06,
+        0.547789
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.12
+      ],
+      "startPos": [
+        0.441495,
+        0.06
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.9,
+        0.48
+      ],
+      "startPos": [
+        0.56783,
+        0.618168
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.92,
+        0.86
+      ],
+      "startPos": [
+        0.94,
+        0.374989
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    2
+  ],
+  "startBend": [
+    -0.03,
+    0,
+    0,
+    -0.03,
+    0
+  ],
+  "fabricId": "cozy_dome",
+  "solBendOverride": {
+    "0": -0.03,
+    "1": -0.085,
+    "2": -0.085,
+    "3": -0.03
+  }
+}

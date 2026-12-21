@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "owl_body",
+  "displayName": "Thân cú",
+  "chapterId": "ch08",
+  "productId": "owl",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.18,
+        0.1
+      ],
+      "startPos": [
+        0.18,
+        0.1
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.22
+      ],
+      "startPos": [
+        0.724741,
+        0.531233
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.82,
+        0.1
+      ],
+      "startPos": [
+        0.82,
+        0.1
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.88,
+        0.52
+      ],
+      "startPos": [
+        0.669601,
+        0.24599
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.7,
+        0.88
+      ],
+      "startPos": [
+        0.438289,
+        0.640841
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.3,
+        0.88
+      ],
+      "startPos": [
+        0.347579,
+        0.94
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.12,
+        0.52
+      ],
+      "startPos": [
+        0.390508,
+        0.196933
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    1,
+    4
+  ],
+  "startBend": [
+    0,
+    0,
+    -0.04,
+    -0.037454,
+    0,
+    -0.037454,
+    -0.04
+  ],
+  "fabricId": "owl_body",
+  "solBendOverride": {
+    "0": 0.02,
+    "1": 0.02,
+    "2": -0.04,
+    "6": -0.04
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "source": "Prototype/products-v1",
+  "hashes": {
+    "shapes.json": "3a15ea3d04e336e370da417e2199a6859b39dcf1979c628b4a757ab549f00a7b"
+  },
+  "fabrics": [
+    {
+      "id": "cloud_body",
+      "base": "#F4F6FB",
+      "light": "#FFFFFF",
+      "dark": "#C9D3E6",
+      "line": "#4D566E"
+    },
+    {
+      "id": "cloud_moon",
+      "base": "#F2C14E",
+      "light": "#FFE08A",
+      "dark": "#D39A22",
+      "line": "#644510"
+    },
+    {
+      "id": "cloud_star",
+      "base": "#F7D46B",
+      "light": "#FFEBA6",
+      "dark": "#D9A932",
+      "line": "#644B15"
+    },
+    {
+      "id": "cozy_dome",
+      "base": "#D97B6C",
+      "light": "#F2A597",
+      "dark": "#B5584A",
+      "line": "#592822"
+    },
+    {
+      "id": "cozy_spout",
+      "base": "#8FB3C4",
+      "light": "#BAD5E2",
+      "dark": "#6A93A6",
+      "line": "#2E4551"
+    },
+    {
+      "id": "cozy_bud",
+      "base": "#E9C46A",
+      "light": "#FFE19A",
+      "dark": "#C99B32",
+      "line": "#5B4212"
+    },
+    {
+      "id": "tote_bag",
+      "base": "#E8D8B8",
+      "light": "#F7EDD6",
+      "dark": "#CDB78E",
+      "line": "#59462D"
+    },
+    {
+      "id": "tote_handle",
+      "base": "#9DB8C9",
+      "light": "#C5D7E2",
+      "dark": "#7596AB",
+      "line": "#2E3E4B"
+    },
+    {
+      "id": "tote_pear",
+      "base": "#A9C46A",
+      "light": "#CFE39A",
+      "dark": "#83A046",
+      "line": "#38461C"
+    },
+    {
+      "id": "snail_leaf",
+      "base": "#8DBA7B",
+      "light": "#B8D9A6",
+      "dark": "#6A9858",
+      "line": "#2C4223"
+    },
+    {
+      "id": "snail_body",
+      "base": "#F0C9A0",
+      "light": "#FFE6C9",
+      "dark": "#D4A574",
+      "line": "#5B3B22"
+    },
+    {
+      "id": "snail_shell",
+      "base": "#C98B6B",
+      "light": "#E8B395",
+      "dark": "#A56A4C",
+      "line": "#4D2B1C"
+    },
+    {
+      "id": "stocking_leg",
+      "base": "#C8524A",
+      "light": "#E7827A",
+      "dark": "#A03A33",
+      "line": "#4D1A18"
+    },
+    {
+      "id": "stocking_cuff",
+      "base": "#F5EEDF",
+      "light": "#FFFFFF",
+      "dark": "#DDD2BB",
+      "line": "#5B5044"
+    },
+    {
+      "id": "stocking_heel",
+      "base": "#A9C1A0",
+      "light": "#CBDDC3",
+      "dark": "#82A57C",
+      "line": "#2D3F28"
+    },
+    {
+      "id": "stocking_toe",
+      "base": "#A9C1A0",
+      "light": "#CBDDC3",
+      "dark": "#82A57C",
+      "line": "#2D3F28"
+    },
+    {
+      "id": "whale_body",
+      "base": "#6F9DB5",
+      "light": "#9DC2D4",
+      "dark": "#4F7E97",
+      "line": "#223746"
+    },
+    {
+      "id": "whale_belly",
+      "base": "#F3EADB",
+      "light": "#FFFFFF",
+      "dark": "#D8CBB4",
+      "line": "#4F453A"
+    },
+    {
+      "id": "whale_fin",
+      "base": "#5C8AA3",
+      "light": "#8DB4C8",
+      "dark": "#3F6C85",
+      "line": "#1E303D"
+    },
+    {
+      "id": "owl_branch",
+      "base": "#9A7458",
+      "light": "#BE9878",
+      "dark": "#7A563C",
+      "line": "#382519"
+    },
+    {
+      "id": "owl_body",
+      "base": "#C99A6B",
+      "light": "#E6BF95",
+      "dark": "#A77850",
+      "line": "#4A301D"
+    },
+    {
+      "id": "owl_face",
+      "base": "#F3E3C6",
+      "light": "#FFF6E6",
+      "dark": "#D9C29C",
+      "line": "#4F3F29"
+    }
+  ]
+}

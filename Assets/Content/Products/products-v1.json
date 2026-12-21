@@ -1,0 +1,269 @@
+{
+  "source": "Prototype/products-v1",
+  "hashes": {
+    "shapes.json": "3a15ea3d04e336e370da417e2199a6859b39dcf1979c628b4a757ab549f00a7b"
+  },
+  "products": [
+    {
+      "id": "cloudpillow",
+      "displayName": "Gối mây ngủ ngon",
+      "pieces": [
+        {
+          "levelId": "cloud_body",
+          "origin": [
+            82.8817,
+            345.8908
+          ],
+          "scale": 224.1694
+        },
+        {
+          "levelId": "cloud_moon",
+          "origin": [
+            210.7283,
+            267.0812
+          ],
+          "scale": 98.0741
+        },
+        {
+          "levelId": "cloud_star",
+          "origin": [
+            95.1409,
+            296.8537
+          ],
+          "scale": 66.5503
+        }
+      ],
+      "backToFront": [
+        "cloud_body",
+        "cloud_moon",
+        "cloud_star"
+      ],
+      "stage": "#E6ECF5"
+    },
+    {
+      "id": "teacozy",
+      "displayName": "Áo ủ ấm trà",
+      "pieces": [
+        {
+          "levelId": "cozy_dome",
+          "origin": [
+            107,
+            305
+          ],
+          "scale": 200
+        },
+        {
+          "levelId": "cozy_spout",
+          "origin": [
+            53,
+            373
+          ],
+          "scale": 112
+        },
+        {
+          "levelId": "cozy_bud",
+          "origin": [
+            168,
+            267
+          ],
+          "scale": 78
+        }
+      ],
+      "backToFront": [
+        "cozy_spout",
+        "cozy_dome",
+        "cozy_bud"
+      ],
+      "stage": "#F1E8DA"
+    },
+    {
+      "id": "peartote",
+      "displayName": "Túi tote quả lê",
+      "pieces": [
+        {
+          "levelId": "tote_bag",
+          "origin": [
+            84.0096,
+            332.7243
+          ],
+          "scale": 221.9808
+        },
+        {
+          "levelId": "tote_handle",
+          "origin": [
+            124.3697,
+            245.95
+          ],
+          "scale": 141.2605
+        },
+        {
+          "levelId": "tote_pear",
+          "origin": [
+            136.4778,
+            383.1745
+          ],
+          "scale": 117.0444
+        }
+      ],
+      "backToFront": [
+        "tote_handle",
+        "tote_bag",
+        "tote_pear"
+      ],
+      "stage": "#ECEFE2"
+    },
+    {
+      "id": "snail",
+      "displayName": "Ốc sên len",
+      "pieces": [
+        {
+          "levelId": "snail_leaf",
+          "origin": [
+            52.4505,
+            304.815
+          ],
+          "scale": 285.0991
+        },
+        {
+          "levelId": "snail_body",
+          "origin": [
+            87.0696,
+            227.431
+          ],
+          "scale": 213.8243
+        },
+        {
+          "levelId": "snail_shell",
+          "origin": [
+            85.0332,
+            237.6131
+          ],
+          "scale": 152.7316
+        }
+      ],
+      "backToFront": [
+        "snail_leaf",
+        "snail_body",
+        "snail_shell"
+      ],
+      "stage": "#E9F0E1"
+    },
+    {
+      "id": "stocking",
+      "displayName": "Tất Noel",
+      "pieces": [
+        {
+          "levelId": "stocking_leg",
+          "origin": [
+            85,
+            285
+          ],
+          "scale": 240
+        },
+        {
+          "levelId": "stocking_cuff",
+          "origin": [
+            159,
+            267
+          ],
+          "scale": 144
+        },
+        {
+          "levelId": "stocking_heel",
+          "origin": [
+            197.8,
+            419.4
+          ],
+          "scale": 76.8
+        },
+        {
+          "levelId": "stocking_toe",
+          "origin": [
+            99.4,
+            412.2
+          ],
+          "scale": 86.4
+        }
+      ],
+      "backToFront": [
+        "stocking_leg",
+        "stocking_heel",
+        "stocking_toe",
+        "stocking_cuff"
+      ],
+      "stage": "#F4E4E1"
+    },
+    {
+      "id": "whale",
+      "displayName": "Cá voi bông",
+      "pieces": [
+        {
+          "levelId": "whale_body",
+          "origin": [
+            40.7938,
+            221.9535
+          ],
+          "scale": 305.6009
+        },
+        {
+          "levelId": "whale_belly",
+          "origin": [
+            69.171,
+            359.4739
+          ],
+          "scale": 163.7148
+        },
+        {
+          "levelId": "whale_fin",
+          "origin": [
+            168.4913,
+            362.7482
+          ],
+          "scale": 104.7775
+        }
+      ],
+      "backToFront": [
+        "whale_body",
+        "whale_belly",
+        "whale_fin"
+      ],
+      "stage": "#E2EEF2"
+    },
+    {
+      "id": "owl",
+      "displayName": "Cú mèo trên cành",
+      "pieces": [
+        {
+          "levelId": "owl_branch",
+          "origin": [
+            44.4634,
+            295.8877
+          ],
+          "scale": 301.4953
+        },
+        {
+          "levelId": "owl_body",
+          "origin": [
+            103.6857,
+            273.2756
+          ],
+          "scale": 183.0507
+        },
+        {
+          "levelId": "owl_face",
+          "origin": [
+            131.1433,
+            285.6584
+          ],
+          "scale": 128.1355
+        }
+      ],
+      "backToFront": [
+        "owl_branch",
+        "owl_body",
+        "owl_face"
+      ],
+      "stage": "#EFE8DA"
+    }
+  ]
+}

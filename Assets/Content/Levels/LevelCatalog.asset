@@ -14,87 +14,182 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levels:
   - id: scoop
+    displayName: "Vi\xEAn kem"
     json: {fileID: 4900000, guid: ee67fe6e2d18ce6439c72910e195a63f, type: 3}
     chapterId: ch01
     productId: icecream
     slotIndex: 0
   - id: cone
+    displayName: "\u1ED0c qu\u1EBF"
     json: {fileID: 4900000, guid: 79d6521b7be116b4f90b54031ca6ff6a, type: 3}
     chapterId: ch01
     productId: icecream
     slotIndex: 1
-  - id: cupcake_base
-    json: {fileID: 4900000, guid: cc5cb836d0391544c8ed685aa8f174b4, type: 3}
+  - id: snail_leaf
+    displayName: "L\xE1 c\u1EA3i"
+    json: {fileID: 4900000, guid: c632dee354921564e8754b53b5477d20, type: 3}
     chapterId: ch02
-    productId: cupcake
+    productId: snail
     slotIndex: 0
-  - id: cupcake_frosting
-    json: {fileID: 4900000, guid: af38ea8b6d4e1ae48805381d782bdaf2, type: 3}
+  - id: snail_body
+    displayName: "Th\xE2n \u1ED1c"
+    json: {fileID: 4900000, guid: fabbbcb9708bbe54a9b78e26f8673ba5, type: 3}
     chapterId: ch02
-    productId: cupcake
+    productId: snail
     slotIndex: 1
-  - id: cupcake_heart
-    json: {fileID: 4900000, guid: 5e62096773b5cea4e851465ea6562ca9, type: 3}
+  - id: snail_shell
+    displayName: "V\u1ECF \u1ED1c"
+    json: {fileID: 4900000, guid: c9971ef1c7526ef44a9379a61482da4b, type: 3}
     chapterId: ch02
-    productId: cupcake
+    productId: snail
     slotIndex: 2
-  - id: duck_body
-    json: {fileID: 4900000, guid: 407f822ab223ef349ae50b4672b4c9c1, type: 3}
+  - id: tote_bag
+    displayName: "Th\xE2n t\xFAi"
+    json: {fileID: 4900000, guid: 217b7ac52f39c0446b9dafe0daddb7e3, type: 3}
     chapterId: ch03
-    productId: duck
+    productId: peartote
     slotIndex: 0
-  - id: duck_head
-    json: {fileID: 4900000, guid: 42c3837c2538fe24697a818e6df960f5, type: 3}
+  - id: tote_handle
+    displayName: "Quai t\xFAi"
+    json: {fileID: 4900000, guid: c133d631106898f4fbf0cf3d717fe563, type: 3}
     chapterId: ch03
-    productId: duck
+    productId: peartote
     slotIndex: 1
-  - id: duck_waves
-    json: {fileID: 4900000, guid: 61abbd2221991194ea0daf01ace41c36, type: 3}
+  - id: tote_pear
+    displayName: "Qu\u1EA3 l\xEA"
+    json: {fileID: 4900000, guid: f16878276792a994fa71c6c5a79f6326, type: 3}
     chapterId: ch03
-    productId: duck
+    productId: peartote
     slotIndex: 2
-  - id: mushroom_stem
-    json: {fileID: 4900000, guid: 0b8d36d008e2c9e48b75c8c3af64f360, type: 3}
+  - id: cloud_body
+    displayName: "\u0110\xE1m m\xE2y"
+    json: {fileID: 4900000, guid: 75beb280e0d532543b2ace1f9a22d816, type: 3}
     chapterId: ch04
-    productId: mushroom
+    productId: cloudpillow
     slotIndex: 0
-  - id: mushroom_cap
-    json: {fileID: 4900000, guid: 130178405aab2d645bd44fb338f50528, type: 3}
+  - id: cloud_moon
+    displayName: "Tr\u0103ng khuy\u1EBFt"
+    json: {fileID: 4900000, guid: 9c72798acd813e143b6efa4bd238f1b2, type: 3}
     chapterId: ch04
-    productId: mushroom
+    productId: cloudpillow
     slotIndex: 1
-  - id: mushroom_grass
-    json: {fileID: 4900000, guid: 052f16d60b1e50644a568f696fd3f67c, type: 3}
+  - id: cloud_star
+    displayName: "Ng\xF4i sao"
+    json: {fileID: 4900000, guid: 3dd5265b4a0ecf545b91bf3eb2a85df9, type: 3}
     chapterId: ch04
-    productId: mushroom
+    productId: cloudpillow
     slotIndex: 2
-  - id: oak_leaf
-    json: {fileID: 4900000, guid: e188cbcd7fa9526499965784ca96b6ad, type: 3}
+  - id: cozy_dome
+    displayName: "V\u1ECF \u1EE7"
+    json: {fileID: 4900000, guid: 7ba9a6b01f8d0ca4694825fa88055534, type: 3}
     chapterId: ch05
-    productId: acorn
+    productId: teacozy
     slotIndex: 0
-  - id: acorn_nut
-    json: {fileID: 4900000, guid: 78bcb898313772c41b722a70dc760275, type: 3}
+  - id: cozy_spout
+    displayName: "V\xF2i \u1EA5m"
+    json: {fileID: 4900000, guid: 214fdbdbdbea56b47b39e04ef9699def, type: 3}
     chapterId: ch05
-    productId: acorn
+    productId: teacozy
     slotIndex: 1
-  - id: acorn_cap
-    json: {fileID: 4900000, guid: 58e964adbe2e2e241b3bd7915e4fe3b4, type: 3}
+  - id: cozy_bud
+    displayName: "N\xFAm hoa len"
+    json: {fileID: 4900000, guid: 81a0864848e800e45bab0f5833630701, type: 3}
     chapterId: ch05
-    productId: acorn
+    productId: teacozy
     slotIndex: 2
-  - id: sunflower_leaves
-    json: {fileID: 4900000, guid: 2d5b63294473d7f40ba2b3e766d6b960, type: 3}
+  - id: whale_body
+    displayName: "Th\xE2n c\xE1 voi"
+    json: {fileID: 4900000, guid: 753f43c40c62cb74f901517466a3a0c4, type: 3}
     chapterId: ch06
-    productId: sunflower
+    productId: whale
     slotIndex: 0
-  - id: sunflower_petals
-    json: {fileID: 4900000, guid: 67977fbbc8b740b43ac2725d906a34ee, type: 3}
+  - id: whale_belly
+    displayName: "B\u1EE5ng s\u1ECDc"
+    json: {fileID: 4900000, guid: af3482c3778155a46aed0d98a2cc2dd4, type: 3}
     chapterId: ch06
-    productId: sunflower
+    productId: whale
     slotIndex: 1
-  - id: sunflower_center
-    json: {fileID: 4900000, guid: 92148a137e8825e42853156c2c150fab, type: 3}
+  - id: whale_fin
+    displayName: "V\xE2y"
+    json: {fileID: 4900000, guid: f3f6a5b13d204b7418fcc4a039da610b, type: 3}
     chapterId: ch06
-    productId: sunflower
+    productId: whale
+    slotIndex: 2
+  - id: stocking_leg
+    displayName: "Th\xE2n t\u1EA5t"
+    json: {fileID: 4900000, guid: 74c0667bc808e854f8d4bf9a19bcc877, type: 3}
+    chapterId: ch07
+    productId: stocking
+    slotIndex: 0
+  - id: stocking_cuff
+    displayName: "C\u1ED5 t\u1EA5t"
+    json: {fileID: 4900000, guid: 99db241a113fa674cbb6db0d006e6410, type: 3}
+    chapterId: ch07
+    productId: stocking
+    slotIndex: 1
+  - id: stocking_heel
+    displayName: "Mi\u1EBFng g\xF3t"
+    json: {fileID: 4900000, guid: 50c6a2204e586424db79d0bbc5137017, type: 3}
+    chapterId: ch07
+    productId: stocking
+    slotIndex: 2
+  - id: stocking_toe
+    displayName: "Mi\u1EBFng m\u0169i"
+    json: {fileID: 4900000, guid: f5fde63eee66c9745b105cd67bfa11a4, type: 3}
+    chapterId: ch07
+    productId: stocking
+    slotIndex: 3
+  - id: owl_branch
+    displayName: "C\xE0nh c\xE2y"
+    json: {fileID: 4900000, guid: eda87b0928fd22f48859a58afd87b3d0, type: 3}
+    chapterId: ch08
+    productId: owl
+    slotIndex: 0
+  - id: owl_body
+    displayName: "Th\xE2n c\xFA"
+    json: {fileID: 4900000, guid: 6ae3c777abafd1f45a12ba65f199b0c3, type: 3}
+    chapterId: ch08
+    productId: owl
+    slotIndex: 1
+  - id: owl_face
+    displayName: "M\u1EB7t c\xFA"
+    json: {fileID: 4900000, guid: eecd973af62918f4689082f4dc8e950d, type: 3}
+    chapterId: ch08
+    productId: owl
+    slotIndex: 2
+  - id: catbox_box
+    displayName: "Chi\u1EBFc h\u1ED9p"
+    json: {fileID: 4900000, guid: 8b7ecb2a798bf4a4ea11f122eeeb617a, type: 3}
+    chapterId: ch09
+    productId: catbox
+    slotIndex: 0
+  - id: catbox_body
+    displayName: "Th\xE2n m\xE8o"
+    json: {fileID: 4900000, guid: 5210e5ca9ce4308478b6136f88dea85c, type: 3}
+    chapterId: ch09
+    productId: catbox
+    slotIndex: 1
+  - id: catbox_head
+    displayName: "\u0110\u1EA7u m\xE8o"
+    json: {fileID: 4900000, guid: ac5da05d0c104ba4f910b0ae26e719db, type: 3}
+    chapterId: ch09
+    productId: catbox
+    slotIndex: 2
+  - id: balloon_envelope
+    displayName: "B\xF3ng kh\xED c\u1EA7u"
+    json: {fileID: 4900000, guid: 2c82942c66da28a418586067e4fb8cad, type: 3}
+    chapterId: ch10
+    productId: balloon
+    slotIndex: 0
+  - id: balloon_basket
+    displayName: "Gi\u1ECF m\xE2y"
+    json: {fileID: 4900000, guid: 686f05a9d9805764596a69ff58347ec9, type: 3}
+    chapterId: ch10
+    productId: balloon
+    slotIndex: 1
+  - id: balloon_bunting
+    displayName: "D\xE2y c\u1EDD"
+    json: {fileID: 4900000, guid: 5662806711dddb94980121cf95d71717, type: 3}
+    chapterId: ch10
+    productId: balloon
     slotIndex: 2

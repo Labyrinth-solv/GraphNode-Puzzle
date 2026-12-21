@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "whale_belly",
+  "displayName": "Bụng sọc",
+  "chapterId": "ch06",
+  "productId": "whale",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.08,
+        0.4
+      ],
+      "startPos": [
+        0.08,
+        0.4
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.36,
+        0.3
+      ],
+      "startPos": [
+        0.307898,
+        0.06
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.66,
+        0.36
+      ],
+      "startPos": [
+        0.507467,
+        0.109473
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.92,
+        0.52
+      ],
+      "startPos": [
+        0.583745,
+        0.296478
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.62,
+        0.74
+      ],
+      "startPos": [
+        0.183052,
+        0.765067
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.3,
+        0.7
+      ],
+      "startPos": [
+        0.360829,
+        0.94
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    4
+  ],
+  "startBend": [
+    -0.02,
+    0,
+    -0.03,
+    -0.04,
+    0,
+    -0.03
+  ],
+  "fabricId": "whale_belly",
+  "solBendOverride": {
+    "0": -0.02,
+    "2": -0.03,
+    "3": -0.04,
+    "5": -0.03
+  }
+}

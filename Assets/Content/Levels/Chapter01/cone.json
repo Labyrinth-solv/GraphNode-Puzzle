@@ -1,10 +1,12 @@
 {
   "schemaVersion": 2,
+  "ruleset": "web-v2",
   "id": "cone",
+  "displayName": "Ốc quế",
   "chapterId": "ch01",
   "productId": "icecream",
   "slotIndex": 1,
-  "difficulty": "hard",
+  "difficulty": "easy",
   "winThreshold": 0.94,
   "startSeed": 0,
   "keepStart": false,
@@ -18,8 +20,8 @@
         0.16
       ],
       "startPos": [
-        0.06,
-        0.235856
+        0.315102,
+        0.29991
       ]
     },
     {
@@ -31,8 +33,8 @@
         0.16
       ],
       "startPos": [
-        0.827089,
-        0.455811
+        0.588816,
+        0.073769
       ]
     },
     {
@@ -57,9 +59,9 @@
   "innerEdges": [],
   "bendFree": [],
   "startBend": [
-    0,
-    0,
-    0
+    0.0,
+    0.0,
+    0.0
   ],
   "fabricId": "cone"
 }

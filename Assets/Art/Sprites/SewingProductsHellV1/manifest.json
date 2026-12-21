@@ -1,0 +1,105 @@
+{
+  "source": "Prototype/products-hell-v1",
+  "generatedBy": "Tools/ProductsV1/export-sewing-art.js",
+  "hashes": {
+    "shapes.json": "5805e5f18b5324864f8395b6d088968981cdbbc183efcbe3e5b5f2efed128cd9",
+    "design.js": "2a99572f1933734ce99f04b172eab96ed7a52e8182df669db0470a0d86ecfdb0"
+  },
+  "scale": 2,
+  "products": [
+    {
+      "id": "balloon",
+      "top": 259.55,
+      "bottom": 528.322,
+      "base": {
+        "name": "balloon_base",
+        "rect": [
+          110,
+          256.5,
+          171,
+          276.5
+        ]
+      },
+      "mask": {
+        "name": "balloon_mask",
+        "rect": [
+          111.5,
+          258.5,
+          167,
+          271
+        ]
+      },
+      "background": {
+        "name": "balloon_background",
+        "rect": [
+          29,
+          229,
+          332,
+          332
+        ]
+      },
+      "reference": {
+        "name": "balloon_reference",
+        "rect": [
+          110,
+          256.5,
+          171,
+          276.5
+        ]
+      },
+      "decor": [
+        {
+          "name": "balloon_decor_0",
+          "rect": [
+            111.5,
+            258.5,
+            167,
+            202
+          ],
+          "at": [
+            195,
+            359.25
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "balloon_envelope"
+        },
+        {
+          "name": "balloon_decor_1",
+          "rect": [
+            157,
+            461,
+            76,
+            69
+          ],
+          "at": [
+            195,
+            496.75
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "balloon_basket"
+        },
+        {
+          "name": "balloon_decor_2",
+          "rect": [
+            133,
+            296,
+            125,
+            84
+          ],
+          "at": [
+            196.25,
+            337.75
+          ],
+          "global": false,
+          "frames": 10,
+          "columns": 4,
+          "piece": "balloon_bunting"
+        }
+      ]
+    }
+  ]
+}

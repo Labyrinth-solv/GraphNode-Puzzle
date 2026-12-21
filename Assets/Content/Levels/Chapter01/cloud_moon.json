@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cloud_moon",
+  "displayName": "Trăng khuyết",
+  "chapterId": "ch04",
+  "productId": "cloudpillow",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.7,
+        0.12
+      ],
+      "startPos": [
+        0.7,
+        0.12
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.46,
+        0.5
+      ],
+      "startPos": [
+        0.780413,
+        0.580595
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.7,
+        0.88
+      ],
+      "startPos": [
+        0.40626,
+        0.599969
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.3,
+        0.86
+      ],
+      "startPos": [
+        0.705033,
+        0.94
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.11,
+        0.5
+      ],
+      "startPos": [
+        0.11,
+        0.5
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.3,
+        0.14
+      ],
+      "startPos": [
+        0.50821,
+        0.353213
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    1
+  ],
+  "startBend": [
+    0,
+    0,
+    -0.06,
+    -0.04253,
+    -0.04253,
+    -0.06
+  ],
+  "fabricId": "cloud_moon",
+  "solBendOverride": {
+    "0": 0.05,
+    "1": 0.05,
+    "2": -0.06,
+    "5": -0.06
+  }
+}

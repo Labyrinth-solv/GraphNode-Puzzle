@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cloud_body",
+  "displayName": "Đám mây",
+  "chapterId": "ch04",
+  "productId": "cloudpillow",
+  "slotIndex": 0,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.12,
+        0.76
+      ],
+      "startPos": [
+        0.12,
+        0.76
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.18,
+        0.47
+      ],
+      "startPos": [
+        0.481888,
+        0.789198
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.36,
+        0.29
+      ],
+      "startPos": [
+        0.6177,
+        0.06
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.66,
+        0.28
+      ],
+      "startPos": [
+        0.892663,
+        0.06
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.82,
+        0.46
+      ],
+      "startPos": [
+        0.400631,
+        0.506609
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.88,
+        0.76
+      ],
+      "startPos": [
+        0.88,
+        0.76
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    2
+  ],
+  "startBend": [
+    0,
+    -0.1,
+    0,
+    -0.1,
+    -0.09,
+    0.01
+  ],
+  "fabricId": "cloud_body",
+  "solBendOverride": {
+    "0": -0.09,
+    "1": -0.1,
+    "2": -0.14,
+    "3": -0.1,
+    "4": -0.09,
+    "5": 0.01
+  }
+}

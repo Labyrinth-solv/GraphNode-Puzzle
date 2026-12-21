@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "balloon_bunting",
+  "displayName": "Dây cờ",
+  "chapterId": "ch10",
+  "productId": "balloon",
+  "slotIndex": 2,
+  "difficulty": "hell",
+  "winThreshold": 0.98,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.06,
+        0.1
+      ],
+      "startPos": [
+        0.419152,
+        0.510303
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.14
+      ],
+      "startPos": [
+        0.912318,
+        0.837104
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.94,
+        0.1
+      ],
+      "startPos": [
+        0.283501,
+        0.784263
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.84,
+        0.66
+      ],
+      "startPos": [
+        0.466403,
+        0.197456
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.72,
+        0.36
+      ],
+      "startPos": [
+        0.620589,
+        0.906312
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.61,
+        0.68
+      ],
+      "startPos": [
+        0.61,
+        0.68
+      ]
+    },
+    {
+      "id": 6,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.36
+      ],
+      "startPos": [
+        0.124824,
+        0.206218
+      ]
+    },
+    {
+      "id": 7,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.39,
+        0.68
+      ],
+      "startPos": [
+        0.916369,
+        0.612914
+      ]
+    },
+    {
+      "id": 8,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.28,
+        0.36
+      ],
+      "startPos": [
+        0.28,
+        0.36
+      ]
+    },
+    {
+      "id": 9,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.16,
+        0.66
+      ],
+      "startPos": [
+        0.674694,
+        0.242673
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    1,
+    4,
+    7
+  ],
+  "startBend": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fabricId": "balloon_bunting",
+  "solBendOverride": {
+    "0": 0.03,
+    "1": 0.03,
+    "4": -0.03,
+    "7": -0.03
+  }
+}

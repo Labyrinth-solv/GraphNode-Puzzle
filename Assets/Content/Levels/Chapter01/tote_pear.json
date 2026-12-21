@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "tote_pear",
+  "displayName": "Quả lê",
+  "chapterId": "ch03",
+  "productId": "peartote",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.5,
+        0.08
+      ],
+      "startPos": [
+        0.5,
+        0.08
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.68,
+        0.34
+      ],
+      "startPos": [
+        0.226097,
+        0.279981
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.88,
+        0.62
+      ],
+      "startPos": [
+        0.94,
+        0.843292
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.68,
+        0.9
+      ],
+      "startPos": [
+        0.532833,
+        0.61069
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.32,
+        0.9
+      ],
+      "startPos": [
+        0.32,
+        0.9
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.12,
+        0.62
+      ],
+      "startPos": [
+        0.06,
+        0.790718
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.32,
+        0.34
+      ],
+      "startPos": [
+        0.06,
+        0.155968
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    5
+  ],
+  "startBend": [
+    -0.018183,
+    0,
+    -0.038652,
+    -0.035,
+    -0.038652,
+    0,
+    -0.018183
+  ],
+  "fabricId": "tote_pear"
+}

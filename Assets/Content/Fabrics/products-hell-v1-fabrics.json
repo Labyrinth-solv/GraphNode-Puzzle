@@ -1,0 +1,29 @@
+{
+  "source": "Prototype/products-hell-v1",
+  "hashes": {
+    "shapes.json": "5805e5f18b5324864f8395b6d088968981cdbbc183efcbe3e5b5f2efed128cd9"
+  },
+  "fabrics": [
+    {
+      "id": "balloon_envelope",
+      "base": "#E3A6A1",
+      "light": "#F6CBC6",
+      "dark": "#C27E78",
+      "line": "#5B3432"
+    },
+    {
+      "id": "balloon_basket",
+      "base": "#C99A5B",
+      "light": "#E6BE85",
+      "dark": "#A07440",
+      "line": "#4D341A"
+    },
+    {
+      "id": "balloon_bunting",
+      "base": "#9DB8C9",
+      "light": "#C6DAE6",
+      "dark": "#7898AC",
+      "line": "#31434F"
+    }
+  ]
+}

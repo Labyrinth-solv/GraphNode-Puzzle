@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "tote_handle",
+  "displayName": "Quai túi",
+  "chapterId": "ch03",
+  "productId": "peartote",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.1,
+        0.9
+      ],
+      "startPos": [
+        0.499891,
+        0.777276
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.08
+      ],
+      "startPos": [
+        0.244655,
+        0.06
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.9,
+        0.9
+      ],
+      "startPos": [
+        0.9,
+        0.9
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.68,
+        0.9
+      ],
+      "startPos": [
+        0.642632,
+        0.55183
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.3
+      ],
+      "startPos": [
+        0.792468,
+        0.208134
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.32,
+        0.9
+      ],
+      "startPos": [
+        0.32,
+        0.9
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    3
+  ],
+  "startBend": [
+    0,
+    -0.15,
+    0,
+    0,
+    0.1,
+    0
+  ],
+  "fabricId": "tote_handle",
+  "solBendOverride": {
+    "0": -0.15,
+    "1": -0.15,
+    "3": 0.1,
+    "4": 0.1
+  }
+}

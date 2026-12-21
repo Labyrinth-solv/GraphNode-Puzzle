@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "stocking_cuff",
+  "displayName": "Cổ tất",
+  "chapterId": "ch07",
+  "productId": "stocking",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.06,
+        0.26
+      ],
+      "startPos": [
+        0.06,
+        0.26
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.94,
+        0.26
+      ],
+      "startPos": [
+        0.94,
+        0.06
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.94,
+        0.7
+      ],
+      "startPos": [
+        0.833465,
+        0.340431
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.64,
+        0.74
+      ],
+      "startPos": [
+        0.262755,
+        0.690093
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.36,
+        0.74
+      ],
+      "startPos": [
+        0.781122,
+        0.753924
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.06,
+        0.7
+      ],
+      "startPos": [
+        0.538459,
+        0.655583
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    2,
+    3,
+    4
+  ],
+  "startBend": [
+    0,
+    -0.02,
+    0,
+    0,
+    0,
+    -0.02
+  ],
+  "fabricId": "stocking_cuff",
+  "solBendOverride": {
+    "1": -0.02,
+    "2": -0.06,
+    "3": -0.06,
+    "4": -0.06,
+    "5": -0.02
+  }
+}

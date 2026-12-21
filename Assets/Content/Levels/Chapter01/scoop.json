@@ -1,10 +1,12 @@
 {
   "schemaVersion": 2,
+  "ruleset": "web-v2",
   "id": "scoop",
+  "displayName": "Viên kem",
   "chapterId": "ch01",
   "productId": "icecream",
   "slotIndex": 0,
-  "difficulty": "hard",
+  "difficulty": "easy",
   "winThreshold": 0.94,
   "startSeed": 0,
   "keepStart": false,
@@ -19,7 +21,7 @@
       ],
       "startPos": [
         0.06,
-        0.400987
+        0.554861
       ]
     },
     {
@@ -57,8 +59,8 @@
         0.3
       ],
       "startPos": [
-        0.672931,
-        0.478581
+        0.680644,
+        0.425181
       ]
     },
     {
@@ -83,8 +85,8 @@
         0.73
       ],
       "startPos": [
-        0.572365,
-        0.39099
+        0.780326,
+        0.853579
       ]
     },
     {
@@ -118,8 +120,8 @@
   "startBend": [
     -0.032047,
     -0.031838,
-    0,
-    0,
+    0.0,
+    0.0,
     -0.031004,
     -0.010385,
     -0.017516

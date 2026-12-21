@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cozy_bud",
+  "displayName": "Núm hoa len",
+  "chapterId": "ch05",
+  "productId": "teacozy",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.644,
+        0.3218
+      ],
+      "startPos": [
+        0.812826,
+        0.638458
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.733,
+        0.5957
+      ],
+      "startPos": [
+        0.332737,
+        0.579203
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.5,
+        0.765
+      ],
+      "startPos": [
+        0.5,
+        0.765
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.267,
+        0.5957
+      ],
+      "startPos": [
+        0.122426,
+        0.260881
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.356,
+        0.3218
+      ],
+      "startPos": [
+        0.356,
+        0.3218
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    2
+  ],
+  "startBend": [
+    0,
+    -0.15,
+    0,
+    -0.15,
+    -0.15
+  ],
+  "fabricId": "cozy_bud",
+  "solBendOverride": {
+    "0": -0.15,
+    "1": -0.15,
+    "2": -0.15,
+    "3": -0.15,
+    "4": -0.15
+  }
+}

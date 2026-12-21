@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "whale_body",
+  "displayName": "Thân cá voi",
+  "chapterId": "ch06",
+  "productId": "whale",
+  "slotIndex": 0,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.2,
+        0.84
+      ],
+      "startPos": [
+        0.2,
+        0.84
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.06,
+        0.58
+      ],
+      "startPos": [
+        0.608977,
+        0.49492
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.26,
+        0.3
+      ],
+      "startPos": [
+        0.691941,
+        0.06
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.56,
+        0.42
+      ],
+      "startPos": [
+        0.062179,
+        0.178483
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.76,
+        0.26
+      ],
+      "startPos": [
+        0.94,
+        0.121386
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.95,
+        0.36
+      ],
+      "startPos": [
+        0.367699,
+        0.289918
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.8,
+        0.58
+      ],
+      "startPos": [
+        0.94,
+        0.87545
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.52,
+        0.84
+      ],
+      "startPos": [
+        0.52,
+        0.84
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    2,
+    6
+  ],
+  "startBend": [
+    -0.036912,
+    0,
+    0,
+    0.035,
+    0.06,
+    0.035,
+    0,
+    -0.0325
+  ],
+  "fabricId": "whale_body",
+  "solBendOverride": {
+    "3": 0.035,
+    "4": 0.06,
+    "5": 0.035
+  }
+}
