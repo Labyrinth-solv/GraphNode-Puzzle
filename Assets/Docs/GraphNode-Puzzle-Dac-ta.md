@@ -10,6 +10,14 @@ Bản prototype đầu tiên chỉ kiểm chứng một vòng chơi: kéo điể
 
 **Bản gốc của tài liệu:** file `Assets/Docs/GraphNode-Puzzle-Dac-ta.md` này trong repo của project. Bản trên Claude Docs dùng để đọc và bình luận; khi hai bản khác nhau thì bản trong repo đúng.
 
+**Mốc mới nhất (2026-12-21): đã thay 7 sản phẩm ColorPageData bằng 7 sản phẩm tự thiết kế (products-v1, người dùng duyệt 2026-12-20).** Cùng ngày phân bổ lại độ khó và thêm sản phẩm hell Khinh khí cầu chắp vải (products-hell-v1, duyệt 2026-12-21; H2 Bộ đồ len bị từ chối). Bộ 1.0 có **10 sản phẩm, 30 mảnh: 2 `easy`, 3 `medium`, 19 `hard`, 6 `hell`**. Kem và Mèo trong hộp giữ từ web-v2; 7 sản phẩm v1 và Khinh khí cầu nhập thẳng vào Unity bằng `Tools/ProductsV1`, không qua bản web. Thứ tự chương và bảng mảnh ở mục [Bộ sản phẩm 1.0](#bộ-sản-phẩm-10-products-v1-2026-12-21).
+
+**Mốc trước (2026-11-12, người dùng chốt):** Unity lấy trực tiếp **`Prototype/web-v2`** làm chuẩn, không dùng web-demo làm nguồn trung gian. Đã nhập **9 sản phẩm, 27 mảnh** (14 `medium`, 10 `hard`, 3 `hell`), gồm Mèo trong hộp mới nhất. Giữ vị trí thanh Độ khớp và Bộ vải ghép hiện tại của Unity; menu chọn màn chỉ có trong Play Mode của Editor, không có trong bất kỳ bản build nào. Xem mục [Đồng bộ web-v2 ngày 2026-11-12 và phạm vi chuyển sang Unity](#đồng-bộ-web-v2-ngày-2026-11-12-và-phạm-vi-chuyển-sang-unity). Các mốc 14/17/24 mảnh ở phần lịch sử bên dưới không phải nội dung runtime hiện tại.
+
+**Quy trình đang dùng:** `node Tools/WebV2/export-unity.js` → menu Unity `GraphNode/Content/Import Web V2 Content` → EditMode. Script đọc trực tiếp v2, ghi dữ liệu level/màu/sản phẩm và fixture 27 mảnh riêng ở `Fixtures/WebV2`; giữ hai bộ fixture cũ làm regression. Kiểm chứng lần cập nhật này: **734/734 EditMode**, gồm tái sinh từ seed, giải 27 mảnh qua lệnh kéo/thả bằng cấu hình tier đã nhập, đối chiếu catalog/lớp/hình mảnh và thao tác menu chọn màn. Chưa vào Play Mode hoặc build/thử thiết bị.
+
+**Giao diện cụm chọn màn (ảnh mẫu người dùng, 2026-11-12):** pill `Màn N` và mũi tên, badge độ khó độc lập, bánh răng; Baloo 2 ExtraBold cho nhãn chính và badge, SemiBold cho danh sách. Màu/hình học lấy từ `drawTop()` của web-v2, sprite riêng trong `Assets/Art/Sprites/WebV2Header`. Giữ nguyên bố cục Độ khớp và Bộ vải ghép của Unity. Không có hai nút `Ngưỡng thắng`/`Màu vùng tô` trong Unity. Cụm chọn màn vẫn chỉ dành cho Play Mode trong Editor như yêu cầu trước.
+
 - **Nền tảng:** Unity 2D, mobile màn hình dọc (iOS, Android), thao tác một ngón tay.
 - **Trong phạm vi:** node tròn kéo vào chốt trên viền mẫu, uốn cạnh, node bị khóa, luật viền ngoài, thanh khớp, auto-snap và animation hoàn thành, mảnh vải ghép vào sản phẩm, khoảng 20 màn, lưu tiến trình trên máy, màn Home tiệm may với khách ở quầy và bong bóng suy nghĩ.
 - **Ngoài phạm vi:** các lớp meta mở rộng (xem mục Meta loop: tiệm may), quảng cáo, IAP, sự kiện, các loại điểm và cạnh mới.
@@ -111,6 +119,35 @@ Mỗi cạnh vòng có một **độ uốn** `h`: độ phồng của dây so v�
 - **Số tạm (ScriptableObject cấu hình):** hệ số phạt 0,18, mẫu số tối thiểu 0,04, trần 1,2; bán kính hút dây 3,5%, lực 0,5; bật về thẳng 1,8%; kẹp ±0,35 (trước 2026-11-12 là ±0,18); đoạn bắt dây 25–75%.
 - **Kéo dây cung sâu (bản web 2, đồng bộ sang web-demo 2026-11-12):** biên độ uốn nới từ ±0,18 lên ±0,35 để các cung võng sâu (ví dụ cạnh 2 của Cụm cỏ, độ uốn lời giải −0,21) kéo được tới viền mẫu. Lúc bắt dây, ghi độ lệch theo pháp tuyến giữa điểm chạm và thân dây (`grabBias`); nếu dây gần thẳng (|độ uốn ban đầu| < 0,02) thì khi ngón tay trượt từ 8 tới 32 pt, độ lệch này được bù dần (đường cong smoothstep) để đỉnh cung bám đúng đầu ngón tay. Dây đã cong sẵn thì không bù.
 
+### Snap khi thả tay (2026-11-12, bản Unity; số tạm)
+
+Người chơi báo lỗi: viền đang lấp lánh "thả là thắng" nhưng thả tay lại không thắng. Đo trên lõi (17 mảnh × 400 lần kéo) thì lõi luôn đúng; nguyên nhân là ngón tay lăn đi vài mm lúc nhấc lên, kéo node hay dây ra khỏi vùng hút vốn hẹp (chốt 4,8%, dây 3,5%), cộng một lỗi phụ: kéo dưới ngưỡng 8 pt thì lúc thả bỏ qua cả snap lẫn kiểm tra thắng. Bản Unity sửa bằng ba lớp; số mặc định trong code vẫn là số bản web 2 (để test đối chiếu), số chơi thật nằm trong asset cấu hình (menu `GraphNode/Config/Apply Snap Feel Preset` đặt bộ số tạm dưới đây).
+
+1. **Lấp lánh là lời hứa.**
+   - Viền chỉ lấp lánh khi thả lúc đó là thắng: đủ ngưỡng và đủ chốt ngay bây giờ, hoặc đang kéo trong tầm snap mà snap xong sẽ thắng (lõi đặt thử vào đích, chấm điểm trên mặt nạ riêng, mỗi đích tính một lần mỗi lần kéo). Vì vậy thả trong tầm snap cũng lấp lánh trước, không thắng "bất ngờ".
+   - Giữ trạng thái sẵn sàng: đã sẵn sàng liền ít nhất 0,1 s và chỉ vừa mất trong 0,15 s trước lúc thả thì thả vẫn tính ở chỗ lúc còn sẵn sàng.
+   - Bỏ cú trượt lúc nhấc tay: lưu vết ngón tay mỗi khung; ngón tay đứng yên (nhích dưới 6 pt trong 0,08 s) rồi trượt dưới 40 pt trong 0,08 s cuối thì thả ở chỗ đứng yên. Cú vuốt dài hơn là cố ý, giữ nguyên.
+   - Thả luôn snap và kiểm tra thắng, kể cả kéo dưới ngưỡng di chuyển; chạm rồi nhấc mà không nhích thì không làm gì.
+2. **Snap rộng và dính hơn** (cả chốt lẫn dây):
+
+   | Thông số | Bản web 2 | Bản Unity (tạm) |
+   | --- | --- | --- |
+   | Chốt: bán kính hút khi kéo | 4,8% | 6% |
+   | Chốt: bán kính thoát (đã vào thì ra quá mức này mới tuột) | = hút | 7,5% |
+   | Chốt: thả trong bán kính này thì cắm hẳn | = hút | 7,5% |
+   | Dây: hút độ uốn | 3,5% | 5% |
+   | Dây: thoát và thả bật về đích | = hút | 6% |
+
+   Bộ số đầu (chốt 7% / 9%, dây 6% / 8%) người dùng thử thấy quá dư dả, giảm còn bộ trên cùng ngày.
+   | Đường cong lực hút | tuyến tính | smoothstep (dính rõ ở gần đích) |
+
+   Dải giữa bán kính hút và bán kính thoát chỉ giữ trạng thái hút, không kéo thêm. Chốt đang giữ được ưu tiên tới khi ra quá bán kính thoát, dù chốt khác vừa gần hơn.
+3. **Phản hồi.** Vào vùng hút: tiếng gõ, rung ngắn (như cũ) và chốt phồng nhẹ một nhịp. Tuột khỏi vùng hút: rung rất nhẹ 2 ms. Thả được snap: node và dây trượt mượt vào đích (đã có từ trước).
+
+Hệ quả cân bằng: với dây, thả trong 6% quanh đích là về đúng đích, nên độ khắt khe của phần uốn (mục Uốn cạnh, ±1,1–2,0%) gần như chỉ còn là "kéo về gần đúng chiều và độ sâu". Đây là chủ ý để kéo vuốt thuận tay; cần thử tay xem màn khó có còn đủ thử thách không.
+
+**Cập nhật 2026-12-21: số đã chốt, áp cho mọi màn.** Web-v2 hiện tại đã lấy đúng bộ số trên (chốt 6% / 7,5% / 7,5%, dây 5% / 6% / 6%, lực 0,5, smoothstep, giữ sẵn sàng 0,1 / 0,15 s, bỏ trượt 0,08 s / 6 pt / 40 pt). Người dùng chốt giữ giống web và không hút chặt hơn ở tier khó, nên bộ số này không còn là số tạm. Trước ngày này, cả 27 màn (ruleset web-v2) đi qua `WebV2BalanceConfig`, vốn bỏ qua bán kính thoát và thả, đường cong mềm, và tắt giữ sẵn sàng; mọi tier lại hút hẹp hơn (Khó 3,4%, Địa ngục không hút). Nay `WebV2BalanceConfig` mang đủ các trường và mọi tier dùng bộ số này (bảng tier ở mục đồng bộ web-v2). Kết quả đối chiếu: thả node cách chốt 4–7% thì cắm hẳn, 8% thì không; dây lệch đích dưới 6% thì bật về, trên 6% thì không, ở mọi tier (test `WebV2SnapTests`).
+
 ### Viền ngoài (đường cắt)
 
 Viền ngoài là biên của mặt ngoài cùng khi graph được phẳng hóa. Vùng bên trong nó là miếng vải nhận được.
@@ -127,6 +164,8 @@ Vùng bên trong viền ngoài được tô hồng nhạt khi kéo, để ngư�
 
 - Phần tô cho thấy chỗ thừa, chỗ thiếu so với bóng mờ hình mẫu, và phần nào của viền chéo nhau bị loại. Nó không chỉ ra điểm nào cần kéo hay kéo tới đâu; việc đó thuộc về nút Gợi ý.
 - Cách tính: vẽ mọi cạnh lên mặt nạ 200×200, tô loang từ biên ngoài vào, phần không bị chạm tới là vùng bên trong. Cùng mặt nạ này cho ra điểm khớp.
+- Trong chuỗi thắng (2026-11-12): vùng tô dựng lại theo hình đang snap mỗi khung, không giữ hình người chơi đã kéo; lớp gợi ý (cung uốn, nút cúc len, sóng chốt) và quầng sáng bị xóa khi vào chuỗi thắng.
+- Cách vẽ trên bản Unity (sửa 2026-11-12, người dùng duyệt): viền không tự cắt thì tô bằng đa giác của sợi chỉ (mép sắc như bản web); khi đó đa giác và mặt nạ là cùng một vùng nên vẫn đúng phần được chấm. Viền tự cắt, hoặc màn gấp (mặt nạ gồm cả bản soi gương), thì tô bằng mặt nạ như trước. Đa giác lấy thưa một điểm mỗi ba điểm của sợi chỉ (lệch dưới 0,4 pt, nằm dưới nét chỉ) và luôn giữ điểm góc.
 
 **Tham số mặt nạ (theo bản thử, phải giữ đúng để test khớp số liệu đối chiếu):**
 
@@ -339,7 +378,9 @@ File JSON là bản gốc của level: Level Editor đọc và ghi thẳng JSON,
 
 Các nút vặn độ khó: số node của hình (3 đến 10), số node kéo được (theo mức độ khó bên dưới), tỷ lệ điểm cong, số cạnh bên trong, số node bị khóa, độ xa giữa vị trí ban đầu và lời giải, độ phức tạp của hình mẫu, và ngưỡng thắng. Đường cong độ khó dạng răng cưa: cứ 4–5 màn có một màn "aha" khó hơn và một màn nghỉ dễ hơn.
 
-#### Mức độ khó và sinh vị trí ban đầu (đã chốt 2026-11-06)
+#### Mức độ khó và sinh vị trí ban đầu (2026-11-06, lịch sử Unity trước lần đồng bộ web 2026-11-12)
+
+Bảng và thuật toán dưới đây mô tả mốc cũ, vẫn liên quan tới bộ fixture Unity cũ. Tham số source web hiện tại (4 mức, khoảng cách 0,20, cạnh uốn 0,28, số lần thử mới) nằm ở mục Đồng bộ web-v2 ngày 2026-11-12; không dùng bảng cũ để xuất lại bộ 27 mảnh.
 
 Mỗi level chọn một mức độ khó. Mức độ khó quyết định **số node người chơi phải kéo** (các node còn lại khóa đúng vị trí lời giải) và **quy luật sinh vị trí ban đầu** cho các node kéo được. Đã thử trên bản web: mọi màn hiện có đặt ở mức dễ.
 
@@ -430,9 +471,12 @@ Sản phẩm là thứ khách đặt: quần áo, tranh vải, gối, túi… M�
   - Người chơi không xoay mảnh (đã chốt). Góc xoay của mảnh trên khung do người thiết kế level đặt cho từng ô; mảnh xuất hiện đã xoay sẵn đúng góc đó, người chơi chỉ kéo vào chỗ.
   - Không cho chọn màu (đã chốt): màu hoàn thiện do người thiết kế level đặt trong đơn.
   - Sản phẩm nào cũng có khung, hiện ô viền mờ cho từng mảnh. Người chơi kéo mảnh vào, đặt gần đúng thì mảnh tự hút vào ô (cách A, đã chốt).
-  - **Viền gợi ý đè lên mảnh đã ghép (đã chốt 2026-11-04, đã thử trên bản web):** khi chưa ghép hết, viền ô của mỗi mảnh còn lại vẽ đè lên trên các mảnh đã ghép, để người chơi vẫn thấy chỗ đặt dù ô bị mảnh khác che (rõ nhất ở sản phẩm nhiều mảnh chồng nhau như cardigan). Mảnh nào ghép xong thì xóa viền gợi ý và ô mờ của mảnh đó ngay. Thứ tự vẽ: mảnh đã ghép, rồi viền gợi ý, trên cùng là mảnh trong khay và mảnh đang cầm (viền không đè lên mảnh trên tay). Bản thử vẽ viền bằng nét đứt màu mực trên một nét trắng lót để nổi trên cả nền lẫn mảnh, nhấp nháy nhẹ và nét đứt chạy chậm dọc viền; cách thể hiện trong bản chính do người dùng chốt khi làm giao diện.
+  - **Viền gợi ý đè lên mảnh đã ghép (đã chốt 2026-11-04, đã thử trên bản web):** khi chưa ghép hết, viền ô của mỗi mảnh còn lại vẽ đè lên trên các mảnh đã ghép, để người chơi vẫn thấy chỗ đặt dù ô bị mảnh khác che (rõ nhất ở sản phẩm nhiều mảnh chồng nhau như cardigan). Mảnh nào ghép xong thì xóa viền gợi ý và ô mờ của mảnh đó ngay. Thứ tự vẽ: mảnh đã ghép, rồi viền gợi ý, trên cùng là mảnh trong khay và mảnh đang cầm (viền không đè lên mảnh trên tay). Bản thử vẽ viền bằng nét đứt màu mực trên một nét trắng lót để nổi trên cả nền lẫn mảnh, nhấp nháy nhẹ và nét đứt chạy chậm dọc viền; cách thể hiện trong bản chính do người dùng chốt khi làm giao diện. **Bản Unity (2026-11-12, theo `drawSlotHint` của web-v2):** không tô bên trong; viền sáng trắng liền 5 pt (đậm 85%) bên dưới, nét đứt màu mực 2,2 pt (đậm 65%), vạch 7 pt cách 6 pt, chạy vòng 12 pt/giây; cả hai lớp thở theo hệ số 0,75 + 0,25·sin(4t). Số nằm trong `SewingFinishConfig` (nhóm Viền gợi ý chỗ đặt); bật giảm chuyển động thì vạch đứng yên và không thở.
   - Sản phẩm nhiều mảnh: các mảnh ghép với nhau trên khung, cách ghép phụ thuộc từng sản phẩm và từng mảnh. Đủ mảnh thì chạy hoạt ảnh đường chỉ khâu dọc các mép giáp nhau. Sản phẩm một mảnh: chỉ khâu chạy quanh mép mảnh.
-  - **Ép hoàn thiện (khôi phục nguyên bản web-v2):** hạ khuôn 0,20 s, dập 0,10 s với tiếng thịch, rung và chớp sáng; nhấc 0,30 s với khói quanh mép và tiếng xì. Sau khi khuôn rút, màu loang từ tâm ra mép trong 0,60 s, bóng hoàn thiện xuất hiện cùng vùng màu; decor hiện lần lượt cách 0,24 s kèm nốt nhạc và hạt sáng, sau đó confetti và hợp âm. Đã gỡ các thử nghiệm tô toàn bộ dưới khuôn và hồi mềm lệch nhịp trong web-demo; game.js khôi phục bản v2 đã xuất bản ở mốc gh-pages fb0e915, không sửa v2 hay cập nhật thêm level. Đề xuất tiếp theo CHƯA triển khai: bóng tiếp xúc giữa các mảnh có ngay sau cú dập, còn màu loang và nhịp decor giữ như v2; bóng không bị bật lại theo vùng màu.
+  - **Ép hoàn thiện (đồng bộ nguyên trạng bản web-v2 mới nhất):** hạ khuôn 0,20 s, dập 0,10 s với tiếng thịch, rung và chớp sáng; nhấc 0,30 s với 22 cụm khói quanh mép và tiếng xì. Sau khi khuôn rút, màu loang từ tâm ra mép trong 0,60 s, bóng hoàn thiện xuất hiện cùng vùng màu; decor hiện lần lượt cách 0,24 s kèm nốt nhạc và hạt sáng, sau đó confetti và hợp âm. Không thêm feeling riêng trong web-demo; các đề xuất bóng xuất hiện sớm và thử nghiệm hồi mềm trước đây không áp dụng. Không sửa web-v2.
+  - **Triển khai Unity M3 (2026-11-12):** bàn ép, bóng, vết ép, vòng sáng, reveal, nhãn và các Particle System lưu trực tiếp trong `SewingScreen.prefab`, dưới `Content/SafeFrameFitter`; 9 prefab sản phẩm có sẵn nền và các lớp decor. Runtime chỉ bind sản phẩm và điều khiển trình diễn, không dựng object UI/FX. Timing chỉnh trong `Content/Configs/SewingFinishConfig.asset`; khói/hạt sáng/vòng decor/confetti dùng native Particle System. Cú rung lúc dập tính trong code theo thời gian của chuỗi, không dùng Animator (bỏ 2026-11-12: controller và 2 clip vốn sinh bằng code, mất state sau khi nạp lại script). Thời gian, đường cong (`AnimationCurve`), rung, số hạt và nhịp rung máy nằm trong `SewingFinishConfig`; kích thước và vị trí là trường của `SewingFinishPresentation` trong prefab. Art và âm thanh bake ở Editor từ snapshot web-v2, không phụ thuộc web-demo hoặc JavaScript lúc chơi.
+  - **Kết quả (người dùng chốt 2026-11-12):** giữ luồng web-v2, không thêm bảng thống kê sau mỗi mảnh. Nhãn “Hoàn thành” hiện khi bắt đầu reveal; nút “Màn tiếp” chỉ hiện sau `số decor × 0,24 + 0,40 s` kể từ đầu pha decor. Bấm hoàn thiện nhiều lần không phát lại cue; mở lại màn phải dọn particle và reset trình diễn.
+  - **Trạng thái bàn giao:** phần trình diễn đã triển khai, chưa đóng cổng M3. Đã bỏ Animator (2026-11-12) nên không còn rủi ro mất state sau reload. Cần xuất lại snapshot web mới, full test và QA Play Mode/thiết bị. Trạng thái/test/lệnh tiếp tục chính xác nằm trong `GraphNode-M3-Handoff-2026-11-12.md`.
   - **Khâu đắp mảnh lên vải nền (đã bỏ 2026-11-11, lịch sử; đã duyệt 2026-11-09, thử trên web-demo 2026-11-10):** bản web-demo: mũi cách mép vào trong 3% khung của mảnh, mỗi mũi khoảng 8 pt, cả lượt 2,2 s, khoảng 12 nốt leo dần cho cả lượt (mũi rất dày nên không phát nốt mỗi mũi), chiều dời vào trong xét riêng từng điểm (đúng cả lá số 8 tự bắt chéo và lỗ tim), góc lõm dời tối đa 1,6 lần; mảnh vải bỏ viền mực, còn nét mép mảnh cùng màu tối của mảnh; mũi khâu vẽ ngay sau mảnh của nó để mảnh trên che đúng mũi của mảnh dưới; nút "Mũi khâu" trên thanh công cụ thử đổi giữa viền chăn, mũi chạy, quấn mép. **Sửa 2026-11-11:** mũi khâu nổi (chỉ kem, có nét bóng) người dùng thấy xấu; nay sợi chỉ cực mảnh (0,9 pt) cùng màu tối của chính mảnh, gần như ẩn, mặc định mũi chạy; nút thử có thêm "Không khâu" (bỏ hẳn mũi và kim, sang thẳng nhịp chốt) để so. Chưa chốt giữa hai cách. **Sửa 2026-11-11 (lần 2), mặc định mới: rãnh chần chìm và mép phồng**, không còn sợi chỉ nào nhìn thấy: mọi nét lấy từ màu của chính mảnh nên chìm vào vải, chỉ còn sáng tối tạo khối (ánh sáng từ trên trái). Mép phồng: trong mảnh, dải sáng bám mép trên trái, dải tối bám mép dưới phải, rộng khoảng bằng khoảng dời 3%. Rãnh: nét tối làm đáy rãnh chạy dọc đường dời vào trong, cạnh đó một nét sáng mảnh lệch xuống dưới phải là thành rãnh bắt sáng. Hoạt ảnh: kim đi tới đâu rãnh hiện tới đó, mép phồng dần theo phần đã khâu của mảnh, kết thúc bằng nhịp rút chỉ. Nút thử: Rãnh chìm (mặc định), Mũi chạy, Không khâu. Trong Unity làm bằng shader của `FabricMaterial` với texture khoảng cách tới mép (SDF) tính sẵn mỗi mảnh. Mô tả đã duyệt: bỏ viền mực của mảnh ở màn thưởng và mọi nơi mảnh vải hiện ra, thay bằng bóng đổ mỏng (2–3 pt) và mép trong hơi tối. Khi đặt đủ mảnh, kim chạy dọc mép từng mảnh (mảnh dưới trước), khâu mũi viền chăn (blanket stitch) đắp mảnh lên vải nền; có công tắc thử mũi chạy và mũi quấn mép. Mũi cách mép vào trong đều khoảng 2,5% bề rộng vải, tính bằng phép dời đường viền vào trong (Clipper2 hoặc Level Editor tính sẵn), không thu nhỏ quanh tâm. Màu chỉ tương phản nhẹ theo từng mảnh. Cả lượt khâu 2–2,5 s, tua tối đa 1,5 lần, mỗi mũi một nốt ngũ cung cao dần, cuối lượt giữ nhịp rút chỉ. Viền gợi ý nét đứt của ô trống giữ trong lúc đặt mảnh. Màn tranh tô màu (nếu chọn phong cách đó) giữ viền đen dày nhưng cố định độ dày. Lý do: đường chỉ nét đứt hiện tại thu nhỏ đường viền 88% quanh tâm nên lệch ra ngoài hoặc cắt ngang ở hình có phần mảnh, lõm; viền mực đậm co giãn theo cỡ mảnh làm mất chất vải; ba lớp nét chồng ở cùng mép.
   - **Khâu từng mũi và rút chỉ (bản web 2, 2026-11-07; đã bỏ 2026-11-11, thay bằng ép hoàn thiện):** đường khâu chia thành khoảng 15 mũi rời, mỗi mũi dài 13–21 pt (theo tổng chiều dài đường may), khâu ít nhất 13 mũi mỗi giây. Kim nhảy từng mũi; mỗi mũi phát một nốt ngũ cung cao dần, tiếng kim xuyên vải và rung nhẹ. Sau mũi cuối là nhịp rút chỉ 0,76 s: 0,28 s đầu kim kéo chỉ căng, cả sản phẩm co nhẹ về tâm đường may (5,5% ngang, 4% dọc), dọc mũi khâu hiện nếp nhăn, có tiếng rít chỉ và tiếng gảy dây; 0,48 s sau vải duỗi phẳng, hợp âm ngũ cung và chùm hạt sáng ở hai đầu đường may. Chạm để tua tối đa 1,5 lần.
   - **Khớp tỉ lệ mảnh:** tỉ lệ giữa các mảnh đặt sẵn trong dữ liệu sản phẩm; nếu cả sản phẩm vượt vòng chỉ của vải nền thì chỉ co đồng đều cả sản phẩm, không phóng riêng một mảnh (bản web 2 từng phóng riêng mảnh áo lót và làm nó dài gấp 2,55 lần).
@@ -562,6 +606,7 @@ Người dùng chọn hướng D trên [Bảng Vải Cozy](https://claude.ai/art
 - **Node:** điểm thẳng là tam giác màu kem, điểm cong là chấm tròn màu hồng (đã chốt khi làm bản web); node bị khóa có thêm ghim kim may và viền xám. **Bản web 2 (đã chốt 2026-11-09):** mọi node là ghim tròn hồng bán kính 13,5 pt (to hơn 10,5 pt cũ); node khóa màu nhạt có đầu ghim. Khi nhấc lên, node nở 15% và bóng đổ tách xuống 6,5 pt, mờ rộng ra, để thấy rõ node đang cầm.
   - **Viền sáng quanh node (đã chốt 2026-11-06):** mọi node có một vòng trắng kem mỏng 1,5 px, hơi trong (độ đậm khoảng 70%), bên ngoài nét mực (số tạm). Viền chỉ vừa đủ để nhận thấy, không cần nổi rõ (bản 3 px đã thử và thấy quá rõ); mục đích là để node tách khỏi mọi nền: vải, vùng tô hồng, lớp mờ của nửa gấp. Các hướng khác để node dễ nhìn (node to hơn, màu tương phản hơn, bóng đổ, node khóa nhạt hơn, nhún nhẹ lúc mở màn, cạnh nhạt hơn) người dùng đang cân nhắc, chưa làm.
 - **Khung vải:** bản web để tấm vải rộng khoảng 93% chiều ngang màn hình dọc cho node và viền dễ nhìn, dễ chạm; bố cục bản chính theo mẫu giao diện của người dùng.
+- **Bố cục vùng chơi Unity, phương án A (người dùng duyệt 2026-12-21):** người dùng muốn vùng chơi to nhất có thể; giữ pill level, nút cài đặt và hàng thẻ Hình mẫu / Bộ vải ghép / Độ khớp (y 80–228 pt của khung 390×844). Tấm vải vẫn vuông (đổi sang chữ nhật phải sửa hình học mọi level) và phóng hết bề ngang: **380 pt ở (5, 239)**, viền trắng 3 pt (thẻ 386 pt ở (2, 236), ảnh `fabric_card_wide`), cách hàng thẻ 8 pt; trước đó 362 pt ở (14, 256), viền 8–12 pt. Tấm vải chiếm 97,4% bề ngang khung (trước 92,8%), diện tích tăng khoảng 10%. Nút Gợi ý thu thành nút tròn 60 pt ở góc dưới trái (20, 756), vẫn có badge số lượt, không còn chữ "Gợi ý" (trước là thẻ 106×92 pt ở (20, 724)). Dải trống y 622–756 (134 pt) dưới tấm vải chừa chỗ cho ngón tay khi kéo node ở đáy vải (node nâng 22 pt). Luật tính theo bề rộng vải nên không đổi; số đo bằng pt (nâng node, vùng chạm, bong bóng đầu dây) vẫn giữ đúng pt vì quy đổi theo cỡ vải 380 pt; số theo bề rộng vải (bán kính hút chốt, vùng chọn node) to thêm khoảng 5% theo pt. Riêng `PinParams` (Core) còn ghi cứng bù điểm bắt 8–32 pt theo khung 362 pt, nay tương ứng 8,4–33,6 pt (cần chốt nếu muốn giữ đúng pt).
 - **Thanh khớp:** nằm phía trên vải, cạnh thẻ hình mẫu.
 
 ### Dựng hình
@@ -672,6 +717,8 @@ Mục này là yêu cầu kỹ thuật để đưa game từ bản thử web san
 - **Đo lõi Unity lần đầu (2026-11-11, Editor, Mono, chưa đo trên máy):** dựng mặt nạ và chấm điểm một khung hình mất 1,7 ms với bông hoa gấp đôi (nhiều node nhất, màn gấp nên dựng hai mặt nạ), trung bình 200 khung (test `MaskAndScore_FitsTheFrameBudgetInEditor`). Cao hơn mức hướng tới 1 ms; bản IL2CPP phát hành thường nhanh hơn Editor nhiều. Chưa tối ưu, chờ đo trên máy Android phổ biến; nếu cần thì việc rẻ nhất là chỉ dựng lại mặt nạ khi node hay dây thật sự đổi, và giới hạn tô loang trong khung bao của hình.
 - **Không cấp phát GC trong vòng Update khi đang kéo:** tái dùng mảng đệm cho mặt nạ, đường gấp khúc và danh sách giao điểm.
 - **Mesh:** mesh viền và vùng vải cập nhật lại trên cùng một đối tượng, không tạo mới mỗi khung. Dùng SRP Batcher với Renderer 2D.
+- **Khử răng cưa và HDR (2026-11-12):** URP bật MSAA 4x (trước là 1x, nét chỉ, viền mẫu và mảnh vải dựng bằng mesh bị răng cưa so với bản web vì trình duyệt luôn làm mượt nét vẽ); tắt HDR vì game không dùng bloom hay tonemapping, đỡ băng thông trên điện thoại. MSAA 4x thường rẻ trên GPU dạng tile của điện thoại nhưng chưa đo trên máy: nếu rơi khỏi 60 fps thì về 2x.
+- **Chuyển màn (2026-11-12):** sau khi mảnh đáp vào ô chỉ chờ 0,3 s rồi sang màn kế (trước là 1,5 s, phần còn sót từ bản thử M2 tự chơi lại). Màn kế dựng ngay trong scene Gameplay đang mở, không nạp lại scene (bỏ thời gian nạp và dựng lại camera, HUD, bàn chơi); mảnh cuối của sản phẩm vẫn về Home để may.
 - **Kích thước build:** đề xuất dưới 100 MB cho bản đầu, cần chốt.
 
 ### Input và giao diện
@@ -703,10 +750,13 @@ Mọi khoảng cách và tốc độ trong bản chính thức tính theo bề r
 | Bán kính node vẽ | 13,5 pt | 3,7% |
 | Bán kính hút chốt, "đã cắm" chốt, hút dây | theo bề rộng vải | 4,8%, 4,6%, 3,5% |
 
+Bản Unity từ 2026-12-21 vẽ khung vải 380 pt (phương án A, mục Khung vải): các số theo pt ở bảng trên giữ nguyên pt, phần quy ra bề rộng vải tự tính lại lúc chạy (`InputConfig.ToTouchParams(FabricLayout.FabricSize)`).
+
 ### Dữ liệu và lưu tiến trình
 
 - **Lưu cục bộ** bằng JSON có `schemaVersion`, ghi nguyên tử (ghi file tạm rồi đổi tên) và có bản sao lưu khi file hỏng.
 - **Nội dung lưu:** màn đã qua, thời gian tốt nhất, sản phẩm đã ghép, cài đặt (âm thanh, rung, giảm chuyển động).
+- **Đã làm (2026-12-21):** lưu màn đã qua và cài đặt Nhạc / Âm thanh / Rung (mặc định bật). Màn mở theo thứ tự danh sách: màn ngay sau màn đã qua xa nhất; "Ghép thành phẩm" mở khi qua mọi mảnh của sản phẩm. Bảng chọn màn (bấm pill "Màn N") có trong bản phát hành, màn chưa mở hiện ổ khóa. Panel Cài đặt (nút bánh răng) có Nhạc, Âm thanh, Rung, Chơi lại, Về nhà; mở panel thì màn tạm dừng. Chưa lưu: thời gian tốt nhất, sản phẩm đã ghép, giảm chuyển động. Game chưa có nhạc nền nên công tắc Nhạc chỉ lưu lựa chọn.
 - **Level:** file JSON là bản gốc, có `schemaVersion`; trình kiểm tra hợp lệ chạy trên chính file đó trong Editor và CI. Dữ liệu nhiều loại (loại ghim, điều kiện thắng, hình dạng cạnh) ghi một trường `kind` và dùng bộ chuyển đổi tự viết; không dùng chế độ tự ghi tên kiểu của Newtonsoft (kém an toàn, dễ hỏng khi IL2CPP cắt code).
 
 ### Âm thanh, rung, hiệu ứng
@@ -817,34 +867,174 @@ Vì vậy ngưỡng 92% chỉ dễ chịu với hình đủ to. Với hình nh�
 - **Sản phẩm:** mỗi màn lấp một ô trong bộ vải ghép 4 ô.
 - **Trên màn hình:** thêm bảng kết quả sau mỗi màn (thời gian, lần kéo, gợi ý, đặt lại) so với mục tiêu 30–90 giây, và ô bật để hiện % khớp thật.
 
-### Các mảnh của bản web 2 đã duyệt (đồng bộ sang web-demo 2026-11-12)
+### Đồng bộ web-v2 ngày 2026-11-12 và phạm vi chuyển sang Unity
 
-**Nguồn hiện tại theo yêu cầu đồng bộ (2026-11-11):** lấy nguyên trạng `Prototype/web-v2` làm bản mới nhất, chép một chiều sang `Prototype/web-demo/web` và giữ nguyên v2. Bản demo hiện theo cách tô của v2: có chuyển sắc, bóng tách lớp, cel-shading và highlight trong hình trang trí; mô tả "Màu trơn láng" ở trên là phương án trước lần đồng bộ này, không mô tả hình ảnh web-demo hiện tại. Bộ màn vẫn gồm 6 sản phẩm, 17 mảnh. Các ngày và số đo của những lần ghi nhận trước được giữ làm lịch sử; lần đồng bộ này không đổi code C#, level Unity, sprite, clip âm thanh hay fixture EditMode.
+**Nguồn hiện tại:** `Prototype/web-v2` → `Tools/WebV2/export-unity.js` → Unity, không qua web-demo. Giữ nguyên source v2. Hiện có **9 sản phẩm, 27 mảnh**; Unity đã có đủ 27 level trong `Content/Levels/Chapter01`, 27 màu vải, 9 sản phẩm và fixture riêng trong `Fixtures/WebV2`. 17 fixture `WebDemoV2` và 14 fixture `WebDemo` giữ nguyên làm regression. JSON mới có `ruleset: "web-v2"`, `displayName` và `startGenOverride` khi cần; không có ruleset nghĩa là Legacy để tái hiện dữ liệu cũ.
 
-Người dùng duyệt bản web 2 (`Prototype/web-v2`) làm bản chuẩn để bản Unity làm đồng nhất; toàn bộ được chép sang `Prototype/web-demo`. 6 sản phẩm, 17 mảnh, mọi mảnh ở mức khó. Số đo bằng `node Prototype/web-demo/check.js`.
+**Thứ tự ưu tiên khi lấy context:** source hiện tại (`levels.js` sau `startgen.js`, `game.js`, `check.js`) và số đo chạy thực tế → mục này → nhật ký `CHANGELOG-HANDOFF.md`/`FEELING-SPEC-HANDOFF.md` của v2. Bộ mới gồm 14 mảnh `medium`, 10 mảnh `hard` ngưỡng 97%, 3 mảnh `hell` ngưỡng 98%; không lấy thông số lịch sử ghi đè source. `Fixtures/WebV2/expected.json` lưu hash nguồn để phát hiện v2 tiếp tục thay đổi.
 
-| Sản phẩm | Mảnh (`id`) | Ngưỡng | Node kéo được | Cạnh uốn | Khớp ban đầu | Khi cắm đủ chốt |
-| --- | --- | --- | --- | --- | --- | --- |
-| Kem ốc quế | Viên kem (`scoop`) | 94% | 3 | 2 | 33,3% | 81,5% |
-| Kem ốc quế | Ốc quế (`cone`) | 94% | 2 | 0 | 39,9% | 100% |
-| Cupcake | Đế bánh (`cupcake_base`) | 94% | 4 | 0 | 45,4% | 100% |
-| Cupcake | Kem bánh (`cupcake_frosting`) | 94% | 5 | 2 | 37,9% | 79,5% |
-| Cupcake | Trái tim (`cupcake_heart`) | 94% | 4 | 2 | 25,1% | 78,3% |
-| Vịt vàng | Thân vịt (`duck_body`) | 94% | 5 | 2 | 34,3% | 78,8% |
-| Vịt vàng | Đầu vịt (`duck_head`) | 94% | 5 | 2 | 25,2% | 74,7% |
-| Vịt vàng | Sóng nước (`duck_waves`) | 92% | 5 | 2 | 33,7% | 73,2% |
-| Nấm đỏ | Thân nấm (`mushroom_stem`) | 95% | 4 | 1 | 43,3% | 68,7% |
-| Nấm đỏ | Mũ nấm (`mushroom_cap`) | 95% | 4 | 1 | 25,7% | 62,4% |
-| Nấm đỏ | Cụm cỏ (`mushroom_grass`) | 94% | 3 | 1 | 33,2% | 10,8% |
-| Hạt dẻ | Lá sồi (`oak_leaf`) | 94% | 6 | 2 | 49,6% | 85,4% |
-| Hạt dẻ | Hạt dẻ (`acorn_nut`) | 95% | 4 | 2 | 42,8% | 84,4% |
-| Hạt dẻ | Mũ hạt dẻ (`acorn_cap`) | 95% | 4 | 2 | 34,6% | 74,9% |
-| Hướng dương | Đôi lá (`sunflower_leaves`) | 94% | 4 | 2 | 29,9% | 67,6% |
-| Hướng dương | Vòng cánh hoa (`sunflower_petals`) | 94% | 6 | 2 | 45,1% | 73,9% |
-| Hướng dương | Nhụy hoa (`sunflower_center`) | 94% | 4 | 2 | 36,3% | 75,4% |
+#### Dữ liệu và luật mới của web
 
-- **Nguồn hình (chỉ cho bản demo ý tưởng):** năm sản phẩm Cupcake, Vịt vàng, Nấm đỏ, Hạt dẻ, Hướng dương được tách mảnh theo hình trong `Assets/Docs/ColorPageData` (trích từ một game khác). Người dùng xác nhận 2026-11-12: project hiện là demo ý tưởng, không phát hành. Trước khi phát hành phải thay bằng sản phẩm thiết kế riêng (xem mục Cần chốt).
-- **Không có màn gấp vải:** bộ màn này không còn màn nào dùng kim và gấp đôi; cơ chế gấp vẫn giữ trong Core để dùng lại.
+- **Sản phẩm (snapshot web-v2 2026-11-12, lịch sử):** Màn 1 Kem (2 mảnh), Màn 2 Cupcake (3), Màn 3 Vịt (3), Màn 4 Nấm (3), Màn 5 Hạt dẻ (3), Màn 6 Hướng dương (3), Màn 7 Bonsai (4), Màn 8 Dâu tây sô-cô-la (3), Màn 9 Mèo trong hộp (3: `catbox_box`, `catbox_body`, `catbox_head`, đều Hell). Từ 2026-12-21 chỉ Kem và Mèo trong hộp còn lấy từ web-v2; 7 sản phẩm giữa đã thay (mục Bộ sản phẩm 1.0). Tất cả nối tiếp, không có sản phẩm `standalone`, không có màn gấp vải; cơ chế gấp trong Core vẫn giữ để dùng lại.
+- **Hình học:** nhiều mảnh giảm node phụ, thay bằng `solBendOverride`; `free`, `locked`, `bendFree`, `start`, `place` và `DECOR_TF` đổi theo hình mới. Dùng dữ liệu mới cho cả hình giải đố lẫn hình trong khay/màn may, tránh trộn hình cũ với vị trí ghép mới.
+- **Thứ tự lớp khác thứ tự chơi:** Kem chơi `scoop → cone`, vẽ `cone → scoop`; Bonsai chơi `pot → trunk → moss → canopy`, vẽ `trunk → moss → pot → canopy`; Dâu chơi `berry → leaves → choc`, vẽ `leaves → berry → choc`. Các sản phẩm khác vẽ theo thứ tự chơi. `seams` vẫn là dữ liệu riêng, không suy ra từ thứ tự lớp.
+- **Hình ảnh reference:** Cozy Storybook Ink, bóng/chuyển sắc, trang trí cartoon, `clipTo`/`before`/`after`, ép hoàn thiện và khói nhấc khuôn như v2. Dâu có nền `#FAF0E2`; Mèo trong hộp có nền `#E4F2F6`. Thông số ép không đổi: hạ 0,20 s → dập 0,10 s → nhấc 0,30 s → loang màu 0,60 s → trang trí cách 0,24 s. Hình học/màu/lớp/vị trí sản phẩm và luật tier nhập từ JSON; phần trình diễn ép/decor đã triển khai riêng bằng prefab, Particle System, chuyển động tính trong code và asset bake từ v2, không tự sinh cây object từ level JSON. Xem mục Đặt mảnh và hoàn thiện sản phẩm.
+- **Thao tác:** hủy kéo dây hoặc chạm dây không di chuyển khôi phục độ uốn lúc bắt đầu (`ed.h0`). Giữ luật chốt duy nhất và đánh số lại theo phép xoay/soi gương; thắng cần đủ chốt và đạt ngưỡng.
+- **Menu Unity:** danh sách cuộn trong Game view để chọn 27 mảnh hoặc màn ghép của 9 sản phẩm, tự đóng khi chọn; chức năng chỉ hoạt động trong Play Mode của Editor. UI được lưu sẵn trong prefab tại `GameplayHud/Content/LevelHeader`, dưới SafeFrameFitter, có thể xem/sửa trong Prefab Mode. Không tạo header lúc chạy. Toàn bộ mã selector bọc `UNITY_EDITOR`, cây header có tag `EditorOnly` nên release build và development build đều không chứa menu hay component thiếu script. Vùng safe-area bảo vệ trong Editor mở lên y 8 để ôm header y 16; player giữ y 72 do không có header. Giữ nguyên tọa độ cục bộ MatchBar/SlotRow/InfoCard của Unity; 4 ô Bonsai tự thu kích thước trong khung hàng cũ. Lượt Gợi ý đặt lại theo sản phẩm: 3 bình thường, 1 cho Hell, phần còn lại đi sang mảnh kế cùng sản phẩm; đây là số của demo, không phải thiết kế kinh tế booster production.
+
+#### Tham số độ khó hiện tại (đã áp dụng cho ruleset WebV2 trong Unity)
+
+| Tier | Node tự do tối đa | Cạnh uốn tối đa khi tự chọn | Ngưỡng dự phòng | Độ lệch node | Điểm đầu mục tiêu | Độ lệch kim | Số lần sinh mặc định |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `easy` | 6 | 2 | 95% | 0,12–0,22 | 40–70% | 0,08–0,14 | 400 |
+| `medium` | 9 | 2 | 96% | 0,20–0,35 | 25–50% | 0,12–0,20 | 400 |
+| `hard` | 12 | 5 | 97% | 0,26–0,44 | 10–30% | 0,18–0,28 | 900 |
+| `hell` | 14 | 8 | 98% | 0,38–0,64 | 2–16% | 0,22–0,34 | 2000 |
+
+Ngưỡng trong từng level ưu tiên hơn giá trị dự phòng của `thresholds.js` (Màn 1–5 vẫn 92–95%). `gen` có thể ghi đè tham số sinh: hiện `sunflower_petals` có `gen: { edge: 0.08, tries: 4000 }`, xuất sang `startGenOverride` của Unity. `bendFree` chỉ tự chọn khi chưa được tác giả khai báo. Trình sinh dùng FNV-1a + mulberry32 với khóa `id + ':' + tier`; các trường `seed` trong source không được `startgen.js` đọc. Hell không gấp vải rải node trên khung theo thứ tự free đã xáo trộn, tối đa 24 thử mỗi node, ưu tiên cấu hình nhiều giao cắt trong các ứng viên đạt khoảng điểm; dừng sau 24 ứng viên đạt hoặc hết 2000 lượt. Lõi C# đã tái hiện vị trí của cả 27 mảnh trong dung sai test.
+
+| Phản hồi/nam châm | `easy` / `medium` | `hard` | `hell` |
+| --- | --- | --- | --- |
+| Chốt: hút / thoát / thả là cắm / nhận đã cắm | 0,06 / 0,075 / 0,075 / 0,046 | Như `easy` | Như `easy` |
+| Dây: hút / thoát / thả bật về đích | 0,05 / 0,06 / 0,06 | Như `easy` | Như `easy` |
+| Lực hút node và dây, đường cong | 0,50, smoothstep | Như `easy` | Như `easy` |
+| Giữ trạng thái sẵn sàng (đã sẵn sàng ≥ / ân hạn) | 0,1 s / 0,15 s | Như `easy` | Như `easy` |
+| Hút kim / lực hút kim | 0,025 / 0,60 | Như `easy` | Như `easy` |
+| Bật dây gần thẳng về 0 (ngoài vùng hút / đích thẳng) | 0,018 / 0,022 | Như `easy` | Như `easy` |
+| Nhắc nhịp dây khi để yên | Có | Tắt | Tắt |
+| Bóng mẫu và viền mẫu 1:1 trên bàn | Có | Ẩn lúc chơi, hiện lại khi snap thắng | Ẩn lúc chơi, hiện lại khi snap thắng |
+| Chốt trống | Có | Có | Có |
+| Sóng nhắc ở chốt trống khi để yên 2,8 s (sóng lúc đang kéo node vẫn có) | Có | Tắt | Tắt |
+| Trăng khuyết, nút kéo dây (gợi ý uốn) | Có | Chỉ khi đã cắm đủ chốt theo đúng vòng nối (không chéo dây) | Như `hard` |
+
+**Đổi 2026-12-21 (người dùng chốt theo web-v2 hiện tại):** `hard` cũng giấu hình mẫu như `hell`; `hell` hiện lại chốt trống (trước ẩn); ở cả `hard` và `hell`, sóng nhắc chốt khi để yên tắt và gợi ý uốn chỉ bật khi `PuzzleState.CurveGuideReady` (đủ chốt, mọi cạnh cắt đều có đích). Cờ trong `PuzzleConfig`: `ShowBlueprint`, `IdlePinWaves`, `CurveGuideNeedsPins`; `WebV2BalanceConfig.Apply` đặt theo tier. Unity không có bộ đếm "Chốt: x/y" nên không có dạng `?/?`. Test: `TierDisplayRulesTests`.
+
+**Đổi 2026-12-21, snap (người dùng chốt: "tôi muốn giống bản web, không hút chặt hơn"):** mọi tier dùng chung bộ số nam châm và snap khi thả của web-v2 hiện tại (`Prototype/web-v2/game.js`: `PIN_*`, `MAG_R`, `BEND_*`, `READY_LATCH_*`, `NEEDLE_*`; hàm `pinMagR()`… trả cùng giá trị cho mọi tier). Bảng theo tier cũ (hút chốt 0,048 / 0,034 / 0; hút dây 0,035 / 0,022 / 0; lực 0,5 / 0,32 / 0; nhận đã cắm 0,046 / 0,032 / 0,052; kim 0,025 / 0,015 / 0; bật về thẳng 0,018 / 0,012 / 0,008) là số của snapshot 7daafa, đã bỏ. Độ khó của `hard` và `hell` nay đến từ luật hiển thị ở trên và ngưỡng thắng, không đến từ nam châm hẹp. Chẩn đoán và mô phỏng thả tay: `Assets/Docs/Audit/Web-v2-Parity-2026-12-20.md` mục 6. Test: `WebV2SnapTests`.
+
+`hell` còn tắt snap dây chuyền và tiếng báo node đi vào/ra vùng mẫu; vẫn kiểm tra chốt nội bộ và đánh số lại khi thả tự do. Ba level `catbox` hiện bao phủ Hell trong test; chưa có level Easy trong bộ nội dung mới.
+
+**Cấu hình Unity:** level có ruleset WebV2 đọc `WebV2BalanceConfig.asset` qua `GameplayBalanceConfig.ToPuzzleConfig(level)`. Mỗi tier mang đủ bán kính hút, bán kính thoát, bán kính thả, đường cong smoothstep và Ready latch; `Apply` truyền hết vào `PinParams`, `BendParams`, `ReadyLatchParams`. Trước 2026-12-21 đường này bỏ qua bán kính thoát/thả, smoothstep và tắt Ready latch, nên preset snap ba lớp ở mục Snap khi thả tay không chạy ở màn nào. Menu `GraphNode/Config/Apply Snap Feel Preset` đặt bộ số web cho cả preset Legacy lẫn mọi tier WebV2. Bộ lọc input chống trượt lúc nhấc tay của Unity vẫn giữ. View và điều kiện thắng đọc cùng PuzzleState, tránh báo sẵn sàng theo bán kính khác với Core.
+
+#### Cổng kiểm tra bắt buộc khi làm nội dung mới
+
+- Mọi cặp node lời giải cách nhau ≥0,20 bề rộng vải; lúc đầu mọi cặp có ít nhất một node tự do cách nhau ≥0,20. Không đổi sang pixel cứng (0,20 tương đương 72,4 pt ở khung web rộng 362 pt).
+- Dây cung của mỗi cạnh `bendFree` ở lời giải dài ≥0,28; khi tự chọn bỏ qua cạnh ngắn hơn. Cả đường cong lời giải phải cách biên vải ≥0,030, đường cong lúc đầu ≥0,018; `check.js` lấy 32 khoảng mẫu/cạnh và tính cả bản soi gương nếu có gấp. Trình sinh lọc đường cong lúc đầu với lề 0,019 và 16 khoảng mẫu/cạnh.
+- Lời giải tự chấm ≥99,9%; có `bendFree` thì cắm đủ chốt nhưng giữ dây lúc đầu phải dưới ngưỡng thắng; không có cảnh báo từ trình sinh. Trình sinh còn giữ node tự do cách mọi chốt ≥0,06 và điểm đầu dưới ngưỡng ít nhất 8 điểm.
+- Với `hell`: ≥2 node khóa, tồn tại cặp khóa cách nhau ≥0,25; ≥8 node tự do; ≥3 cạnh `bendFree`; ngưỡng ≥98%. Cả ba mảnh Mèo trong hộp đã qua cổng này.
+
+#### Các mảnh hiện tại và kết quả đo
+
+**Lịch sử (snapshot 2026-11-12).** Bảng dưới đo bằng `node Prototype/web-v2/check.js` ngày 2026-11-12, sau khi chạy `startgen.js`. Cột cắm đủ chốt giữ `startBend`; toàn bộ đáp án tự chấm 100%. Các dòng Cupcake → Dâu đã gỡ khỏi game ngày 2026-12-21 (asset chuyển ra `output/removed-colorpage-products/`); bảng hiện hành ở mục Bộ sản phẩm 1.0.
+
+| Sản phẩm | Mảnh (`id`) | Tier | Ngưỡng | Node kéo | Cạnh uốn | Điểm đầu | Cắm đủ chốt |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kem | `scoop` | medium | 94% | 3 | 2 | 45,1% | 81,5% |
+| Kem | `cone` | medium | 94% | 2 | 0 | 40,2% | 100% |
+| Cupcake | `cupcake_base` | medium | 94% | 4 | 0 | 47,8% | 100% |
+| Cupcake | `cupcake_frosting` | medium | 94% | 4 | 2 | 28,3% | 66,4% |
+| Cupcake | `cupcake_heart` | medium | 94% | 4 | 2 | 47,6% | 75,5% |
+| Vịt | `duck_body` | medium | 94% | 5 | 2 | 33,3% | 90,2% |
+| Vịt | `duck_head` | medium | 94% | 4 | 2 | 35,9% | 67,3% |
+| Vịt | `duck_waves` | medium | 92% | 4 | 2 | 26,2% | 72,8% |
+| Nấm | `mushroom_stem` | medium | 95% | 4 | 1 | 43,1% | 68,4% |
+| Nấm | `mushroom_cap` | medium | 95% | 3 | 1 | 27,8% | 65,6% |
+| Nấm | `mushroom_grass` | medium | 94% | 3 | 1 | 26,7% | 11,6% |
+| Hạt dẻ | `oak_leaf` | medium | 94% | 5 | 2 | 47,0% | 81,8% |
+| Hạt dẻ | `acorn_nut` | medium | 95% | 4 | 2 | 43,7% | 75,2% |
+| Hạt dẻ | `acorn_cap` | medium | 94% | 5 | 2 | 47,5% | 87,7% |
+| Hướng dương | `sunflower_leaves` | hard | 97% | 7 | 2 | 21,4% | 66,4% |
+| Hướng dương | `sunflower_petals` | hard | 97% | 7 | 2 | 29,9% | 70,6% |
+| Hướng dương | `sunflower_center` | hard | 97% | 5 | 5 | 10,9% | 65,1% |
+| Bonsai | `bonsai_pot` | hard | 97% | 4 | 2 | 20,3% | 71,9% |
+| Bonsai | `bonsai_trunk` | hard | 97% | 7 | 2 | 18,9% | 73,7% |
+| Bonsai | `bonsai_moss` | hard | 97% | 4 | 4 | 23,4% | 48,9% |
+| Bonsai | `bonsai_canopy` | hard | 97% | 5 | 1 | 22,1% | 76,0% |
+| Dâu | `strawberry_berry` | hard | 97% | 5 | 4 | 26,2% | 72,6% |
+| Dâu | `strawberry_leaves` | hard | 97% | 5 | 3 | 14,4% | 73,9% |
+| Dâu | `strawberry_choc` | hard | 97% | 7 | 1 | 24,7% | 84,9% |
+| Mèo trong hộp | `catbox_box` | hell | 98% | 8 | 6 | 15,5% | 77,8% |
+| Mèo trong hộp | `catbox_body` | hell | 98% | 8 | 6 | 11,8% | 80,5% |
+| Mèo trong hộp | `catbox_head` | hell | 98% | 8 | 6 | 15,9% | 80,3% |
+
+**Kiểm chứng lần cập nhật Unity:** `node Prototype/web-v2/check.js` đạt 27/27, không cảnh báo sinh; Unity báo catalog 27 level, 0 lỗi; EditMode đạt **734/734**. Jitter p10 của một số mảnh thấp hơn ngưỡng (ví dụ `bonsai_pot` 92,8%, `strawberry_leaves` 92,5%, `catbox_box` 96,3%); ghi nhận để thử tay, không tự hạ ngưỡng nguồn. Chưa kiểm tra hình/âm thanh/chuyển động bằng Play Mode hoặc trên thiết bị.
+
+**Đã chuyển sang Unity:** generator/validator và cấu hình tier mới, fixture riêng 27 mảnh, JSON content và asset/catalog đã nhập qua Editor. Chi tiết file, menu Editor-only, quy trình cập nhật lại và các giới hạn trình diễn nằm ở mục Bàn giao Unity dùng trực tiếp web-v2 trong tài liệu kiến trúc.
+
+**Nguồn hình:** ngoài 5 sản phẩm ColorPageData đã ghi trước đó, Bonsai và Dâu cũng lấy từ bộ này theo nhật ký/source v2. Tổng 7 sản phẩm tham chiếu ColorPageData chỉ dùng demo ý tưởng; **đã thay ngày 2026-12-21** (mục dưới). `Assets/Docs/ShapeData` không nằm trong Resources/StreamingAssets và không asset nào trỏ tới nên không vào build.
+
+### Bộ sản phẩm 1.0 (products-v1, 2026-12-21)
+
+Người dùng duyệt cả 7 sản phẩm ở trang duyệt ngày 2026-12-20 (đề xuất: `Prototype/products-v1/proposal.md`, dữ liệu `shapes.json`). Nhập thẳng vào Unity, không dựng bản web:
+
+1. `node Tools/ProductsV1/export-unity.js`: 22 level JSON (`Content/Levels/Chapter01`), `Content/Fabrics/products-v1-fabrics.json`, `Content/Products/products-v1.json` và `Content/Products/chapter-order.json` (thứ tự chương, nguồn từng sản phẩm, danh sách sản phẩm đã thay, bảng ghi đè tier). Thứ tự chương đặt trong `Tools/ProductsV1/chapters.js`; `Tools/WebV2/export-unity.js` và `export-sewing-art.js` chỉ xuất sản phẩm web-v2 có trong thứ tự này.
+2. `node Tools/ProductsV1/export-sewing-art.js`: art màn may (hình hoàn thiện, mặt nạ bóng loáng, nền sân khấu, lớp decor 10 khung) vào `Art/Sprites/SewingProductsV1`, dựng từ `shapes.json` + `design.js` theo cách tô của trang duyệt (`render.js`); Chrome headless chỉ rasterize SVG. Chạy lại ra cùng từng byte.
+3. Unity: **GraphNode → Content → Import Products V1 Sewing Art** (nhập art, dựng prefab sản phẩm cùng cấu trúc prefab web-v2, chỉ đồng bộ ổ sản phẩm của SewingScreen), rồi **GraphNode → Content → Import Product Content** (áp bảng ghi đè tier, sinh lại vị trí đầu, rồi vải, LevelCatalog, ProductDefinition, ProductCatalog theo thứ tự chương; menu cũ Import Web V2 Content làm cùng việc).
+
+**Hướng độ khó (người dùng chốt 2026-12-21):** `easy` chỉ dùng cho màn hướng dẫn (tutorial); `medium` là màn dễ để làm quen; **đa số màn chơi là `hard` tới `hell`**. Đã áp dụng cùng ngày: Kem → `easy`; Ốc sên giữ `medium`; Túi tote, Gối mây, Áo ủ ấm trà → `hard` (ngưỡng 97% và tham số sinh của hard); Cá voi, Tất Noel, Cú mèo giữ `hard`; Mèo trong hộp giữ `hell`. Kết quả **2 easy, 3 medium, 19 hard, 3 hell**.
+
+**Cách ghi đè tier:** bảng `TIER_OVERRIDES` trong `Tools/ProductsV1/chapters.js` (mảnh, tier, ngưỡng, lý do), xuất vào trường `tierOverrides` của `chapter-order.json`. Không sửa `shapes.json` (giữ đúng bản đã duyệt cùng số đo và hash) và không sửa `Prototype/web-v2`. Exporter products-v1 ghi tier/ngưỡng mới vào level JSON; menu **Import Product Content** áp bảng này cho mọi nguồn (Kem lấy từ web-v2), cho trình sinh Unity sinh lại vị trí đầu, và với mảnh đổi tier coi mọi cảnh báo validator (kể cả khoảng điểm đầu của tier) là lỗi. Kem `easy` giữ ngưỡng 94% đã chốt của nó (ngưỡng trong level ưu tiên hơn số dự phòng 95% của tier).
+
+**Thứ tự chương** (giữ nguyên; từ dễ tới khó: hướng dẫn, làm quen, rồi hard tăng dần, hell cuối):
+
+| Chương | Sản phẩm | Mảnh | Lý do |
+| --- | --- | --- | --- |
+| ch01 | Kem (web-v2) | 2 easy | Màn hướng dẫn: ít node, bóng mẫu và nhắc khi để yên |
+| ch02 | Ốc sên len | 3 medium | Màn làm quen duy nhất: ít cạnh uốn nhất (2 + 1 + 0), độ khớp khi rung ±0,015 cao (94–97%) |
+| ch03 | Túi tote quả lê | 3 hard | Hard đầu tiên, mở đầu bằng Túi không uốn (4 node); Quai túi nhạy (rung p10 93,3%, cắm đủ chốt chưa uốn 45,5%) |
+| ch04 | Gối mây ngủ ngon | 3 hard | Ngôi sao 10 node dạy luật thứ tự vòng |
+| ch05 | Áo ủ ấm trà | 3 hard | Mảnh nào cũng 2 cạnh uốn; Núm hoa tạo hoàn toàn bằng uốn cạnh |
+| ch06 | Cá voi bông | 3 hard | Hard thiết kế sẵn đầu tiên, nhiều node hơn (4–6), rung p10 đều quanh 95% |
+| ch07 | Tất Noel | 4 hard | Khay 4 mảnh như Bonsai cũ |
+| ch08 | Cú mèo trên cành | 3 hard | Có mảnh hard khó nhất (Cành cây 9 node, rung p10 92,3%) |
+| ch09 | Mèo trong hộp (web-v2) | 3 hell | Hell đầu tiên: mỗi mảnh 6 cạnh uốn nhưng dễ đặt hơn (rung p10 96,4–97,2%, điểm đầu 11,8–15,9%) |
+| ch10 | Khinh khí cầu chắp vải (products-hell-v1) | 3 hell | Khó nhất bộ, đặt cuối: điểm đầu trung bình 12,3% (mèo 14,4%); Dây cờ là mảnh nhạy nhất game (rung p10 92,7%, điểm đầu 6,7%) dù chỉ 3–4 cạnh uốn |
+
+**Vị trí đầu:** mảnh hard đã duyệt giữ đúng vị trí đầu lúc duyệt (trình sinh Unity tái tạo được). 9 mảnh nâng lên hard sinh lại theo luật `hard` (điểm đầu 10–30%; `startgen.js` web-v2 và trình sinh Unity ra cùng vị trí). Kem sinh lại theo luật `easy` (40–70%). Mảnh medium (Ốc sên) do trình sinh Unity sinh lại theo luật `medium` đã chốt ở bảng Tham số độ khó (điểm đầu 25–50%), vì lúc thiết kế `build.js` dùng `startgen.js` hiện tại của web-v2, nơi medium đã đổi sang 15–32% (`scramble`, `crossHits` 22, 1200 lần thử) mà chưa chốt cho Unity. Menu nhập tự ghi đè `startPos`/`startBend` khi lệch (mục Cần chốt).
+
+| Sản phẩm | Mảnh (`id`) | Tier | Ngưỡng | Node kéo | Cạnh uốn | Điểm đầu | Cắm đủ chốt |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kem | `scoop` | easy | 94% | 3 | 2 | 56,0% | 81,5% |
+| Kem | `cone` | easy | 94% | 2 | 0 | 46,1% | 100% |
+| Ốc sên len | `snail_leaf` | medium | 94% | 4 | 2 | 42,1% | 82,0% |
+| Ốc sên len | `snail_body` | medium | 94% | 4 | 1 | 29,6% | 81,3% |
+| Ốc sên len | `snail_shell` | medium | 95% | 3 | 0 | 46,3% | 100,0% |
+| Túi tote quả lê | `tote_bag` | hard | 97% | 4 | 0 | 21,5% | 100,0% |
+| Túi tote quả lê | `tote_handle` | hard | 97% | 4 | 2 | 10,1% | 45,5% |
+| Túi tote quả lê | `tote_pear` | hard | 97% | 5 | 2 | 24,9% | 88,8% |
+| Gối mây ngủ ngon | `cloud_body` | hard | 97% | 4 | 2 | 17,4% | 69,8% |
+| Gối mây ngủ ngon | `cloud_moon` | hard | 97% | 4 | 2 | 16,5% | 72,4% |
+| Gối mây ngủ ngon | `cloud_star` | hard | 97% | 5 | 0 | 24,9% | 100,0% |
+| Áo ủ ấm trà | `cozy_dome` | hard | 97% | 4 | 2 | 23,3% | 70,3% |
+| Áo ủ ấm trà | `cozy_spout` | hard | 97% | 4 | 2 | 28,4% | 75,1% |
+| Áo ủ ấm trà | `cozy_bud` | hard | 97% | 3 | 2 | 29,6% | 61,7% |
+| Cá voi bông | `whale_body` | hard | 97% | 6 | 3 | 16,5% | 86,1% |
+| Cá voi bông | `whale_belly` | hard | 97% | 5 | 2 | 20,0% | 85,4% |
+| Cá voi bông | `whale_fin` | hard | 97% | 4 | 2 | 16,1% | 69,1% |
+| Tất Noel | `stocking_leg` | hard | 97% | 6 | 2 | 26,8% | 83,5% |
+| Tất Noel | `stocking_cuff` | hard | 97% | 5 | 3 | 18,2% | 74,5% |
+| Tất Noel | `stocking_heel` | hard | 97% | 4 | 2 | 15,1% | 73,5% |
+| Tất Noel | `stocking_toe` | hard | 97% | 4 | 2 | 27,8% | 76,0% |
+| Cú mèo trên cành | `owl_branch` | hard | 97% | 7 | 2 | 19,5% | 84,6% |
+| Cú mèo trên cành | `owl_body` | hard | 97% | 5 | 3 | 16,1% | 83,6% |
+| Cú mèo trên cành | `owl_face` | hard | 97% | 6 | 2 | 19,7% | 83,1% |
+| Mèo trong hộp | `catbox_box` | hell | 98% | 8 | 6 | 15,5% | 77,8% |
+| Mèo trong hộp | `catbox_body` | hell | 98% | 8 | 6 | 11,8% | 80,5% |
+| Mèo trong hộp | `catbox_head` | hell | 98% | 8 | 6 | 15,9% | 80,3% |
+| Khinh khí cầu chắp vải | `balloon_envelope` | hell | 98% | 8 | 3 | 15,2% | 81,3% |
+| Khinh khí cầu chắp vải | `balloon_basket` | hell | 98% | 8 | 4 | 14,9% | 77,4% |
+| Khinh khí cầu chắp vải | `balloon_bunting` | hell | 98% | 8 | 4 | 6,7% | 76,8% |
+
+Mọi số trong bảng đo ngày 2026-12-21 bằng lõi Unity (`MatchScorer`, cùng cách validator chấm) trên level JSON đã nhập; cả 30 mảnh không còn lỗi hay cảnh báo validator (đo lại sau khi `web-parity-audit` đổi số snap trong `WebV2BalanceConfig`). Test EditMode `ProductsV1ContentTests` kiểm điểm đầu của mảnh hard đã duyệt lệch `shapes.json` không quá 2 điểm, cắm đủ chốt chưa uốn không thắng, và mảnh đổi tier mang đúng tier/ngưỡng mới, không còn cảnh báo nào. `tote_bag`, `cloud_star` (và `cone`, `snail_shell`) không có cạnh uốn nên cắm đủ chốt là thắng; ở hard, độ khó nằm ở chỗ bóng mẫu bị ẩn và nam châm hẹp. Rung p10 thấp nhất: `owl_branch` 92,3%, `balloon_bunting` 92,7%, `tote_handle` 93,3%; ghi nhận để thử tay, không tự hạ ngưỡng.
+
+#### Khinh khí cầu chắp vải (products-hell-v1, 2026-12-21)
+
+Người dùng duyệt H1 và từ chối H2 Bộ đồ len cho bé ngày 2026-12-21 (đề xuất `Prototype/products-hell-v1/proposal.md`). Nhập cùng đường với products-v1: `Tools/ProductsV1` đọc nguồn thứ ba theo `SOURCES` trong `chapters.js`, bỏ qua H2 (`rejected`), ghi `Content/Products/products-hell-v1.json`, `Content/Fabrics/products-hell-v1-fabrics.json`, 3 level JSON và art `Art/Sprites/SewingProductsHellV1` (chạy lại ra cùng từng byte; art 7 sản phẩm v1 không đổi). Menu **Import Products V1 Sewing Art** nay nhập art của cả hai nguồn tự thiết kế và đồng bộ ổ sản phẩm SewingScreen (10 sản phẩm), không đụng bàn ép.
+
+- **Mảnh:** Bóng khí cầu, Giỏ mây, Dây cờ; mỗi mảnh 10 node (8 kéo, 2 ghim khóa đặt xa và lệch nhau để dò hướng khi hình mẫu ẩn), 3–4 cạnh uốn, ngưỡng 98%. Cả ba qua cổng hell và mọi cổng chung; vị trí đầu do `startgen.js` web-v2 sinh lúc duyệt và trình sinh Unity tái tạo đúng (không phải sinh lại). Rung ±0,015 p10: 96,7% / 96,6% / 92,7%.
+- **Chương ch10, sau Mèo trong hộp:** so số đo hai sản phẩm hell: điểm đầu trung bình 12,3% so với 14,4%, mảnh nhạy nhất rung p10 92,7% so với 96,4% (Mèo 96,4–97,2%). Mèo có nhiều cạnh uốn hơn (6 mỗi mảnh) nhưng dễ đặt node hơn, nên làm hell đầu tiên; Khinh khí cầu là màn cuối bộ 1.0.
+- **Nền sân khấu `#E6ECF5`:** khinh khí cầu là cảnh trời, nên lấy xanh trời của Gối mây trong bảng màu 7 sản phẩm v1 thay `#E3ECF2` đề xuất (gần như nhau, nhưng giữ một bảng màu chung). Gối mây ở ch04, cách xa nên không có hai cảnh trời kề nhau. Ghi đè ở `STAGE_OVERRIDES` (`chapters.js`); `shapes.json` giữ đúng bản đã duyệt.
+
+**Kiểm chứng 2026-12-21:** sau khi thêm Khinh khí cầu: catalog **30 level, 0 lỗi, 0 cảnh báo validator** với số snap mới; EditMode **860/861** (chỉ `ReferenceHashes_MatchCurrentWebV2Source`); `GraphNode/Validate/References` OK; preview màn may của Khinh khí cầu render qua prefab thật. Trước đó: catalog 27 level, 0 lỗi validator; `GraphNode/Validate/References` OK; EditMode **816/817** (lỗi duy nhất `ReferenceHashes_MatchCurrentWebV2Source` có từ trước, do web-v2 đổi sau snapshot); sau phân bổ độ khó **825/826** (cùng lỗi đó), menu nhập chạy lần hai không sinh lại gì; ảnh preview màn may của 9 sản phẩm render được qua prefab thật (`GraphNode/Preview/Capture Sewing M3`). Chưa thử Play Mode và thiết bị.
 
 ### Các mảnh của bản web 2 (2026-11-09, lịch sử, đã thay bằng bảng trên)
 
@@ -888,14 +1078,17 @@ Người dùng chỉnh tay bằng bảng ngưỡng trên bản web rồi chốt 
 ### Link bản thử
 
 - [Bản thử hiện tại (bản web 2 đã duyệt): 6 sản phẩm, 17 mảnh](https://claude.ai/artifact/ToGtfCwXudjyDeW74z4thY) (đăng lại 2026-11-12 từ `Prototype/web-demo/web`, phiên bản 65; link xem được với mọi người có link, có 5 sản phẩm chỉ dùng cho demo ý tưởng)
-- Bản web 2 đã duyệt chạy tại chỗ: `node Prototype/web-demo/web/server.js` rồi mở `http://localhost:3000/`. Ảnh màn hoàn thiện của 6 sản phẩm: `node Prototype/web-demo/tools/shot-rewards.js` (Chrome không giao diện).
+- Nguồn chuẩn chạy tại chỗ: `node Prototype/web-v2/server.js` rồi mở địa chỉ server in ra. Hiện có 9 sản phẩm, 27 mảnh; artifact và web-demo là snapshot cũ, không dùng để nhập lại Unity. Lần này chưa cập nhật bản xuất bản web.
 - [Bản thử đời đầu: kéo tương đối, 4 màn, tô đầy, điểm chạy, ghim](https://claude.ai/artifact/B9DyTodTCCdETv1esSkSFf) (lịch sử)
 
 ## Cần chốt và mở rộng sau
 
 Các điểm dưới đây cần chốt trước khi viết code, vì chúng ảnh hưởng tới cấu trúc dữ liệu và thuật toán.
 
-- [ ] Trước khi phát hành: thay 5 sản phẩm tách từ `ColorPageData` (Cupcake, Vịt vàng, Nấm đỏ, Hạt dẻ, Hướng dương) bằng sản phẩm thiết kế riêng, và không đưa `ColorPageData` vào bản build. Hiện chỉ dùng cho demo ý tưởng (người dùng xác nhận 2026-11-12).
+- [x] Đã làm (2026-12-21): thay 7 sản phẩm tách từ `ColorPageData` (Cupcake, Vịt vàng, Nấm đỏ, Hạt dẻ, Hướng dương, Bonsai, Dâu tây sô-cô-la) bằng 7 sản phẩm products-v1 người dùng duyệt 2026-12-20. Asset cũ (level, vải, ProductDefinition, prefab, art) chuyển ra `output/removed-colorpage-products/` kèm `.meta`; `ShapeData` không vào build.
+- [x] Đã làm 2026-12-21: phân bổ độ khó theo hướng tutorial = easy, làm quen = medium, đa số hard–hell. Kem → `easy` (ghi đè trong công cụ products-v1, không sửa web-v2); Ốc sên giữ `medium`; Túi tote, Gối mây, Áo ủ ấm trà → `hard`; Cá voi, Tất Noel, Cú mèo giữ `hard`; Mèo trong hộp `hell` (2 easy, 3 medium, 19 hard, 3 hell). Mảnh đổi tier đã sinh lại vị trí đầu bằng trình sinh Unity và qua validator cùng cổng của tier mới, không hạ ngưỡng, không sửa hình (bảng ở mục Bộ sản phẩm 1.0; ghi đè ở `TIER_OVERRIDES`, `Tools/ProductsV1/chapters.js`). Sản phẩm `hell` mới: người dùng duyệt H1 Khinh khí cầu chắp vải và từ chối H2 Bộ đồ len cho bé (2026-12-21); H1 đã nhập làm ch10 (mục [Khinh khí cầu](#khinh-khí-cầu-chắp-vải-products-hell-v1-2026-12-21)), H2 bị loại trong `SOURCES` của `chapters.js`. Thiết kế thay H2 là H3 Nhím con che ô lá (`Prototype/products-hell-v1/shapes-h3.json`) cũng bị từ chối; người dùng chốt 2026-12-21 tạm dừng làm thêm level/sản phẩm, bộ 1.0 giữ 10 sản phẩm, 30 mảnh (2 easy, 3 medium, 19 hard, 6 hell). File thiết kế H2/H3 giữ lại làm lịch sử.
+- [ ] Luật sinh vị trí đầu `medium`: Unity theo bảng Tham số độ khó (25–50%, 400 lần thử); `startgen.js` hiện tại của web-v2 đã đổi medium sang 15–32% với `scramble`/`crossHits` (khó hơn) nhưng chưa chốt cho Unity. Sau phân bổ độ khó chỉ còn 3 mảnh medium (Ốc sên) dùng luật này, dễ hơn số ở trang duyệt (ví dụ `snail_leaf` 16,2% → 42,1%); Kem nay là `easy`. Chọn: giữ luật hiện tại, hay chốt luật medium mới và chuyển sang lõi Unity.
+- [ ] Art màn may products-v1 (số tạm, `Tools/ProductsV1/export-sewing-art.js`): mỗi mảnh có decor là một lớp bung (gộp decor trong mảnh và phần vẽ đè ngoài mảnh), điểm bung là tâm khung bao lớp; bóng tiếp đất rộng 30% bề ngang sản phẩm (40–80 pt), cao 9,5 pt; nền sân khấu chuyển sắc từ màu nền pha 37% trắng ở tâm. Bóng đổ của mảnh trước che decor mảnh sau chỉ xấp xỉ (giảm 14% độ đậm decor). Chỉnh sau khi người dùng xem trong Play Mode.
 
 - [x] Đã chốt (sửa 2026-11-04): thả tay mà độ khớp đạt ngưỡng thì khóa thao tác, snap và chạy chuỗi hoàn thành ngay; đã bỏ vòng kiểm tra bằng điểm sáng vì thừa. Ghim gác lại; nếu dùng thì kiểm tra tức thì lúc thả tay (mục Ghim).
 - [x] Đã chốt (2026-11-04): giữ ngưỡng thắng mặc định 92%; level nào khó đạt thì tự hạ bằng `winThreshold` riêng. Số đo làm căn cứ: Đo trên 2 mảnh nấm của bản web thử (400 lần mỗi mức, mỗi node không khóa lệch đúng khoảng r khỏi lời giải): lệch 6 pt (0,02 bề rộng vải) thì chỉ 56% (mũ) và 94% (thân) số lần đạt 92%; lệch 10 pt (0,03, cỡ sai số của ngón tay) thì 2% và 25% đạt 92%, nhưng 95% và 100% đạt 85%. Tức là ở 92%, người chơi phải đặt mọi node trong khoảng 2 mm quanh lời giải. Bản web thử đặt `winThreshold` 0,85 riêng cho 2 mảnh nấm. Công cụ "Đề xuất ngưỡng thắng" trong Level Editor nên dùng cách đo này để gợi ý ngưỡng cho từng level.
@@ -919,7 +1112,9 @@ Các điểm dưới đây cần chốt trước khi viết code, vì chúng ả
 - [x] Đã chốt (2026-11-09): số của bản web 2 là giá trị khởi đầu trong ScriptableObject cấu hình, chỉnh lại sau khi thử trên máy thật: khoảng cách tối thiểu lúc đầu 12%, cách chốt 6%; hệ số phạt độ uốn 0,18; bán kính hút chốt 4,8%, "đã cắm" 4,6%; bộ lọc chạm 25 pt và 31 pt; nâng node 22 pt; độ uốn mút lá ±0,16.
 - [x] Đã chốt (2026-11-09): bản Unity đánh số lại theo chốt ngay lúc đang kéo (khi node đang cầm đã nằm trong vùng hút của chốt cuối), để quầng "thả tay là thắng" hiện như mọi cách đặt khác. Bản web 2 chỉ đánh số lại lúc thả.
 - [x] Đã chốt (2026-11-09): quy chuẩn khoảng cách (node 20%, cạnh uốn 28%) là khuyến nghị; trình kiểm tra chỉ cảnh báo, không sửa các màn bản web 2 đang vi phạm.
-- [x] Vùng tô xem trước: bản web 2 tô theo đa giác của sợi chỉ (luật tô nonzero của canvas), không theo mặt nạ chấm điểm như mục Phần tô vùng cắt. Khi viền bắt chéo, phần tô có thể khác phần được chấm (vùng có số vòng quấn bằng 0 nằm trong viền ngoài không được tô nhưng vẫn tính điểm). Đã chốt (2026-11-09): bản Unity tô theo mặt nạ, để người chơi thấy đúng phần được tính điểm; sợi chỉ vẫn vẽ riêng phía trên.
+- [x] Vùng tô xem trước: bản web 2 tô theo đa giác của sợi chỉ (luật tô nonzero của canvas), không theo mặt nạ chấm điểm như mục Phần tô vùng cắt. Khi viền bắt chéo, phần tô có thể khác phần được chấm (vùng có số vòng quấn bằng 0 nằm trong viền ngoài không được tô nhưng vẫn tính điểm). Đã chốt (2026-11-09): bản Unity tô theo mặt nạ, để người chơi thấy đúng phần được tính điểm; sợi chỉ vẫn vẽ riêng phía trên. Sửa 2026-11-12 (người dùng duyệt): mặt nạ 200×200 cho mép mềm, kém sắc hơn bản web, nên viền không tự cắt tô bằng đa giác (cùng vùng với mặt nạ), chỉ viền tự cắt và màn gấp mới tô bằng mặt nạ (mục Phần tô vùng cắt).
+- [ ] Snap khi thả tay (mục cùng tên, số tạm 2026-11-12): chốt hút 6%, thoát và snap khi thả 7,5%; dây hút 5%, thoát và snap 6%; giữ sẵn sàng 0,1 s / 0,15 s; bỏ cú trượt 0,08 s, đứng yên 6 pt, trượt tối đa 40 pt. Chỉnh sau khi thử trên máy thật.
+- [ ] Vị trí đầu và tầm snap mới: quy tắc sinh vị trí đầu giữ node cách chốt tối thiểu 6%, bằng vùng hút mới và nhỏ hơn tầm snap khi thả 7,5%. Không node nào bắt đầu trong vùng hút; 4 màn có node bắt đầu trong tầm snap khi thả: duck_body (6,4%), mushroom_stem (6,5%), sunflower_petals (7%), oak_leaf (7,3%), nhích nhẹ rồi thả là cắm (cả 4 đã gỡ cùng bộ ColorPageData ngày 2026-12-21; chưa đo lại cho 22 mảnh mới). Chọn: nâng khoảng cách tối thiểu lúc sinh lên 7,5% và sinh lại các màn này, hay chấp nhận.
 - [ ] Đặt mảnh và hoàn thiện sản phẩm: có cho bỏ qua không? Khoảng cách tự hút, bán kính bo góc vải nền và thời lượng chuỗi hoàn thiện đặt trong ScriptableObject, số cụ thể cần chốt.
 
 **Mở rộng sau prototype:** điểm liên kết, điểm trên ray, cạnh cứng, cạnh co giãn, gấp vải đối xứng, vải họa tiết, khoét lỗ, nhiều mảnh trên một tấm vải, meta tiệm may và khách hàng. Trường `tags` trong dữ liệu level và các giao diện ở phần kiến trúc đã chừa sẵn chỗ cho những cơ chế này.

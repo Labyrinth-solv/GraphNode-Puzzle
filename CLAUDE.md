@@ -1,5 +1,11 @@
 # CLAUDE.md — GraphNode Puzzle
 
+> Đọc và tuân theo quy ước chung tại `AGENTS.md` (phân vai agent, kiểm chứng, MCP, bản quyền asset, phát hành). Khi lệch nhau, nội dung riêng trong file này được ưu tiên.
+
+## Bàn giao hiện tại (2026-11-12)
+
+Đọc **`Assets/Docs/GraphNode-M3-Handoff-2026-11-12.md` trước khi tiếp tục M3**. Đã dựng trình diễn hoàn thiện bằng prefab/native FX, nhưng chưa đóng M3: đã bỏ Animator (chuyển động tính trong code, số trong `SewingFinishConfig` và prefab), còn resync snapshot web đang đổi và kiểm tra Play Mode/thiết bị. Người dùng chốt giữ nhãn “Hoàn thành” + “Màn tiếp” theo web-v2, không thêm bảng thống kê sau mỗi mảnh. Level Editor M4 chưa bắt đầu.
+
 Game mobile Unity dạng giải đố: kéo node của một đồ thị cho viền ngoài khớp hình mẫu, cắt miếng vải rồi ghép vào sản phẩm. Dự án làm theo chuẩn production.
 
 ## Nguồn sự thật
@@ -7,6 +13,7 @@ Game mobile Unity dạng giải đố: kéo node của một đồ thị cho vi�
 - Đặc tả: `Assets/Docs/GraphNode-Puzzle-Dac-ta.md`. Đọc mục liên quan trước khi làm một tính năng. Đổi luật hay cơ chế thì cập nhật đặc tả trong cùng thay đổi.
 - Hai file Markdown trong `Assets/Docs` là bản gốc. Bản đặc tả trên Claude Docs chỉ để đọc và bình luận; sửa ở bản gốc trước rồi mới đồng bộ.
 - Kiến trúc: `Assets/Docs/GraphNode-Puzzle-Kien-truc.md` (assembly, thư mục, công nghệ, luồng dữ liệu, cách thêm meta). Đổi cấu trúc hay thêm công nghệ thì cập nhật tài liệu này.
+- **Nguồn level hiện tại (người dùng chốt 2026-11-12):** lấy trực tiếp `Prototype/web-v2`, không đi qua `web-demo` và không sửa v2. Chạy `node Tools/WebV2/export-unity.js`, rồi menu `GraphNode/Content/Import Web V2 Content`. Giữ vị trí thanh Độ khớp và Bộ vải ghép của Unity. Header được lưu sẵn trong `GameplayHud/Content/LevelHeader`, dưới `SafeFrameFitter`, không tạo lúc chạy. Menu chỉ hoạt động trong Play Mode của Editor; code bọc `UNITY_EDITOR`, cả cây header mang tag `EditorOnly` để bị loại khỏi build.
 - Bản thử web chỉ là demo luật lõi (link ở mục "Link bản thử" trong đặc tả). Chỉ dùng luật lõi và số liệu của nó làm giá trị đối chiếu cho test. **Không** lấy bản thử làm gốc cho hình ảnh, giao diện, cấu trúc code hay meta, và không chép mã của nó. Giao diện bản chính thức theo mẫu người dùng cung cấp.
 - Không tự bịa số cân bằng. Thông số chưa có trong đặc tả thì hỏi, hoặc đặt giá trị tạm trong ScriptableObject và ghi vào mục "Cần chốt" của đặc tả.
 
@@ -14,7 +21,7 @@ Game mobile Unity dạng giải đố: kéo node của một đồ thị cho vi�
 
 - Claude được tự dựng và sửa giao diện (bố cục, prefab, Canvas, thiết lập nhập sprite UI) để đạt chuẩn production, không cần hỏi trước từng thay đổi. Báo lại đã đổi gì trong phần tổng kết.
 - Giao diện production nằm trong prefab và Canvas; không dựng bố cục bằng `new GameObject` trong code chạy.
-- Màn chơi bản demo bám bản web (vị trí, màu, nét) làm mốc đối chiếu.
+- Màn chơi lấy level, luật tier, màu và vị trí ghép sản phẩm từ web-v2; thanh Độ khớp và Bộ vải ghép giữ bố cục Unity hiện tại. Ngoại lệ này có ưu tiên hơn mô tả bố cục web ở tài liệu lịch sử.
 - Bố cục chuẩn của màn Home là wireframe dọc `Assets/Docs/GraphNode-Puzzle-Wireframe-Home.html`. Code cho Home bám vị trí các vùng trong đó, không tự đặt bố cục khác.
 
 ## Nền tảng
