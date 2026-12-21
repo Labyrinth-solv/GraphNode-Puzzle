@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Threading;
 using GraphNode.App.Flow;
 using GraphNode.Foundation.Messaging;
@@ -6,6 +8,9 @@ using GraphNode.Services;
 using GraphNode.App.Bootstrap;
 using GraphNode.Services.Audio;
 using GraphNode.Services.Localization;
+using GraphNode.Services.Save;
+using GraphNode.Services.Settings;
+using GraphNode.Meta.Progression;
 using UnityEngine;
 
 namespace GraphNode.App.Scopes
@@ -26,6 +31,8 @@ namespace GraphNode.App.Scopes
         public IAudioService Audio { get; }
         public IHaptics Haptics { get; }
         public ISaveService Save { get; }
+        public IPlayerSettings Settings { get; }
+        public IProgression Progression { get; }
         public IAnalytics Analytics { get; }
         public ILocalizer Localizer { get; }
         public IClock Clock { get; }
@@ -42,18 +49,24 @@ namespace GraphNode.App.Scopes
             _host = host;
             Bus = new MessageBus();
             var audioLibrary = assets != null ? assets.AudioLibrary : null;
-            Audio = audioLibrary != null ? new AudioService(audioLibrary, host.transform) : new NullAudioService();
+            var rig = host.AudioRig;
+            Audio = audioLibrary != null && rig != null ? new AudioService(audioLibrary, rig.Voices, rig.Loops) : new NullAudioService();
 #if UNITY_ANDROID && !UNITY_EDITOR
             Haptics = new Services.Haptics.AndroidHaptics();
 #else
             // iOS làm khi bắt đầu build iOS (tài liệu kiến trúc mục 8)
             Haptics = new NullHaptics();
 #endif
-            Save = new MemorySaveService();
+            var save = new FileSaveService(Path.Combine(Application.persistentDataPath, SaveFileName));
+            save.Load();
+            Save = save;
+            Settings = new PlayerSettingsService(Save, Audio, Haptics, host.destroyCancellationToken);
+            var levels = assets != null ? assets.Levels : null;
+            Progression = levels != null ? new ProgressionService(levels, Save, Bus, host.destroyCancellationToken) : new OpenProgression();
             Analytics = new NullAnalytics();
             Localizer = assets != null && assets.Strings != null ? new TableLocalizer(assets.Strings) : new KeyLocalizer();
             Clock = new UnityClock();
-            Transition = new SceneTransition();
+            Transition = new SceneTransition(host.TransitionCover);
             Flow = new GameFlow(Transition);
         }
 
@@ -61,31 +74,39 @@ namespace GraphNode.App.Scopes
         /// Dựng phạm vi App nếu chưa có. Boot gọi đầu tiên; Home và Gameplay cũng gọi để bấm Play thẳng từ scene đó
         /// trong Editor vẫn chạy được.
         /// </summary>
-        /// <param name="assets">Clip âm thanh và bảng chuỗi (scene đầu tiên dựng phạm vi đưa vào); null thì âm thanh im và chữ
-        /// hiện khóa.</param>
-        public static AppScope EnsureCreated(AppAssets assets = null)
+        /// <param name="assets">Prefab AppRoot, clip âm thanh và bảng chuỗi (scene đầu tiên dựng phạm vi đưa vào). Bắt buộc
+        /// có prefab AppRoot: thiếu thì báo lỗi ngay thay vì tự dựng đối tượng lúc chạy.</param>
+        public static AppScope EnsureCreated(AppAssets assets)
         {
             // phạm vi cũ đã bị hủy (host là null theo Unity) thì dựng lại, không trả về dịch vụ đã chết
             if (Current != null && Current._host != null) return Current;
+            var prefab = assets != null ? assets.AppRoot : null;
+            if (prefab == null)
+                throw new InvalidOperationException("[App] AppAssets thiếu prefab AppRoot (chạy menu GraphNode/Setup/Build App Root)");
             Application.targetFrameRate = TargetFrameRate;
-            var go = new GameObject("[AppScope]");
-            Object.DontDestroyOnLoad(go);
-            var host = go.AddComponent<AppScopeHost>();
-            // một AudioListener duy nhất sống suốt phiên, để scene nào cũng nghe được mà không trùng listener
-            go.AddComponent<AudioListener>();
+            var host = UnityEngine.Object.Instantiate(prefab);
+            host.name = "[AppScope]";
+            UnityEngine.Object.DontDestroyOnLoad(host.gameObject);
             Current = new AppScope(host, assets);
             return Current;
         }
+
+        /// <summary>Ghi save ngay; host gọi khi ứng dụng vào nền hoặc thoát (hệ điều hành có thể giết tiến trình không báo).</summary>
+        internal void FlushNow()
+        {
+            if (Save is FileSaveService file) file.Flush();
+        }
+
+        // Editor và bản build dùng file riêng để chơi thử trong Editor không ghi đè tiến trình thật trên cùng máy
+#if UNITY_EDITOR
+        private const string SaveFileName = "save_editor.json";
+#else
+        private const string SaveFileName = "save.json";
+#endif
 
         internal static void Release(AppScopeHost host)
         {
             if (Current != null && Current._host == host) Current = null;
         }
-    }
-
-    /// <summary>Giữ vòng đời của phạm vi App trên một GameObject không bị hủy khi đổi scene.</summary>
-    public sealed class AppScopeHost : MonoBehaviour
-    {
-        private void OnDestroy() => AppScope.Release(this);
     }
 }

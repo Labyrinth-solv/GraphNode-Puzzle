@@ -1,12 +1,15 @@
 using UnityEngine;
+using GraphNode.Foundation.Validation;
 
 namespace GraphNode.Gameplay.View
 {
     /// <summary>Cây kéo chạy viền (prefab Scissors): gốc đặt ở đinh tán, hai nửa lưỡi xoay quanh đinh tán để mở khép.</summary>
     public sealed class ScissorsRig : MonoBehaviour
     {
-        [SerializeField] private Transform bladeUp;
-        [SerializeField] private Transform bladeDown;
+        [Tooltip("Nửa lưỡi trên của cây kéo")]
+        [SerializeField, Required] private Transform bladeUp;
+        [Tooltip("Nửa lưỡi dưới của cây kéo")]
+        [SerializeField, Required] private Transform bladeDown;
         [Tooltip("Cỡ thiết kế của cây kéo (pt), dùng để phóng khi cần cỡ khác (cảnh cắt 20 pt)")]
         [SerializeField] private float designSize = 17f;
 

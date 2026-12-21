@@ -25,3 +25,23 @@ MonoBehaviour:
     value: "Ho\xE0n th\xE0nh!"
   - key: sew.next
     value: "M\xE0n ti\u1EBFp"
+  - key: settings.title
+    value: "C\xC0I \u0110\u1EB6T"
+  - key: settings.retry
+    value: "CH\u01A0I L\u1EA0I"
+  - key: settings.home
+    value: "V\u1EC0 NH\xC0"
+  - key: header.level
+    value: "M\xE0n {0}"
+  - key: menu.section
+    value: "M\xE0n {0} \xB7 {1}"
+  - key: menu.sew
+    value: "Gh\xE9p th\xE0nh ph\u1EA9m"
+  - key: tier.easy
+    value: "D\u1EC5"
+  - key: tier.medium
+    value: "Trung b\xECnh"
+  - key: tier.hard
+    value: "Kh\xF3"
+  - key: tier.hell
+    value: "\u0110\u1ECBa ng\u1EE5c"

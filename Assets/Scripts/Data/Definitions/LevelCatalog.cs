@@ -18,6 +18,7 @@ namespace GraphNode.Data.Definitions
         public sealed class Entry
         {
             public string id;
+            public string displayName;
             public TextAsset json;
             [Tooltip("Sinh lại từ file level: chương, sản phẩm, ô trong sản phẩm (để sắp thứ tự chơi mà không đọc JSON)")]
             public string chapterId;
@@ -25,6 +26,7 @@ namespace GraphNode.Data.Definitions
             public int slotIndex;
         }
 
+        [Tooltip("Danh sách level theo thứ tự chơi")]
         [SerializeField] private List<Entry> levels = new List<Entry>();
 
         public IReadOnlyList<Entry> Levels => levels;

@@ -11,10 +11,15 @@ namespace GraphNode.Data.Configs
     public sealed class InputConfig : ScriptableObject
     {
         [Header("Theo bề rộng vải")]
+        [Tooltip("Vùng chọn node/dây nhỏ nhất (bề rộng vải)")]
         [SerializeField] private float pickMin = 0.088f;
+        [Tooltip("Vùng chọn node/dây lớn nhất (bề rộng vải)")]
         [SerializeField] private float pickMax = 0.22f;
+        [Tooltip("Vùng tìm dây quanh ngón tay (bề rộng vải)")]
         [SerializeField] private float edgeSearch = 0.088f;
+        [Tooltip("Đoạn giữa dây bắt được bắt đầu từ tỉ lệ này (0–0,5)")]
         [SerializeField, Range(0f, 0.5f)] private float edgeMidStart = 0.25f;
+        [Tooltip("Đoạn giữa dây bắt được kết thúc ở tỉ lệ này (0,5–1)")]
         [SerializeField, Range(0.5f, 1f)] private float edgeMidEnd = 0.75f;
 
         [Header("Theo pt")]
@@ -31,9 +36,20 @@ namespace GraphNode.Data.Configs
         [Tooltip("Trượt quá mức này mới tính là có kéo (dưới mức là chạm rồi nhấc)")]
         [SerializeField] private float moveThresholdPt = 8f;
 
+        [Header("Trượt lúc nhấc tay")]
+        [Tooltip("Lúc thả, dùng vị trí ngón tay của ngần này giây trước nếu đoạn cuối là cú trượt lúc nhấc tay; 0 là tắt")]
+        [SerializeField] private float releaseRewindSeconds;
+        [Tooltip("Trước cú trượt, ngón tay coi là đứng yên khi nhích dưới mức này trong cùng một quãng thời gian")]
+        [SerializeField] private float releaseStillPt = 6f;
+        [Tooltip("Cú trượt dài hơn mức này là cố ý (vuốt), không lùi")]
+        [SerializeField] private float releaseMaxSlipPt = 40f;
+
         public float LiftPt => liftPt;
         public float LiftRampPt => liftRampPt;
         public float MoveThresholdPt => moveThresholdPt;
+        public float ReleaseRewindSeconds => releaseRewindSeconds;
+        public float ReleaseStillPt => releaseStillPt;
+        public float ReleaseMaxSlipPt => releaseMaxSlipPt;
 
         /// <param name="fabricWidthPt">Bề rộng khung vải trên màn hình, đo bằng pt.</param>
         public TouchParams ToTouchParams(float fabricWidthPt)

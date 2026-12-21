@@ -9,6 +9,9 @@ namespace GraphNode.Data.Serialization
     {
         [JsonProperty("schemaVersion")] public int SchemaVersion;
         [JsonProperty("id")] public string Id;
+        [JsonProperty("displayName")] public string DisplayName;
+        [JsonProperty("ruleset")] public string Ruleset;
+        [JsonProperty("startGenOverride")] public StartGenOverrideDto StartGenOverride;
         [JsonProperty("chapterId")] public string ChapterId;
         [JsonProperty("productId")] public string ProductId;
         [JsonProperty("slotIndex")] public int SlotIndex;
@@ -26,6 +29,12 @@ namespace GraphNode.Data.Serialization
         [JsonProperty("fold")] public FoldDto Fold;
         [JsonProperty("fabricId")] public string FabricId;
         [JsonProperty("tags")] public string[] Tags;
+    }
+
+    public sealed class StartGenOverrideDto
+    {
+        [JsonProperty("edge")] public float? FabricMargin;
+        [JsonProperty("tries")] public int? MaxTries;
     }
 
     public sealed class NodeDto

@@ -67,6 +67,10 @@ namespace GraphNode.Core.Levels
         }
 
         public static ValidatorParams WebDemo => new ValidatorParams(BendPenaltyParams.WebDemo, PinParams.WebDemo, StartGenParams.WebDemo, TierParams.WebDemo);
+
+        public static ValidatorParams ForLevel(LevelModel level) => level.Ruleset == LevelRuleset.WebV2
+            ? new ValidatorParams(BendPenaltyParams.WebDemo, PinParams.WebDemo, StartGenParams.WebV2(level), TierParams.WebV2)
+            : WebDemo;
     }
 
     /// <summary>
@@ -136,8 +140,46 @@ namespace GraphNode.Core.Levels
                 report.Add(IssueSeverity.Error, "needle_start_out_of_range", $"needle starts at {startLine:0.###}, allowed {p.StartGen.NeedleFloor:0.###}–{level.Fold.SolutionLine:0.###}");
 
             CheckRegeneration(level, p, report);
+            if (level.Ruleset == LevelRuleset.WebV2) CheckWebV2(level, topo, shape, self, p, report);
             CheckAlternativePlacements(level, topo, solution, mask, scorer, board, relabeler, solMask, solLine, report);
             return report;
+        }
+
+        private static void CheckWebV2(LevelModel level, RingTopology topo, IEdgeShape shape, float self,
+            ValidatorParams p, ValidationReport report)
+        {
+            const float epsilon = 1e-6f;
+            if (self < 0.999f) report.Add(IssueSeverity.Error, "solution_not_exact", $"solution scores {self:P3}");
+            for (int i = 0; i < level.NodeCount; i++)
+            for (int j = i + 1; j < level.NodeCount; j++)
+            {
+                if (Float2.Distance(level.Solution[i], level.Solution[j]) < 0.20f - epsilon)
+                    report.Add(IssueSeverity.Error, "solution_nodes_too_close", $"nodes {i},{j} are closer than 0.20");
+                if ((!level.Locked[i] || !level.Locked[j]) && Float2.Distance(level.Start[i], level.Start[j]) < p.StartGen.MinGap - epsilon)
+                    report.Add(IssueSeverity.Error, "start_nodes_too_close", $"nodes {i},{j} are closer than {p.StartGen.MinGap}");
+            }
+            foreach (int k in level.BendFree)
+                if (Float2.Distance(level.Solution[topo.RingNode(k)], level.Solution[topo.RingNode((k + 1) % topo.RingLength)]) < 0.28f - epsilon)
+                    report.Add(IssueSeverity.Error, "bend_edge_too_short", $"bendFree[{k}] is shorter than 0.28");
+            var buffer = new Float2[33];
+            if (!StartPositionGenerator.CurvesWithinBounds(topo, shape, level.Solution, new SolutionBends(level, topo).Bends,
+                level.Fold?.SolutionLine ?? 0f, 0.030f - epsilon, 32, buffer))
+                report.Add(IssueSeverity.Error, "solution_curve_out_of_bounds", "solution curve must keep a 0.030 margin");
+            if (!StartPositionGenerator.CurvesWithinBounds(topo, shape, level.Start, level.StartBend,
+                level.Fold?.StartLine ?? 0f, 0.018f - epsilon, 32, buffer))
+                report.Add(IssueSeverity.Error, "start_curve_out_of_bounds", "start curve must keep a 0.018 margin");
+            if (level.Difficulty != Difficulty.Hell) return;
+            int free = 0, locked = 0;
+            float lockSpan = 0f;
+            for (int i = 0; i < level.NodeCount; i++)
+            {
+                if (!level.Locked[i]) { free++; continue; }
+                locked++;
+                for (int j = i + 1; j < level.NodeCount; j++)
+                    if (level.Locked[j]) lockSpan = Math.Max(lockSpan, Float2.Distance(level.Solution[i], level.Solution[j]));
+            }
+            if (free < 8 || locked < 2 || lockSpan < 0.25f || level.BendFree.Length < 3 || level.WinThreshold < 0.98f)
+                report.Add(IssueSeverity.Error, "hell_requirements", "Hell requires 8 free nodes, 2 anchors spaced 0.25, 3 bends, threshold 0.98");
         }
 
         private static void CheckRegeneration(LevelModel level, ValidatorParams p, ValidationReport report)
@@ -145,6 +187,8 @@ namespace GraphNode.Core.Levels
             if (level.KeepStart) return;
             var regen = StartPositionGenerator.Generate(level, p.Tier(level.Difficulty), p.StartGen, p.Penalty, level.BendFree,
                 StartPositionGenerator.DefaultSeedKey(level));
+            if (level.Ruleset == LevelRuleset.WebV2 && (regen.UsedFallback || regen.RangeError > 0f))
+                report.Add(IssueSeverity.Error, "start_generation_failed", "generator could not satisfy spacing and tier score");
             for (int i = 0; i < level.NodeCount; i++)
             {
                 if (Float2.Distance(regen.Start[i], level.Start[i]) <= StartRegenTolerance) continue;

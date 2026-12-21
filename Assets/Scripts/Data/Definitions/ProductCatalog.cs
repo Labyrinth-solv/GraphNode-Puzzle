@@ -8,6 +8,7 @@ namespace GraphNode.Data.Definitions
     [CreateAssetMenu(menuName = "GraphNode/Product Catalog", fileName = "ProductCatalog")]
     public sealed class ProductCatalog : ScriptableObject
     {
+        [Tooltip("Các sản phẩm có thể ghép, tra theo id")]
         [SerializeField] private List<ProductDefinition> products = new List<ProductDefinition>();
 
         public IReadOnlyList<ProductDefinition> Products => products;

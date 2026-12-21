@@ -8,6 +8,7 @@ namespace GraphNode.Data.Definitions
     [CreateAssetMenu(menuName = "GraphNode/Fabric Catalog", fileName = "FabricCatalog")]
     public sealed class FabricCatalog : ScriptableObject
     {
+        [Tooltip("Các vải của game, tra theo id")]
         [SerializeField] private List<FabricDefinition> fabrics = new List<FabricDefinition>();
 
         public bool TryGet(string fabricId, out FabricDefinition fabric)

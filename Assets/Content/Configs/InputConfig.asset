@@ -23,3 +23,6 @@ MonoBehaviour:
   liftPt: 22
   liftRampPt: 14
   moveThresholdPt: 8
+  releaseRewindSeconds: 0.08
+  releaseStillPt: 6
+  releaseMaxSlipPt: 40

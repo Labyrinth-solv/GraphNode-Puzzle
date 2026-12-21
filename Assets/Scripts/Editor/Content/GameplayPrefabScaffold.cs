@@ -122,9 +122,10 @@ namespace GraphNode.Editor.Content
             string path = WorldFolder + "/PuzzleBoard.prefab";
             if (Existing<GameObject>(path) != null) return;
             var go = new GameObject("PuzzleBoard");
-            // khung vải: thẻ trắng 378×386 pt, góc trên trái ở (6, 244) của bố cục 390×844, tâm ở (195, 437)
-            var fabric = AddSprite(Child(go.transform, "Fabric"), "fabric_card", OrderFabric);
-            fabric.transform.position = FabricLayout.LayoutToWorld(195f, 437f);
+            // khung vải: thẻ trắng viền 3 pt ôm tấm vải (FabricLayout), tâm trùng tâm vải
+            var fabric = AddSprite(Child(go.transform, "Fabric"), "fabric_card_wide", OrderFabric);
+            fabric.transform.position = FabricLayout.LayoutToWorld(FabricLayout.FabricX + FabricLayout.FabricSize * 0.5f,
+                FabricLayout.FabricY + FabricLayout.FabricSize * 0.5f);
             var fill = Child(go.transform, "Fill").AddComponent<SpriteRenderer>();
             fill.sortingOrder = OrderFill;
             var ghost = MeshLayer(go.transform, "Ghost", OrderGhost);
@@ -159,6 +160,8 @@ namespace GraphNode.Editor.Content
                 bool changed = false;
                 changed |= EnsureLayer(root.transform, so, "readyGlow", "ReadyGlow", OrderZips);
                 changed |= EnsureLayer(root.transform, so, "effects", "Effects", OrderTrail);
+                // vùng tô theo đa giác sợi chỉ, cùng lớp vẽ với Fill theo mặt nạ
+                changed |= EnsureLayer(root.transform, so, "fillPolygon", "FillPolygon", OrderFill);
                 if (changed)
                 {
                     so.ApplyModifiedPropertiesWithoutUndo();
@@ -248,11 +251,13 @@ namespace GraphNode.Editor.Content
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.planeDistance = 5f;
             canvas.sortingOrder = OrderHud;
+            // dự án Linear: màu đỉnh UI hiểu theo sRGB để mã màu hex (thẻ, mảnh vải) hiện đúng như bản web
+            canvas.vertexColorAlwaysGammaSpace = true;
             var scaler = root.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             // chuẩn Canvas mục 5.13: 390×844 pt nhân 3, cùng hệ với prefab UI của người dùng (Booster, Slot)
             scaler.referenceResolution = new Vector2(FabricLayout.ScreenWidth, FabricLayout.ScreenHeight) * UiScale;
-            // giống CameraFit: luôn chứa trọn khung 390×844, màn hình dài hay rộng hơn thì lộ thêm nền
+            // luôn chứa trọn khung 390×844, màn hình dài hay rộng hơn thì lộ thêm nền
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             scaler.referencePixelsPerUnit = 100f;
             root.AddComponent<GraphicRaycaster>();
@@ -262,11 +267,15 @@ namespace GraphNode.Editor.Content
             content.anchorMin = content.anchorMax = new Vector2(0.5f, 0.5f);
             content.pivot = new Vector2(0.5f, 0.5f);
             content.anchoredPosition = Vector2.zero;
+            // khung thu vào vùng an toàn (tai thỏ, thanh home) cùng cách với CameraFit
+            content.gameObject.AddComponent<SafeFrameFitter>();
 
             var pattern = Rect(content, "PatternCard", 20f, 80f, 140f, 148f);
             SlicedImage(pattern, "ui_card_outlined");
             var patternLabel = Label(pattern, "Label", 0f, 12f, 140f, 18f, TextAlignmentOptions.Center);
             var mini = Rect(pattern, "MiniShape", 24f, 39f, 92f, 92f).gameObject.AddComponent<UIShapeGraphic>();
+            // nét đứt như bản web (2 pt, vạch 5 pt, cách 4 pt); UIShapeGraphic đo theo đơn vị Canvas nên nhân 3
+            mini.SetLineStyle(2f * UiScale, 5f * UiScale, 4f * UiScale);
             mini.raycastTarget = false;
 
             var info = Rect(content, "InfoCard", 172f, 80f, 198f, 148f);
@@ -291,7 +300,8 @@ namespace GraphNode.Editor.Content
             var markerHigh = Marker(track, "MarkerHigh");
             SlicedImage(Rect(bar, "Frame", 0f, 0f, 174f, 26f), "bar_frame").raycastTarget = false;
 
-            // nút Gợi ý: prefab Booster của người dùng, ô đầu của hàng booster (20, 724), 106×92
+            // nút Gợi ý: prefab Booster của người dùng ở góc dưới trái; dáng tròn 60 pt (ảnh ui_round_button, ẩn tên) chỉnh
+            // trong prefab GameplayHud
             var boosterAsset = Existing<GameObject>(BoosterPrefab);
             Button hintButton = null;
             TMP_Text hintCount = null, hintLabel = null;
@@ -300,7 +310,7 @@ namespace GraphNode.Editor.Content
             {
                 var booster = (GameObject)PrefabUtility.InstantiatePrefab(boosterAsset, content);
                 booster.name = "HintBooster";
-                Place((RectTransform)booster.transform, 20f, 724f, 106f, 92f);
+                Place((RectTransform)booster.transform, 20f, 756f, 60f, 60f);
                 hintButton = booster.GetComponent<Button>();
                 hintCount = booster.transform.Find("CountBadge/Count")?.GetComponent<TMP_Text>();
                 hintLabel = booster.transform.Find("name")?.GetComponent<TMP_Text>();

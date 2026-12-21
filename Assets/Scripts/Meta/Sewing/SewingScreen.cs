@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using GraphNode.Core.Geometry;
 using GraphNode.Core.Sewing;
+using GraphNode.Data.Configs;
 using GraphNode.Data.Definitions;
 using GraphNode.Foundation.Services;
+using GraphNode.Foundation.Validation;
 using GraphNode.UI.Common;
+using GraphNode.Visuals.Shapes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -22,40 +25,130 @@ namespace GraphNode.Meta.Sewing
     public sealed class SewingScreen : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
         [Header("Lớp (con trong prefab)")]
-        [SerializeField] private RectTransform content;
-        [SerializeField] private CanvasGroup fade;
-        [SerializeField] private UIShapeGraphic baseFabric;
-        [SerializeField] private UIShapeGraphic stage;
-        [SerializeField] private RectTransform placedLayer;
-        [SerializeField] private RectTransform hintLayer;
-        [SerializeField] private RectTransform floatingLayer;
-        [SerializeField] private UIShapeGraphic tapPrompt;
-        [SerializeField] private RectTransform doneGroup;
+        [Tooltip("Khung nội dung 390 × 844 pt canh giữa; gốc quy đổi chạm sang toạ độ bố cục")]
+        [SerializeField, Required] private RectTransform content;
+        [Tooltip("Nhóm alpha để mờ vào lúc mở màn")]
+        [SerializeField, Required] private CanvasGroup fade;
+        [Tooltip("Lớp chứa các mảnh đã đặt lên khung")]
+        [SerializeField, Required] private RectTransform placedLayer;
+        [Tooltip("Lớp chứa viền gợi ý chỗ đặt từng mảnh")]
+        [SerializeField, Required] private RectTransform hintLayer;
+        [Tooltip("Lớp chứa các mảnh trong khay và mảnh đang kéo")]
+        [SerializeField, Required] private RectTransform floatingLayer;
+        [Tooltip("Vòng nhắc chạm để hoàn thiện (phình ra và mờ dần)")]
+        [SerializeField, Required] private Image tapPrompt;
+        [Tooltip("Chấm nhấp nháy giữa vòng nhắc chạm")]
+        [SerializeField, Required] private Image tapDot;
+        [Tooltip("Nhóm nhãn \"Hoàn thành\" và nút sang sản phẩm sau, bật khi bắt đầu hoàn thiện")]
+        [SerializeField, Required] private RectTransform doneGroup;
+        [Tooltip("Nhãn Hoàn thành")]
         [SerializeField] private TMP_Text doneLabel;
-        [SerializeField] private Button nextButton;
+        [Tooltip("Nút sang sản phẩm sau, mở khi trình diễn xong")]
+        [SerializeField, Required] private Button nextButton;
+        [Tooltip("Nhãn của nút sang sản phẩm sau")]
         [SerializeField] private TMP_Text nextLabel;
+        [Tooltip("Chuỗi hoàn thiện sản phẩm (ép, loang, trang trí)")]
+        [SerializeField, Required] private SewingFinishPresentation finishPresentation;
 
         [Header("Prefab")]
-        [SerializeField] private UIShapeGraphic shapePrefab;
+        [Tooltip("Hình mảnh vẽ bằng UIShapeGraphic, dùng cho cả mảnh kéo và viền gợi ý")]
+        [SerializeField, Required] private UIShapeGraphic shapePrefab;
+
+        [Header("Cấu hình")]
+        [Tooltip("Kiểu viền gợi ý chỗ đặt mảnh (nét đứt chạy vòng, viền sáng, nhịp thở) và chuỗi hoàn thiện")]
+        [SerializeField, Required] private SewingFinishConfig style;
 
         [Header("Chữ (khóa trong bảng chuỗi)")]
+        [Tooltip("Khóa chuỗi của nhãn Hoàn thành")]
         [SerializeField] private string doneKey = "sew.done";
+        [Tooltip("Khóa chuỗi của nút sang sản phẩm sau")]
         [SerializeField] private string nextKey = "sew.next";
 
         [Header("Màu (theo bản web)")]
-        [SerializeField] private Color baseColor = new Color32(0xEE, 0xE2, 0xCB, 0xFF);
-        [SerializeField] private Color threadColor = new Color32(0xC2, 0x9C, 0x90, 0xFF);
+        [Tooltip("Màu mực: viền mảnh khi chưa có vải, viền gợi ý, vòng nhắc chạm")]
         [SerializeField] private Color ink = new Color32(0x4A, 0x3B, 0x35, 0xFF);
 
-        private const float Ui = 3f, LayoutW = 390f, LayoutH = 844f, BaseRadius = 165f, TapRadius = 175f;
-        private static readonly Float2[][] Homes =
+        [Header("Khay mảnh (toạ độ pt bố cục 390 × 844)")]
+        [Tooltip("Cao độ tâm hàng khay mảnh (pt, y xuống)")]
+        [SerializeField] private float trayY = 704f;
+        [Tooltip("Vị trí ngang tâm từng ô khay theo số mảnh của sản phẩm (1, 2, 3, 4 mảnh)")]
+        [SerializeField] private TrayRow[] trayRows =
         {
-            new[] { new Float2(195f, 704f) },
-            new[] { new Float2(118f, 704f), new Float2(292f, 704f) },
-            new[] { new Float2(78f, 704f), new Float2(195f, 704f), new Float2(312f, 704f) }
+            new TrayRow(195f), new TrayRow(118f, 292f), new TrayRow(78f, 195f, 312f), new TrayRow(72f, 154f, 234f, 314f)
         };
+        [Tooltip("Sản phẩm nhiều hơn số mảnh này thì co mảnh theo ô khay; ít hơn thì dùng cỡ khay mặc định")]
+        [SerializeField] private int trayFitFromCount = 3;
+        [Tooltip("Cỡ khay mặc định cho sản phẩm ít mảnh (tỉ lệ so với cỡ trên khung)")]
+        [SerializeField] private float trayDefaultScale = 0.5f;
+        [Tooltip("Bề ngang ô khay khi co mảnh (pt)")]
+        [SerializeField] private float trayCellWidth = 72f;
+        [Tooltip("Bề cao ô khay khi co mảnh (pt)")]
+        [SerializeField] private float trayCellHeight = 86f;
+        [Tooltip("Cỡ khay nhỏ nhất khi co mảnh")]
+        [SerializeField] private float trayMinScale = 0.28f;
+        [Tooltip("Cỡ khay lớn nhất khi co mảnh")]
+        [SerializeField] private float trayMaxScale = 0.72f;
 
-        private enum Phase { Idle, Enter, Place, TapReady, Done }
+        [Header("Nét viền mảnh (pt)")]
+        [Tooltip("Nét viền mảnh khi đã ở cỡ đủ trên khung")]
+        [SerializeField] private float pieceLineWidth = 3.6f;
+        [Tooltip("Nét viền mảnh nhỏ nhất khi mảnh thu nhỏ trong khay")]
+        [SerializeField] private float pieceLineMinWidth = 1.8f;
+
+        [Header("Chuyển pha")]
+        [Tooltip("Mờ vào lúc mở màn trong ngần này giây")]
+        [SerializeField] private float enterSeconds = 0.6f;
+        [Tooltip("Nút sang sản phẩm sau bật ra (nảy) trong ngần này giây")]
+        [SerializeField] private float nextButtonPopSeconds = 0.4f;
+
+        [Header("Chạm để hoàn thiện (toạ độ pt bố cục)")]
+        [Tooltip("Tâm vòng nhắc chạm")]
+        [SerializeField] private Vector2 tapPromptCenter = new Vector2(195f, 400f);
+        [Tooltip("Tâm vùng nhận chạm để hoàn thiện")]
+        [SerializeField] private Vector2 tapHitCenter = new Vector2(195f, 395f);
+        [Tooltip("Bán kính vùng nhận chạm để hoàn thiện (pt)")]
+        [SerializeField] private float tapRadius = 175f;
+        [Tooltip("Một nhịp vòng nhắc chạm phình ra và mờ dần (giây)")]
+        [SerializeField] private float tapPromptSeconds = 1.2f;
+        [Tooltip("Bán kính vòng nhắc chạm lúc bắt đầu (pt)")]
+        [SerializeField] private float tapPromptRadius = 52f;
+        [Tooltip("Vòng nhắc chạm phình thêm bao nhiêu tới lúc tan (pt)")]
+        [SerializeField] private float tapPromptSpan = 80f;
+        [Tooltip("Phần ảnh vòng nhắc chạm thực sự vẽ so với cạnh sprite (sprite có viền trong suốt)")]
+        [SerializeField] private float tapPromptSpriteFill = 0.85f;
+        [Tooltip("Độ đậm vòng nhắc chạm lúc bắt đầu")]
+        [SerializeField, Range(0f, 1f)] private float tapPromptAlpha = 0.5f;
+        [Tooltip("Độ đậm chấm giữa khi xẹp")]
+        [SerializeField, Range(0f, 1f)] private float tapDotAlpha = 0.25f;
+        [Tooltip("Độ đậm chấm giữa cộng thêm khi sáng")]
+        [SerializeField, Range(0f, 1f)] private float tapDotSwing = 0.15f;
+        [Tooltip("Tốc độ nhấp nháy chấm giữa (rad mỗi giây)")]
+        [SerializeField] private float tapDotRate = 5f;
+
+        [Header("Âm lượng")]
+        [Tooltip("Âm lượng nốt khi nhặt, đặt mảnh và khi đủ mảnh")]
+        [SerializeField] private float noteVolume = 0.06f;
+        [Tooltip("Âm lượng tiếng thả khi mảnh trở về khay (so với tiếng thả khi đặt đúng chỗ)")]
+        [SerializeField] private float returnDropVolume = 0.6f;
+
+        // khung bố cục chuẩn: 1 pt = 3 đơn vị Canvas, khung 390 × 844 pt (đặc tả mục Canvas)
+        private const float Ui = 3f, LayoutW = 390f, LayoutH = 844f;
+
+        /// <summary>Hàng vị trí ngang các ô khay của một sản phẩm (pt).</summary>
+        [Serializable]
+        private sealed class TrayRow
+        {
+            [Tooltip("Vị trí ngang tâm từng ô khay (pt)")]
+            [SerializeField] private float[] x;
+
+            public TrayRow() { }
+
+            public TrayRow(params float[] xs) => x = xs;
+
+            public IReadOnlyList<float> X => x;
+        }
+
+        private enum Phase { Idle, Enter, Place, TapReady, Finishing, Done }
 
         private SewingBoard _board;
         private ProductDefinition _product;
@@ -83,28 +176,21 @@ namespace GraphNode.Meta.Sewing
             if (canvas != null && canvas.worldCamera == null) canvas.worldCamera = Camera.main;
         }
 
-        public void Begin(ProductDefinition product, IAudioService audio, ILocalizer localizer, Action onNext)
+        public void Begin(ProductDefinition product, IAudioService audio, ILocalizer localizer, Action onNext, IHaptics haptics = null)
         {
+            ClearPieces();
             _product = product;
             _audio = audio;
             _onNext = onNext;
             if (doneLabel != null && localizer != null) doneLabel.text = localizer.Get(doneKey);
             if (nextLabel != null && localizer != null) nextLabel.text = localizer.Get(nextKey);
-            if (nextButton != null) nextButton.onClick.AddListener(() => _onNext?.Invoke());
+            if (nextButton != null) { nextButton.onClick.RemoveListener(Next); nextButton.onClick.AddListener(Next); }
+            placedLayer.gameObject.SetActive(true);
+            placedLayer.localScale = Vector3.one;
+            finishPresentation.Bind(product.Id, audio, haptics);
             doneGroup.gameObject.SetActive(false);
             tapPrompt.gameObject.SetActive(false);
-
-            var circle = Circle(BaseRadius, 72, out var circleTris);
-            Place(baseFabric.rectTransform, new Float2(195f, 395f), new Float2(BaseRadius * 2f, BaseRadius * 2f));
-            baseFabric.SetShape(circle, circleTris, baseColor, threadColor);
-            baseFabric.SetLineStyle(1.8f * Ui, 6f * Ui, 5f * Ui);
-            Place(stage.rectTransform, new Float2(195f, 395f), new Float2(BaseRadius * 2f, BaseRadius * 2f));
-            stage.SetShape(circle, circleTris, product.StageColor, new Color(1f, 1f, 1f, 0.88f));
-            stage.SetLineStyle(1.8f * Ui, 6f * Ui, 5f * Ui);
-            stage.gameObject.SetActive(false);
-            var tapCircle = Circle(12f, 24, out var tapTris);
-            tapPrompt.SetShape(tapCircle, tapTris, new Color(ink.r, ink.g, ink.b, 0.25f), new Color(ink.r, ink.g, ink.b, 0.5f));
-            tapPrompt.SetLineStyle(3f * Ui, 1f, 0f);
+            tapDot.gameObject.SetActive(false);
 
             BuildPieces(product);
             _phase = Phase.Enter;
@@ -136,10 +222,18 @@ namespace GraphNode.Meta.Sewing
             }
             var fitted = new PiecePlacement[n];
             ProductLayout.Fit(SewingParams.WebDemo, places, outlines, fitted);
-            var homes = Homes[Mathf.Clamp(n, 1, Homes.Length) - 1];
+            var homes = trayRows[Mathf.Clamp(n, 1, trayRows.Length) - 1].X;
             var homeList = new Float2[n];
-            for (int i = 0; i < n; i++) homeList[i] = i < homes.Length ? homes[i] : homes[homes.Length - 1];
-            _board = new SewingBoard(SewingParams.WebDemo, fitted, min, max, homeList);
+            var trayScales = new float[n];
+            for (int i = 0; i < n; i++) homeList[i] = new Float2(i < homes.Count ? homes[i] : homes[homes.Count - 1], trayY);
+            for (int i = 0; i < n; i++)
+            {
+                var size = (max[i] - min[i]) * fitted[i].Scale;
+                trayScales[i] = n > trayFitFromCount
+                    ? Mathf.Clamp(Mathf.Min(trayCellWidth / Mathf.Max(1f, size.X), trayCellHeight / Mathf.Max(1f, size.Y)), trayMinScale, trayMaxScale)
+                    : trayDefaultScale;
+            }
+            _board = new SewingBoard(SewingParams.WebDemo, fitted, min, max, homeList, trayScales);
 
             _pieces = new UIShapeGraphic[n];
             _hints = new UIShapeGraphic[n];
@@ -152,18 +246,27 @@ namespace GraphNode.Meta.Sewing
                 shape.Clear();
                 foreach (var v in p.outline) shape.Add(new Vector2(v.x, -v.y)); // Canvas: y hướng lên
                 _size[i] = (max[i] - min[i]) * fitted[i].Scale;
-                Color fill = p.fabric != null ? p.fabric.Base : Color.white, line = p.fabric != null ? p.fabric.Line : ink;
+                Color line = p.fabric != null ? p.fabric.Line : ink;
 
                 var hint = Instantiate(shapePrefab, hintLayer);
                 hint.name = "Hint " + p.levelId;
-                hint.SetShape(shape, p.triangles, new Color(1f, 1f, 1f, 0.35f), new Color(ink.r, ink.g, ink.b, 0.3f));
-                hint.SetLineStyle(2f * Ui, 7f * Ui, 6f * Ui);
+                // như drawSlotHint của web-v2: không tô, viền sáng trắng liền bên dưới, nét đứt màu mực chạy vòng
+                hint.SetShape(shape, p.triangles, Color.clear, new Color(ink.r, ink.g, ink.b, style.HintInkAlpha));
+                hint.SetLineStyle(style.HintLineWidthPt * Ui, style.HintDashPt * Ui, style.HintGapPt * Ui);
+                hint.SetHalo(style.HintHaloWidthPt * Ui, new Color(1f, 1f, 1f, style.HintHaloAlpha));
                 Place(hint.rectTransform, _board.Target(i), _size[i]);
                 _hints[i] = hint;
 
                 var piece = Instantiate(shapePrefab, floatingLayer);
                 piece.name = "Piece " + p.levelId;
-                piece.SetShape(shape, p.triangles, fill, line);
+                // cùng chuyển sắc ba tông như mảnh lúc đổ màu trên tấm vải và trong ô Bộ vải ghép
+                piece.SetShape(shape, p.triangles, Color.white, line);
+                if (p.fabric != null)
+                {
+                    var bounds = PieceTone.BoundsSize(shape);
+                    var tone = PieceTone.CreateUiTexture(bounds.x, bounds.y, p.fabric.Light, p.fabric.Base, p.fabric.Dark, out var fillUv, out var lineUv);
+                    piece.SetFillTexture(tone, fillUv, lineUv, true);
+                }
                 _pieces[i] = piece;
             }
             // thứ tự vẽ khi đã ghép: theo dữ liệu sản phẩm, mảnh dưới trước
@@ -174,10 +277,25 @@ namespace GraphNode.Meta.Sewing
             for (int i = 0; i < n && w < n; i++) if (Array.IndexOf(_drawOrder, i, 0, w) < 0) _drawOrder[w++] = i;
         }
 
-        private void Update()
+
+        // viền gợi ý của mảnh chưa đặt: vạch chạy vòng và cả viền thở theo nhịp (mảnh đã đặt thì viền đã tắt)
+        private void AnimateHints()
+        {
+            if (_hints == null) return;
+            float march = style.ReducedMotion ? 0f : -_clock * style.HintMarchPtPerSecond * Ui;
+            float pulse = style.HintPulse(_clock);
+            for (int i = 0; i < _hints.Length; i++)
+            {
+                var hint = _hints[i];
+                if (hint == null || !hint.gameObject.activeSelf) continue;
+                hint.DashOffset = march;
+                hint.color = new Color(1f, 1f, 1f, pulse);
+            }
+        }
+
+        public void Tick(float dt)
         {
             if (_board == null) return;
-            float dt = Time.deltaTime;
             _clock += dt;
             _t += dt;
             _board.Tick(dt);
@@ -186,18 +304,19 @@ namespace GraphNode.Meta.Sewing
                 float s = _board.Scale(i);
                 Place(_pieces[i].rectTransform, _board.Position(i), _size[i] * s);
                 // nét viền theo cỡ mảnh như bản web (mảnh trong khay mảnh hơn); chỉ dựng lại mesh khi nét đổi
-                float width = Mathf.Max(1.8f, 3.6f * Mathf.Min(1f, s)) * Ui;
+                float width = Mathf.Max(pieceLineMinWidth, pieceLineWidth * Mathf.Min(1f, s)) * Ui;
                 if (Mathf.Abs(width - _lineWidth[i]) > 0.05f)
                 {
                     _lineWidth[i] = width;
                     _pieces[i].SetLineStyle(width, 1f, 0f);
                 }
             }
+            AnimateHints();
             switch (_phase)
             {
                 case Phase.Enter:
-                    fade.alpha = Mathf.Clamp01(_t / 0.6f);
-                    if (_t >= 0.6f) _phase = Phase.Place;
+                    fade.alpha = Mathf.Clamp01(_t / enterSeconds);
+                    if (_t >= enterSeconds) _phase = Phase.Place;
                     break;
                 case Phase.Place:
                     if (_board.AllPlaced)
@@ -205,18 +324,27 @@ namespace GraphNode.Meta.Sewing
                         _phase = Phase.TapReady;
                         _t = 0f;
                         tapPrompt.gameObject.SetActive(true);
-                        _audio?.PlayNote("note_pop", 4, 0.06f);
+                        tapDot.gameObject.SetActive(true);
+                        _audio?.PlayNote("note_pop", 4, noteVolume);
                     }
                     break;
                 case Phase.TapReady:
-                    // vòng nhắc chạm để hoàn thiện: phình ra và mờ dần theo nhịp 1,2 s
-                    float u = _clock % 1.2f / 1.2f;
-                    Place(tapPrompt.rectTransform, new Float2(195f, 400f), new Float2(1f, 1f) * (24f + 80f * u));
-                    tapPrompt.color = new Color(1f, 1f, 1f, 1f - u);
+                    // vòng nhắc chạm để hoàn thiện: phình ra và mờ dần theo nhịp tapPromptSeconds
+                    float u = _clock % tapPromptSeconds / tapPromptSeconds;
+                    Place(tapPrompt.rectTransform, new Float2(tapPromptCenter.x, tapPromptCenter.y),
+                        new Float2(1f, 1f) * ((tapPromptRadius + tapPromptSpan * u) / tapPromptSpriteFill));
+                    var promptInk = ink.linear;
+                    tapPrompt.color = new Color(promptInk.r, promptInk.g, promptInk.b, tapPromptAlpha * (1 - u));
+                    tapDot.color = new Color(promptInk.r, promptInk.g, promptInk.b, tapDotAlpha + tapDotSwing * Mathf.Sin(_clock * tapDotRate));
+                    break;
+                case Phase.Finishing:
+                    finishPresentation.Tick(dt);
+                    if (finishPresentation.RevealComplete) placedLayer.gameObject.SetActive(false);
+                    if (finishPresentation.Complete) { _phase = Phase.Done; _t = 0; }
                     break;
                 case Phase.Done:
-                    float k = Mathf.Clamp01(_t / 0.35f);
-                    doneGroup.localScale = Vector3.one * EaseBack(k);
+                    float k = Mathf.Clamp01(_t / nextButtonPopSeconds);
+                    nextButton.transform.localScale = Vector3.one * EaseBack(k);
                     break;
             }
         }
@@ -230,16 +358,18 @@ namespace GraphNode.Meta.Sewing
                 _topToBottom.Clear();
                 for (int i = floatingLayer.childCount - 1; i >= 0; i--)
                 {
-                    int idx = Array.IndexOf(_pieces, floatingLayer.GetChild(i).GetComponent<UIShapeGraphic>());
-                    if (idx >= 0) _topToBottom.Add(idx);
+                    // so transform với mảnh đã giữ sẵn, không GetComponent mỗi lần chạm
+                    var child = floatingLayer.GetChild(i);
+                    for (int j = 0; j < _pieces.Length; j++)
+                        if (_pieces[j] != null && _pieces[j].transform == child) { _topToBottom.Add(j); break; }
                 }
                 int picked = _board.Pick(p, _topToBottom);
                 if (picked < 0) return;
                 _pointer = e.pointerId;
                 _pieces[picked].rectTransform.SetAsLastSibling();
-                _audio?.PlayNote("note_pop", 1, 0.06f);
+                _audio?.PlayNote("note_pop", 1, noteVolume);
             }
-            else if (_phase == Phase.TapReady && Float2.Distance(p, new Float2(195f, 395f)) < TapRadius)
+            else if (_phase == Phase.TapReady && Float2.Distance(p, new Float2(tapHitCenter.x, tapHitCenter.y)) < tapRadius)
             {
                 Finish();
             }
@@ -263,9 +393,9 @@ namespace GraphNode.Meta.Sewing
                 SortPlaced();
                 _hints[i].gameObject.SetActive(false);
                 _audio?.PlaySfx("drop");
-                _audio?.PlayNote("note_pop", 5, 0.06f);
+                _audio?.PlayNote("note_pop", 5, noteVolume);
             }
-            else if (r == DropResult.Returned) _audio?.PlaySfx("drop", 0.6f);
+            else if (r == DropResult.Returned) _audio?.PlaySfx("drop", returnDropVolume);
         }
 
         // Mất focus giữa lúc kéo: thả như nhấc tay (mảnh về khay nếu chưa tới ô)
@@ -278,17 +408,35 @@ namespace GraphNode.Meta.Sewing
             }
         }
 
-        /// <summary>Chạm hoàn thiện (bản đầu chưa có con dấu): nền sân khấu đổi màu, nhãn và nút sang sản phẩm sau.</summary>
+        /// <summary>Khóa đặt mảnh, phát chuỗi ép → loang → trang trí; chỉ mở nút tiếp khi trình diễn hoàn tất.</summary>
         public void Finish()
         {
             if (_phase != Phase.TapReady) return;
-            _phase = Phase.Done;
+            _phase = Phase.Finishing;
             _t = 0f;
             tapPrompt.gameObject.SetActive(false);
-            stage.gameObject.SetActive(true);
+            tapDot.gameObject.SetActive(false);
             doneGroup.gameObject.SetActive(true);
-            doneGroup.localScale = Vector3.zero;
-            _audio?.PlaySfx("win_chord");
+            doneGroup.localScale = Vector3.one;
+            nextButton.transform.localScale = Vector3.zero;
+            finishPresentation.StartFinish();
+        }
+
+        private void Next() { if (_phase == Phase.Done) _onNext?.Invoke(); }
+
+        private void ClearPieces()
+        {
+            if (_pieces != null) foreach (var piece in _pieces) if (piece != null) Destroy(piece.gameObject);
+            if (_hints != null) foreach (var hint in _hints) if (hint != null) Destroy(hint.gameObject);
+            _pointer = int.MinValue;
+        }
+
+        private void OnDisable()
+        {
+            _pointer = int.MinValue;
+            if (_board != null && _board.Dragging >= 0) _board.Drop();
+            if (finishPresentation != null) finishPresentation.ResetPresentation();
+            _phase = Phase.Idle;
         }
 
         private void SortPlaced()
@@ -311,19 +459,6 @@ namespace GraphNode.Meta.Sewing
             r.pivot = new Vector2(0.5f, 0.5f);
             r.anchoredPosition = new Vector2((center.X - LayoutW * 0.5f) * Ui, (LayoutH * 0.5f - center.Y) * Ui);
             r.sizeDelta = new Vector2(size.X * Ui, size.Y * Ui);
-        }
-
-        private static List<Vector2> Circle(float r, int segments, out List<int> triangles)
-        {
-            var pts = new List<Vector2>(segments);
-            triangles = new List<int>(segments * 3);
-            for (int i = 0; i < segments; i++)
-            {
-                float a = i * Mathf.PI * 2f / segments;
-                pts.Add(new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r);
-            }
-            for (int i = 1; i + 1 < segments; i++) { triangles.Add(0); triangles.Add(i); triangles.Add(i + 1); }
-            return pts;
         }
 
         private static float EaseBack(float t)

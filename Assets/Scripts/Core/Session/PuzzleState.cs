@@ -61,8 +61,38 @@ namespace GraphNode.Core.Session
         private readonly float[] _relabelBends;
         private readonly Float2[] _scratch;
         private bool _dirty = true;
+        // tính trước kết quả thả tay: mặt nạ riêng để không đụng mặt nạ đang vẽ
+        private readonly byte[] _previewMask = new byte[RegionMask.CellCount];
+        private int _previewKey = int.MinValue;
+        private bool _previewWins;
+        // giữ trạng thái sẵn sàng: thời gian chơi, lúc bắt đầu và lần cuối còn sẵn sàng, và chỗ đặt khi đó
+        private float _clock, _readySince, _lastReadyAt = float.NegativeInfinity;
+        private bool _latched;
+        private Float2 _latchPosition;
+        private float _latchBend;
+        private Float2 _nodeStart;
 
         public LevelModel Level { get; }
+        public bool IdleBendCue => _config.IdleBendCue;
+        public bool ShowBlueprint => _config.ShowBlueprint;
+        public bool IdlePinWaves => _config.IdlePinWaves;
+
+        /// <summary>
+        /// Được hiện gợi ý uốn chưa. Ở mức khó, gợi ý chỉ bật khi đã cắm đủ chốt và mọi cạnh cắt đều có đích
+        /// (không chéo dây), để gợi ý không lộ thứ tự node.
+        /// </summary>
+        public bool CurveGuideReady
+        {
+            get
+            {
+                if (!_config.CurveGuideNeedsPins) return true;
+                if (!Pins.AllFilled) return false;
+                for (int k = 0; k < Topology.RingLength; k++)
+                    if (Topology.InFoldChain(k) && !Pins.TryGetEdgeTarget(k, Positions, FoldLine, out _)) return false;
+                return true;
+            }
+        }
+        public bool ChainedSnaps => _config.ChainedSnaps;
         public RingTopology Topology { get; }
         public IEdgeShape Shape { get; }
         public PinBoard Pins { get; }
@@ -77,6 +107,11 @@ namespace GraphNode.Core.Session
         public byte[] Mask { get; } = new byte[RegionMask.CellCount];
         public float Score { get; private set; }
         public bool Won { get; private set; }
+        /// <summary>
+        /// Thả tay lúc này thì thắng: đủ ngưỡng và đủ chốt ngay bây giờ, hoặc đang kéo trong tầm snap mà snap xong sẽ thắng.
+        /// View chỉ lấp lánh viền theo cờ này, nên đã lấp lánh thì thả là thắng.
+        /// </summary>
+        public bool Ready { get; private set; }
         /// <summary>Tăng mỗi lần mặt nạ và độ khớp được tính lại; View so số này để biết khi nào cần vẽ lại vùng tô.</summary>
         public int Version { get; private set; }
         /// <summary>Hoán vị của lần đánh số lại gần nhất: node cũ i thành node mới LastPermutation[i].</summary>
@@ -130,6 +165,8 @@ namespace GraphNode.Core.Session
             Array.Copy(Level.StartBend, Bends, Bends.Length);
             FoldLine = Level.Fold?.StartLine ?? 0f;
             Won = false;
+            Ready = false;
+            ClearLatch();
             DraggingNode = DraggingEdge = -1;
             DraggingNeedle = false;
             _dirty = true;
@@ -145,6 +182,100 @@ namespace GraphNode.Core.Session
             Pins.Evaluate(Positions);
             _dirty = false;
             Version++;
+            UpdateReady();
+        }
+
+        /// <summary>Dựng mặt nạ vùng tô cho một bộ vị trí và độ uốn bất kỳ (chuỗi thắng tô theo hình đang snap).</summary>
+        public void RenderRegion(Float2[] positions, float[] bends, byte[] mask) => _mask.RenderPiece(positions, bends, FoldLine, mask);
+
+        /// <summary>Đồng hồ chơi (giây) cho phần giữ trạng thái sẵn sàng; Gameplay gọi mỗi khung.</summary>
+        public void Advance(float dt)
+        {
+            _clock += dt;
+            if (Ready) _lastReadyAt = _clock;
+        }
+
+        private void UpdateReady()
+        {
+            bool dragging = DraggingNode >= 0 || DraggingEdge >= 0;
+            bool wasReady = Ready;
+            Ready = !Won && (Wins(Score) || (dragging && PreviewReleaseWins()));
+            if (!Ready || !dragging) return;
+            if (!wasReady) _readySince = _clock;
+            _lastReadyAt = _clock;
+            // chỗ đặt lúc còn sẵn sàng: đích snap nếu sẵn sàng nhờ snap, không thì chỗ đang giữ
+            _latched = true;
+            if (DraggingNode >= 0)
+            {
+                int pin = ReleasePin(DraggingNode, false);
+                _latchPosition = pin >= 0 ? Level.Solution[pin] : Positions[DraggingNode];
+            }
+            else _latchBend = EdgeReleaseSnaps(Bends[DraggingEdge]) ? _edge.Target : Bends[DraggingEdge];
+        }
+
+        private bool Wins(float score)
+        {
+            var ctx = new WinContext(score, Level.WinThreshold, Pins);
+            for (int i = 0; i < _winConditions.Count; i++)
+                if (!_winConditions[i].IsMet(ctx)) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Đang kéo trong tầm snap: đặt thử vào đích snap, chấm điểm trên mặt nạ riêng rồi trả lại. Kết quả chỉ phụ thuộc
+        /// đích (thứ khác đứng yên khi kéo), nên mỗi đích chỉ tính một lần cho mỗi lần kéo.
+        /// </summary>
+        private bool PreviewReleaseWins()
+        {
+            if (DraggingNode >= 0)
+            {
+                int node = DraggingNode, pin = ReleasePin(node, false);
+                if (pin < 0) return false;
+                if (_previewKey == pin) return _previewWins;
+                var keep = Positions[node];
+                Positions[node] = Level.Solution[pin];
+                _previewWins = EvaluatePreview();
+                Positions[node] = keep;
+                Pins.Evaluate(Positions);
+                _previewKey = pin;
+                return _previewWins;
+            }
+            int k = DraggingEdge;
+            if (!EdgeReleaseSnaps(Bends[k])) return false;
+            if (_previewKey == -2) return _previewWins;
+            float bend = Bends[k];
+            Bends[k] = _edge.Target;
+            _previewWins = EvaluatePreview();
+            Bends[k] = bend;
+            Pins.Evaluate(Positions);
+            _previewKey = -2;
+            return _previewWins;
+        }
+
+        private bool EvaluatePreview()
+        {
+            _mask.RenderPiece(Positions, Bends, FoldLine, _previewMask);
+            float score = Math.Max(0f, _scorer.Score(_previewMask, _solutionMask, Bends));
+            Pins.Evaluate(Positions);
+            return Wins(score);
+        }
+
+        private void ClearLatch()
+        {
+            _latched = false;
+            _lastReadyAt = float.NegativeInfinity;
+            _previewKey = int.MinValue;
+        }
+
+        /// <summary>
+        /// Vừa mất trạng thái sẵn sàng ngay trước lúc thả (ngón tay trượt khi nhấc lên): đã sẵn sàng đủ lâu và mới mất trong
+        /// khoảng ân hạn thì đặt lại chỗ lúc còn sẵn sàng.
+        /// </summary>
+        private bool LatchApplies()
+        {
+            var r = _config.ReadyLatch;
+            return _latched && !Ready && r.GraceSeconds > 0f && _clock - _lastReadyAt <= r.GraceSeconds &&
+                   _lastReadyAt - _readySince >= r.MinHoldSeconds;
         }
 
         // ---------- kéo node ----------
@@ -153,6 +284,9 @@ namespace GraphNode.Core.Session
         {
             if (Won || Level.Locked[node]) return;
             DraggingNode = node;
+            _nodeStart = Positions[node];
+            _pinMagnet.Reset();
+            ClearLatch();
         }
 
         /// <summary>Đưa node đang kéo tới vị trí ngón tay (đã cộng khoảng lệch lúc chạm và độ nâng), qua các ràng buộc.</summary>
@@ -169,14 +303,41 @@ namespace GraphNode.Core.Session
         public ReleaseResult EndNodeDrag(bool cancelled, bool moved)
         {
             int node = DraggingNode;
+            if (node < 0 || cancelled)
+            {
+                DraggingNode = -1;
+                return ReleaseResult.Nothing;
+            }
+            Refresh();
+            bool latched = LatchApplies();
+            // chạm rồi nhấc mà node không nhích: không làm gì (node đang nằm trên chốt cũng không tính là vừa snap)
+            if (!moved && !latched && Positions[node] == _nodeStart)
+            {
+                DraggingNode = -1;
+                return ReleaseResult.Nothing;
+            }
+            if (latched) Positions[node] = _latchPosition;
+            // kéo rất ngắn (dưới ngưỡng di chuyển) vẫn snap và kiểm tra thắng: nam châm có thể đã kéo node vào chốt
+            int pin = ReleasePin(node, latched);
             DraggingNode = -1;
-            if (node < 0 || cancelled || !moved) return ReleaseResult.Nothing;
-            int pin = _pinMagnet.InMagnet ? _pinMagnet.MagnetPin : -1;
             if (pin >= 0) Positions[node] = Level.Solution[pin];
+            if (!moved && pin < 0 && !latched) return ReleaseResult.Nothing;
             _dirty = true;
             bool relabeled = TryRelabel();
             return new ReleaseResult(true, pin >= 0, false, pin, relabeled, CheckWin());
         }
+
+        /// <summary>Chốt node sẽ cắm vào nếu thả lúc này: chốt đang hút, không thì chốt trống trong bán kính snap khi thả.</summary>
+        private int ReleasePin(int node, bool ignoreMagnet)
+        {
+            if (!ignoreMagnet && _pinMagnet.InMagnet && _pinMagnet.MagnetPin >= 0) return _pinMagnet.MagnetPin;
+            var ctx = new NodeDragContext(node, Positions, FoldLine);
+            return _pinMagnet.NearestWithin(ctx, Positions[node], Pins.Params.ReleaseSnapRadius);
+        }
+
+        /// <summary>Thả dây với độ uốn này thì bật hẳn về đích: đang trong vùng hút, hoặc lệch đích dưới bán kính snap khi thả.</summary>
+        private bool EdgeReleaseSnaps(float bend) =>
+            _edge.HasTarget && (_edge.InMagnet || Math.Abs(bend - _edge.Target) < _config.Bend.ReleaseSnapRadius);
 
         // ---------- kéo dây ----------
 
@@ -202,6 +363,7 @@ namespace GraphNode.Core.Session
             if (len < 1e-6f) len = 1f;
             var t = ab / len;
             DraggingEdge = edge;
+            ClearLatch();
             var normal = new Float2(-t.Y, t.X);
             _edge = new EdgeDrag
             {
@@ -254,7 +416,7 @@ namespace GraphNode.Core.Session
             float limit = _config.Bend.Limit;
             raw = Math.Max(-limit, Math.Min(limit, raw));
             if (_edge.HasTarget) _edge.MaxError = Math.Max(_edge.MaxError, Math.Abs(raw - _edge.Target));
-            var r = _bendMagnet.Apply(raw, _edge.HasTarget, _edge.Target);
+            var r = _bendMagnet.Apply(raw, _edge.HasTarget, _edge.Target, _edge.InMagnet);
             _edge.InMagnet = r.InMagnet;
             _edge.HasMagnetBend = r.InMagnet;
             _edge.MagnetBend = r.InMagnet && r.SnappedStraight ? 0f : _edge.Target;
@@ -265,9 +427,32 @@ namespace GraphNode.Core.Session
         public ReleaseResult EndEdgeDrag(bool cancelled, bool moved)
         {
             int k = DraggingEdge;
+            if (k < 0) return ReleaseResult.Nothing;
+            if (cancelled || (Level.Ruleset == LevelRuleset.WebV2 && !moved))
+            {
+                Bends[k] = _edge.H0;
+                _dirty = true;
+                DraggingEdge = -1;
+                Refresh();
+                return ReleaseResult.Nothing;
+            }
+            Refresh();
+            bool latched = LatchApplies();
+            if (!moved && !latched && Bends[k] == _edge.H0)
+            {
+                DraggingEdge = -1;
+                return ReleaseResult.Nothing;
+            }
+            if (latched) Bends[k] = _latchBend;
             DraggingEdge = -1;
-            if (k < 0 || cancelled || !moved) return ReleaseResult.Nothing;
             bool contour = false, snapped = false;
+            // ngoài vùng hút nhưng còn trong tầm snap khi thả (hoặc vừa đặt lại chỗ lúc sẵn sàng): bật về đích
+            if (_edge.HasTarget && !_edge.HasMagnetBend && Math.Abs(Bends[k] - _edge.Target) < _config.Bend.ReleaseSnapRadius)
+            {
+                _edge.HasMagnetBend = true;
+                _edge.MagnetBend = _edge.Target;
+            }
+            if (!moved && !_edge.HasMagnetBend && !latched) return ReleaseResult.Nothing;
             if (_edge.HasMagnetBend)
             {
                 // khớp viền thật chỉ khi dây thật sự được sửa: lúc bắt đầu đã lệch đích, hoặc bị kéo ra khỏi vùng hút
@@ -277,7 +462,8 @@ namespace GraphNode.Core.Session
                 snapped = true;
             }
             _dirty = true;
-            return new ReleaseResult(true, snapped, contour, -1, false, CheckWin());
+            bool relabeled = _config.CanonicalizeOnEdgeRelease && TryRelabel();
+            return new ReleaseResult(true, snapped, contour, -1, relabeled, CheckWin());
         }
 
         // ---------- kim màn gấp ----------
@@ -368,10 +554,9 @@ namespace GraphNode.Core.Session
         private bool CheckWin()
         {
             Refresh();
-            var ctx = new WinContext(Score, Level.WinThreshold, Pins);
-            for (int i = 0; i < _winConditions.Count; i++)
-                if (!_winConditions[i].IsMet(ctx)) return false;
+            if (!Wins(Score)) return false;
             Won = true;
+            Ready = false;
             return true;
         }
     }

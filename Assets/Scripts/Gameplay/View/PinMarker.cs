@@ -1,4 +1,5 @@
 using UnityEngine;
+using GraphNode.Foundation.Validation;
 
 namespace GraphNode.Gameplay.View
 {
@@ -6,8 +7,10 @@ namespace GraphNode.Gameplay.View
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class PinMarker : MonoBehaviour
     {
-        [SerializeField] private Sprite empty;
-        [SerializeField] private Sprite filled;
+        [Tooltip("Ảnh chốt khi còn trống")]
+        [SerializeField, Required] private Sprite empty;
+        [Tooltip("Ảnh chốt khi đã có node")]
+        [SerializeField, Required] private Sprite filled;
 
         private SpriteRenderer _renderer;
         private bool _filled;

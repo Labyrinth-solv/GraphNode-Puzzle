@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37e493547df5a984b865fd20ec43d1d0, type: 3}
+  m_Name: WebV2BalanceConfig
+  m_EditorClassIdentifier: 
+  tiers:
+  - difficulty: 0
+    pinOnRadius: 0.046
+    pinMagnetRadius: 0.06
+    bendMagnetRadius: 0.05
+    magnetPull: 0.5
+    needleMagnetRadius: 0.025
+    needleMagnetPull: 0.6
+    snapStraight: 0.018
+    snapStraightAtTarget: 0.022
+    pinMagnetExitRadius: 0.075
+    pinReleaseSnapRadius: 0.075
+    bendMagnetExitRadius: 0.06
+    bendReleaseSnapRadius: 0.06
+    pinSoftPull: 1
+    bendSoftPull: 1
+    readyLatchMinHoldSeconds: 0.1
+    readyLatchGraceSeconds: 0.15
+    idleBendCue: 1
+  - difficulty: 1
+    pinOnRadius: 0.046
+    pinMagnetRadius: 0.06
+    bendMagnetRadius: 0.05
+    magnetPull: 0.5
+    needleMagnetRadius: 0.025
+    needleMagnetPull: 0.6
+    snapStraight: 0.018
+    snapStraightAtTarget: 0.022
+    pinMagnetExitRadius: 0.075
+    pinReleaseSnapRadius: 0.075
+    bendMagnetExitRadius: 0.06
+    bendReleaseSnapRadius: 0.06
+    pinSoftPull: 1
+    bendSoftPull: 1
+    readyLatchMinHoldSeconds: 0.1
+    readyLatchGraceSeconds: 0.15
+    idleBendCue: 1
+  - difficulty: 2
+    pinOnRadius: 0.046
+    pinMagnetRadius: 0.06
+    bendMagnetRadius: 0.05
+    magnetPull: 0.5
+    needleMagnetRadius: 0.025
+    needleMagnetPull: 0.6
+    snapStraight: 0.018
+    snapStraightAtTarget: 0.022
+    pinMagnetExitRadius: 0.075
+    pinReleaseSnapRadius: 0.075
+    bendMagnetExitRadius: 0.06
+    bendReleaseSnapRadius: 0.06
+    pinSoftPull: 1
+    bendSoftPull: 1
+    readyLatchMinHoldSeconds: 0.1
+    readyLatchGraceSeconds: 0.15
+    idleBendCue: 0
+  - difficulty: 3
+    pinOnRadius: 0.046
+    pinMagnetRadius: 0.06
+    bendMagnetRadius: 0.05
+    magnetPull: 0.5
+    needleMagnetRadius: 0.025
+    needleMagnetPull: 0.6
+    snapStraight: 0.018
+    snapStraightAtTarget: 0.022
+    pinMagnetExitRadius: 0.075
+    pinReleaseSnapRadius: 0.075
+    bendMagnetExitRadius: 0.06
+    bendReleaseSnapRadius: 0.06
+    pinSoftPull: 1
+    bendSoftPull: 1
+    readyLatchMinHoldSeconds: 0.1
+    readyLatchGraceSeconds: 0.15
+    idleBendCue: 0

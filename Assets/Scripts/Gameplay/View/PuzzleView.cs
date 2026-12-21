@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using GraphNode.Core.Geometry;
 using GraphNode.Core.Session;
+using GraphNode.Foundation.Validation;
 using GraphNode.Visuals.Shapes;
 using UnityEngine;
 
@@ -16,39 +17,100 @@ namespace GraphNode.Gameplay.View
     public sealed class PuzzleView : MonoBehaviour
     {
         [Header("Lớp của bàn chơi (con trong prefab PuzzleBoard)")]
-        [SerializeField] private SpriteRenderer fill;
-        [SerializeField] private MeshFilter ghost;
-        [SerializeField] private MeshFilter thread;
-        [SerializeField] private MeshFilter cutVeil;
-        [SerializeField] private MeshFilter cutLine;
-        [SerializeField] private MeshFilter pinWaves;
-        [SerializeField] private MeshFilter curveHints;
-        [SerializeField] private MeshFilter seamZips;
-        [SerializeField] private MeshFilter hole;
+        [Tooltip("Vùng tô theo mặt nạ chấm điểm (texture 200 × 200), dùng khi viền tự cắt hay màn gấp")]
+        [SerializeField, Required] private SpriteRenderer fill;
+        [Tooltip("Vùng tô theo đa giác sợi chỉ (mép sắc); viền tự cắt hay màn gấp thì về lại Fill theo mặt nạ")]
+        [SerializeField] private MeshFilter fillPolygon;
+        [Tooltip("Hình mẫu: tô nhạt và nét đứt của viền lời giải")]
+        [SerializeField, Required] private MeshFilter ghost;
+        [Tooltip("Sợi chỉ đổi màu nối các node")]
+        [SerializeField, Required] private MeshFilter thread;
+        [Tooltip("Lớp kem mờ phủ hình mẫu trong cảnh cắt")]
+        [SerializeField, Required] private MeshFilter cutVeil;
+        [Tooltip("Nét cắt mực bám sau lưỡi kéo trong cảnh cắt")]
+        [SerializeField, Required] private MeshFilter cutLine;
+        [Tooltip("Sóng tỏa ở chốt trống")]
+        [SerializeField, Required] private MeshFilter pinWaves;
+        [Tooltip("Gợi ý uốn dây: mảng trăng khuyết, hào quang, sóng trôi, cung đích")]
+        [SerializeField, Required] private MeshFilter curveHints;
+        [Tooltip("Vệt chỉ vàng lóe khi dây khớp viền, và nét gợi ý (booster)")]
+        [SerializeField, Required] private MeshFilter seamZips;
+        [Tooltip("Lỗ để lại trên vải sau khi cắt mảnh")]
+        [SerializeField, Required] private MeshFilter hole;
         [Tooltip("Viền sáng óng khi đạt ngưỡng (trên sợi chỉ)")]
-        [SerializeField] private MeshFilter readyGlow;
+        [SerializeField, Required] private MeshFilter readyGlow;
         [Tooltip("Sóng tròn, bụi chỉ, dây nối ngón tay, vòng nhắc chạm (trên node)")]
-        [SerializeField] private MeshFilter effects;
-        [SerializeField] private Transform elements;
+        [SerializeField, Required] private MeshFilter effects;
+        [Tooltip("Gốc chứa các phần tử instantiate theo dữ liệu level (node, chốt, kéo, mảnh)")]
+        [SerializeField, Required] private Transform elements;
 
         [Header("Prefab phần tử lặp theo dữ liệu")]
-        [SerializeField] private SpriteRenderer nodeFreePrefab;
-        [SerializeField] private SpriteRenderer nodeLockedPrefab;
-        [SerializeField] private PinMarker pinPrefab;
-        [SerializeField] private SpriteRenderer pinHaloPrefab;
-        [SerializeField] private SpriteRenderer pinchBeadPrefab;
-        [SerializeField] private SpriteRenderer trailDotPrefab;
-        [SerializeField] private ScissorsRig scissorsPrefab;
-        [SerializeField] private PieceRig piecePrefab;
+        [Tooltip("Node kéo được")]
+        [SerializeField, Required] private SpriteRenderer nodeFreePrefab;
+        [Tooltip("Node bị khóa (không kéo được)")]
+        [SerializeField, Required] private SpriteRenderer nodeLockedPrefab;
+        [Tooltip("Chốt trên viền lời giải")]
+        [SerializeField, Required] private PinMarker pinPrefab;
+        [Tooltip("Quầng sáng nhấp nhô ở chốt trống")]
+        [SerializeField, Required] private SpriteRenderer pinHaloPrefab;
+        [Tooltip("Nút cúc len giữa dây còn lệch đích")]
+        [SerializeField, Required] private SpriteRenderer pinchBeadPrefab;
+        [Tooltip("Chấm vệt sáng sau lưỡi kéo")]
+        [SerializeField, Required] private SpriteRenderer trailDotPrefab;
+        [Tooltip("Cây kéo chạy dọc sợi chỉ")]
+        [SerializeField, Required] private ScissorsRig scissorsPrefab;
+        [Tooltip("Miếng vải vừa cắt trong chuỗi thắng")]
+        [SerializeField, Required] private PieceRig piecePrefab;
 
         [Header("Màu (theo bản web)")]
+        [Tooltip("Màu nét đứt và tô nhạt của hình mẫu, viền chỉ quanh lỗ")]
         [SerializeField] private Color threadColor = new Color32(0xC2, 0x9C, 0x90, 0xFF);
+        [Tooltip("Màu mực: nét cắt, viền mảnh khi chưa có vải")]
         [SerializeField] private Color ink = new Color32(0x4A, 0x3B, 0x35, 0xFF);
+        [Tooltip("Màu vùng tô (và màu vải tạm khi level chưa có vải)")]
         [SerializeField] private Color maskColor = new Color32(233, 150, 160, 255);
+        [Tooltip("Độ đậm vùng tô")]
         [SerializeField, Range(0f, 1f)] private float maskAlpha = 0.20f;
+        [Tooltip("Màu lỗ để lại trên vải")]
         [SerializeField] private Color holeColor = new Color32(0xE3, 0xC2, 0xB6, 0xFF);
+        [Tooltip("Vàng nghệ: sóng lan khi node cắm vào chốt, vệt sáng sau lưỡi kéo")]
         [SerializeField] private Color mustard = new Color32(0xE9, 0xC4, 0x6A, 0xFF);
+        [Tooltip("Lớp kem mờ phủ hình mẫu trong cảnh cắt")]
         [SerializeField] private Color veilColor = new Color32(255, 252, 246, 128);
+        [Tooltip("Màu sóng kem lan ra khi điểm sáng đi qua node")]
+        [SerializeField] private Color pulseRippleColor = new Color32(0xFF, 0xF7, 0xE8, 0xFF);
+
+        [Header("Sợi chỉ")]
+        [Tooltip("Dải màu chỉ nhuộm ombre chạy dọc sợi (vòng về màu đầu)")]
+        [SerializeField] private Color32[] yarn =
+        {
+            new Color32(214, 122, 114, 255), new Color32(222, 170, 92, 255), new Color32(118, 172, 138, 255),
+            new Color32(114, 150, 184, 255), new Color32(172, 130, 168, 255)
+        };
+        [Tooltip("Màu pha vào chỉ khi căng (thắng hay gần thắng)")]
+        [SerializeField] private Color32 yarnTautTint = new Color32(232, 196, 120, 255);
+        [Tooltip("Mức pha màu căng khi chỉ căng hết")]
+        [SerializeField, Range(0f, 1f)] private float yarnTautMix = 0.18f;
+        [Tooltip("Tốc độ dải màu trôi dọc sợi chỉ (vòng mỗi giây)")]
+        [SerializeField] private float yarnDriftRate = 0.09f;
+        [Tooltip("Nét sợi chỉ lúc chùng (pt)")]
+        [SerializeField] private float threadWidth = 2.8f;
+        [Tooltip("Nét sợi chỉ dày thêm bao nhiêu khi căng hết (pt)")]
+        [SerializeField] private float threadTautWidth = 0.7f;
+        [Tooltip("Thanh khớp từ mức này trở lên mới bắt đầu căng chỉ (0–1)")]
+        [SerializeField, Range(0f, 1f)] private float tautStart = 0.35f;
+
+        [Header("Hình mẫu")]
+        [Tooltip("Độ đậm phần tô nhạt của hình mẫu")]
+        [SerializeField, Range(0f, 1f)] private float ghostFillAlpha = 0.13f;
+        [Tooltip("Độ đậm nét đứt hình mẫu")]
+        [SerializeField, Range(0f, 1f)] private float ghostDashAlpha = 0.9f;
+        [Tooltip("Nét đứt hình mẫu (pt)")]
+        [SerializeField] private float ghostDashWidth = 2f;
+        [Tooltip("Độ dài một nét đứt hình mẫu (pt)")]
+        [SerializeField] private float ghostDashLength = 7f;
+        [Tooltip("Khoảng trống giữa hai nét đứt hình mẫu (pt)")]
+        [SerializeField] private float ghostDashGap = 6f;
 
         [Header("Chuyển động (số tạm theo bản web)")]
         [Tooltip("Node thả vào chốt trượt tới chốt trong khoảng này (giây)")]
@@ -57,17 +119,42 @@ namespace GraphNode.Gameplay.View
         [SerializeField] private float pulseTime = 0.45f;
         [Tooltip("Kéo mở khép mấy nhịp mỗi giây khi đang chơi")]
         [SerializeField] private float snipRate = 3.2f;
+        [Tooltip("Cỡ cây kéo trong cảnh cắt (pt)")]
         [SerializeField] private float cutScissorsSize = 20f;
+        [Tooltip("Số chấm vệt sáng sau lưỡi kéo")]
         [SerializeField] private int trailDots = 7;
+        [Tooltip("Node đang kéo to hơn bình thường bấy nhiêu lần")]
+        [SerializeField] private float dragNodeScale = 1.15f;
+        [Tooltip("Node điểm sáng vừa qua nảy to thêm bấy nhiêu (0,3 là to thêm 30%)")]
+        [SerializeField] private float nodePulseScale = 0.3f;
+        [Tooltip("Chốt phồng thêm bấy nhiêu khi node lọt vào vùng hút")]
+        [SerializeField] private float pinPulseScale = 0.25f;
+        [Tooltip("Tốc độ node nảy ra lúc vào màn (lần mỗi giây)")]
+        [SerializeField] private float introNodeRate = 14f;
+        [Tooltip("Dây lệch đích hơn mức này (bề rộng vải) thì coi là đang trượt về đích")]
+        [SerializeField] private float bendSettleStart = 0.01f;
+        [Tooltip("Dây trượt tới gần đích dưới mức này thì dừng và nảy nhẹ")]
+        [SerializeField] private float bendSettleEnd = 0.002f;
+        [Tooltip("Lưỡi kéo lắc nhẹ lên xuống bấy nhiêu khi chạy (pt)")]
+        [SerializeField] private float scissorsBob = 1.2f;
+        [Tooltip("Khoảng cách giữa hai chấm vệt sáng sau lưỡi kéo (bề rộng vải)")]
+        [SerializeField] private float trailSpacing = 0.014f;
+        [Tooltip("Độ đậm chấm vệt sáng gần lưỡi kéo nhất")]
+        [SerializeField, Range(0f, 1f)] private float trailAlpha = 0.8f;
+        [Tooltip("Nét cắt mực trong cảnh cắt (pt)")]
+        [SerializeField] private float cutLineWidth = 3.2f;
+        [Tooltip("Mỗi nhát cắt đi được quãng này (bề rộng vải); mỗi nhát có bụi chỉ bay ra")]
+        [SerializeField] private float cutSnipLength = 0.045f;
+
+        [Header("Phản hồi khớp (sóng chốt, gợi ý uốn, vệt chỉ vàng)")]
+        [Tooltip("Màu, thời gian, nét vẽ và độ đậm của lớp phản hồi khớp")]
+        [SerializeField] private FeedbackStyle feedbackStyle = new FeedbackStyle();
+
+        [Header("Mảnh vừa cắt (nhấc, lắc, bay về ô)")]
+        [Tooltip("Màu bóng, độ nhấc, cung bay và các số trình bày của miếng vải vừa cắt")]
+        [SerializeField] private PieceStyle pieceStyle = new PieceStyle();
 
         private const int EdgeSteps = 24;
-        // dải màu chỉ nhuộm ombre của bản web
-        private static readonly Color32[] Yarn =
-        {
-            new Color32(214, 122, 114, 255), new Color32(222, 170, 92, 255), new Color32(118, 172, 138, 255),
-            new Color32(114, 150, 184, 255), new Color32(172, 130, 168, 255)
-        };
-
         private PuzzleState _state;
         private StrokeMesh _ghost, _thread, _veil, _cutLine;
         private MeshRenderer _ghostRenderer, _threadRenderer, _veilRenderer, _cutLineRenderer;
@@ -77,6 +164,7 @@ namespace GraphNode.Gameplay.View
         private int _maskVersion = -1;
         private SpriteRenderer[] _nodes;
         private PinMarker[] _pins;
+        private float[] _pinPulse;
         private readonly List<Vector3> _points = new List<Vector3>(512);
         private readonly List<Color32> _colors = new List<Color32>(512);
         private readonly List<float> _cumulative = new List<float>(512);
@@ -121,7 +209,6 @@ namespace GraphNode.Gameplay.View
         private float[] _introScale;
         private int _fitVersion = -1;
         private float _ghostIntro = -1f;
-        private static readonly Color32 Cream = new Color32(0xFF, 0xF7, 0xE8, 0xFF);
 
         /// <summary>Phần cảm giác lúc chơi (gợn dây, sáng viền, bụi chỉ…), PuzzleController gửi sự kiện vào đây.</summary>
         public PlayFeel Feel => _feel;
@@ -158,6 +245,7 @@ namespace GraphNode.Gameplay.View
             _zips = StrokeMesh.Attach(seamZips);
             _glowMesh = StrokeMesh.Attach(readyGlow);
             _effectsMesh = StrokeMesh.Attach(effects);
+            _fillMesh = fillPolygon != null ? StrokeMesh.Attach(fillPolygon) : null;
             _feel = new PlayFeel(_state, _glowMesh, _effectsMesh);
             _yarnFull = phase => YarnColor(phase, 1f);
             int ring = _state.Topology.RingLength;
@@ -201,6 +289,7 @@ namespace GraphNode.Gameplay.View
             int n = _state.Level.NodeCount, ring = _state.Topology.RingLength;
             var sol = _state.Level.Solution;
             _pins = new PinMarker[n];
+            _pinPulse = new float[n];
             for (int j = 0; j < n; j++)
             {
                 _pins[j] = Instantiate(pinPrefab, elements);
@@ -225,14 +314,14 @@ namespace GraphNode.Gameplay.View
             for (int j = 0; j < n; j++) { halos[j] = Instantiate(pinHaloPrefab, elements); halos[j].name = "PinHalo" + j; }
             var beads = new SpriteRenderer[ring];
             for (int k = 0; k < ring; k++) { beads[k] = Instantiate(pinchBeadPrefab, elements); beads[k].name = "Bead" + k; }
-            _feedback = new FeedbackView(_state, _waves, _gaps, _zips, halos, beads);
+            _feedback = new FeedbackView(_state, _waves, _gaps, _zips, halos, beads, feedbackStyle);
         }
 
         /// <summary>Node điểm sáng vừa đi qua: nảy to rồi về, sóng kem lan ra.</summary>
         public void Pulse(int node)
         {
             _pulse[node] = 1f;
-            _feel.AddRipple(_shown[node], Cream);
+            _feel.AddRipple(_shown[node], pulseRippleColor);
         }
 
         /// <summary>Điểm trên dây k ở vị trí tỉ lệ u (toạ độ scene, theo độ uốn đang hiển thị).</summary>
@@ -247,6 +336,12 @@ namespace GraphNode.Gameplay.View
         }
 
         /// <summary>Node vừa cắm vào chốt: sóng vàng lan ra từ chốt.</summary>
+        /// <summary>Node đang kéo vừa lọt vào vùng hút của chốt: chốt phồng nhẹ một nhịp.</summary>
+        public void PinHover(int pin)
+        {
+            if (_pinPulse != null && pin >= 0 && pin < _pinPulse.Length) _pinPulse[pin] = 1f;
+        }
+
         public void PinRipple(int pin) => _feel.AddRipple(FabricLayout.FabricToWorld(_state.Level.Solution[pin]), mustard);
 
         /// <summary>Dây k vừa khớp viền: nảy đàn hồi và bụi chỉ bay ra (upward: bay lên như khi cắm chốt nối dây).</summary>
@@ -291,17 +386,19 @@ namespace GraphNode.Gameplay.View
         {
             if (_state == null) return;
             _clock += dt;
-            float m = Mathf.Clamp01((tension - 0.35f) / 0.65f);
+            float m = Mathf.Clamp01((tension - tautStart) / (1f - tautStart));
             _taut = _state.Score >= _state.Level.WinThreshold ? 1f : m * m;
             _feel.Tick(dt, feel, _presenting);
             float intro = _feel.Intro;
             if (_ghostIntro < 1f) BuildGhost(intro);
+            _ghostRenderer.enabled = _state.ShowBlueprint || _presenting;
             fill.color = WithAlpha(maskColor, maskAlpha * intro);
             float follow = settleTime > 0f ? 1f - Mathf.Exp(-dt * 3f / settleTime) : 1f;
             UpdateShownBends(follow, feel.DragEdge);
             UpdateEdgeFit();
             UpdateFill();
             UpdateThread(intro);
+            UpdateFillShape(intro);
             if (!_cutting) _feel.DrawGlow(_points, _cumulative, intro, _yarnFull);
             var pos = _presenting ? _pPos : _state.Positions;
             // node đang kéo bám ngón tay; node khác trượt mượt về vị trí logic (vừa đặt vào chốt…)
@@ -312,17 +409,20 @@ namespace GraphNode.Gameplay.View
                 _pulse[i] = Mathf.Max(0f, _pulse[i] - dt / pulseTime);
                 // vào màn: node nảy ra lần lượt
                 float introTarget = _feel.InIntro ? _feel.IntroScaleTarget(i) : 1f;
-                _introScale[i] += (introTarget - _introScale[i]) * Mathf.Min(1f, dt * 14f);
+                _introScale[i] += (introTarget - _introScale[i]) * Mathf.Min(1f, dt * introNodeRate);
                 _nodes[i].transform.position = _shown[i];
-                _nodes[i].transform.localScale = Vector3.one * ((i == draggingNode ? 1.15f : 1f) * _nodeSize * (1f + 0.3f * _pulse[i]) * _introScale[i]);
+                _nodes[i].transform.localScale = Vector3.one * ((i == draggingNode ? dragNodeScale : 1f) * _nodeSize * (1f + nodePulseScale * _pulse[i]) * _introScale[i]);
                 // cảnh cắt: node đầu kéo đã chạm sáng lại đủ màu
                 float a = _cutting && _cutHit != null && _cutHit[i] ? 1f : _nodeAlpha;
                 _nodes[i].color = new Color(1f, 1f, 1f, a);
             }
             for (int j = 0; j < _pins.Length; j++)
             {
+                // web-v2: chốt luôn hiện ở mọi mức, kể cả khi hình mẫu bị giấu
+                _pins[j].SetVisible(true);
                 _pins[j].SetFilled(_state.Pins.PinToNode[j] >= 0);
-                _pins[j].transform.localScale = Vector3.one * intro;
+                _pinPulse[j] = Mathf.Max(0f, _pinPulse[j] - dt / pulseTime);
+                _pins[j].transform.localScale = Vector3.one * (intro * (1f + pinPulseScale * _pinPulse[j]));
             }
             _feel.DrawEffects(feel, CueNode(out bool hasCue), hasCue);
         }
@@ -350,8 +450,8 @@ namespace GraphNode.Gameplay.View
         {
             _ghostIntro = intro;
             _ghost.Clear();
-            _ghost.AddTriangles(_solPoints, _outlineTris, WithAlpha(threadColor, 0.13f * intro));
-            _ghost.AddDashedLoop(_solPoints, WithAlpha(threadColor, 0.9f * intro), 2f, 7f, 6f);
+            _ghost.AddTriangles(_solPoints, _outlineTris, WithAlpha(threadColor, ghostFillAlpha * intro));
+            _ghost.AddDashedLoop(_solPoints, WithAlpha(threadColor, ghostDashAlpha * intro), ghostDashWidth, ghostDashLength, ghostDashGap);
             _ghost.Apply();
         }
 
@@ -363,10 +463,10 @@ namespace GraphNode.Gameplay.View
             {
                 if (k == dragEdge) { _shownBends[k] = bends[k]; _bendSettling[k] = false; continue; }
                 float diff = bends[k] - _shownBends[k];
-                if (Mathf.Abs(diff) > 0.01f) _bendSettling[k] = true;
+                if (Mathf.Abs(diff) > bendSettleStart) _bendSettling[k] = true;
                 _shownBends[k] += diff * follow;
                 // dây vừa trượt tới đích: nảy nhẹ như bản web (edgeSettle xong thì nảy)
-                if (_bendSettling[k] && Mathf.Abs(bends[k] - _shownBends[k]) < 0.002f)
+                if (_bendSettling[k] && Mathf.Abs(bends[k] - _shownBends[k]) < bendSettleEnd)
                 {
                     _bendSettling[k] = false;
                     _shownBends[k] = bends[k];
@@ -425,16 +525,16 @@ namespace GraphNode.Gameplay.View
             var head = PointOnLoop(_runPoints, _runCum, _runTotal, d);
             var dir = (PointOnLoop(_runPoints, _runCum, _runTotal, d + 0.01f * FabricLayout.FabricSize) - head).normalized;
             if (dir == Vector3.zero) dir = Vector3.right;
-            float bob = Mathf.Sin(_snipPhase * Mathf.PI * 2f) * 1.2f;
+            float bob = Mathf.Sin(_snipPhase * Mathf.PI * 2f) * scissorsBob;
             var side = new Vector3(-dir.y, dir.x, 0f);
             PlaceScissors(head + side * bob, dir, _scissors.DesignSize);
 
             for (int j = 0; j < _trail.Length; j++)
             {
                 int k = _trail.Length - j; // xa nhất nhỏ và nhạt nhất
-                _trail[j].transform.position = PointOnLoop(_runPoints, _runCum, _runTotal, d - k * 0.014f * FabricLayout.FabricSize);
+                _trail[j].transform.position = PointOnLoop(_runPoints, _runCum, _runTotal, d - k * trailSpacing * FabricLayout.FabricSize);
                 _trail[j].transform.localScale = Vector3.one * (1f - k / (_trail.Length + 2f));
-                _trail[j].color = WithAlpha(mustard, (1f - k / (_trail.Length + 1f)) * 0.8f);
+                _trail[j].color = WithAlpha(mustard, (1f - k / (_trail.Length + 1f)) * trailAlpha);
             }
         }
 
@@ -481,6 +581,7 @@ namespace GraphNode.Gameplay.View
         /// <summary>Bắt đầu trình diễn: vị trí và độ uốn snap từ trạng thái hiện tại về chốt và độ uốn lời giải.</summary>
         public void BeginPresentation()
         {
+            _ghostRenderer.enabled = true;
             int n = _state.Level.NodeCount;
             _pFrom = (Float2[])_state.Positions.Clone();
             _pTo = new Float2[n];
@@ -493,6 +594,10 @@ namespace GraphNode.Gameplay.View
             _bFrom = (float[])_state.Bends.Clone();
             _bTo = _state.SolutionBends.ToArray();
             _pBends = (float[])_bFrom.Clone();
+            // kiểm cả độ dài: domain reload khi biên dịch có thể biến mảng null thành mảng rỗng trên đối tượng scene còn
+            // sống, và Play Mode không reload domain/scene thì dùng lại đúng đối tượng đó
+            if (_snapMask == null || _snapMask.Length != Core.Outline.RegionMask.CellCount)
+                _snapMask = new byte[Core.Outline.RegionMask.CellCount];
             _presenting = true;
         }
 
@@ -516,14 +621,27 @@ namespace GraphNode.Gameplay.View
             for (int k = 0; k < _pBends.Length; k++) _pBends[k] = Mathf.Lerp(_bFrom[k], _bTo[k], u);
             _nodeAlpha = nodeAlpha;
             _nodeSize = nodeSize;
+            // vùng tô theo hình đang snap, không giữ hình người chơi đã kéo (snap nới ra thì hình cũ lộ bên trong)
+            _state.RenderRegion(_pPos, _pBends, _snapMask);
+            WriteMask(_snapMask);
         }
+
+        [System.NonSerialized] private byte[] _snapMask;
 
         /// <summary>Vào cảnh cắt: bỏ vùng tô và sợi chỉ, phủ lớp kem mờ lên hình mẫu, tính chỗ đầu kéo chạm từng node.</summary>
         public void BeginCut()
         {
             _cutting = true;
             fill.enabled = false;
+            if (_fillMesh != null)
+            {
+                _fillMesh.Clear();
+                _fillMesh.Apply();
+            }
             _threadRenderer.enabled = false;
+            // quầng sáng vẽ theo sợi chỉ; cảnh cắt không vẽ lại nó nên phải xóa, không thì đọng lại hình cũ
+            _glowMesh.Clear();
+            _glowMesh.Apply();
             _veilRenderer.enabled = true;
             foreach (var t in _trail) t.enabled = false;
             int n = _pPos.Length;
@@ -566,7 +684,7 @@ namespace GraphNode.Gameplay.View
             _cutPoints.Add(head);
             _cutColors.Add(ink);
             _cutLine.Clear();
-            _cutLine.AddPolyline(_cutPoints, _cutColors, 3.2f, false);
+            _cutLine.AddPolyline(_cutPoints, _cutColors, cutLineWidth, false);
             _cutLine.Apply();
 
             for (int i = 0; i < _cutHit.Length; i++)
@@ -579,9 +697,9 @@ namespace GraphNode.Gameplay.View
 
             var dir = (PointOnLoop(_solPoints, _solCum, _solTotal, d + 0.01f * FabricLayout.FabricSize) - head).normalized;
             if (dir == Vector3.zero) dir = Vector3.right;
-            // nhịp cắt theo quãng đi: mỗi 4,5% bề rộng vải một nhát; mỗi nhát bụi chỉ bay ra từ mũi kéo
+            // nhịp cắt theo quãng đi: mỗi cutSnipLength (mặc định 4,5% bề rộng vải) một nhát; mỗi nhát bụi chỉ bay ra từ mũi kéo
             float before = _snipPhase;
-            _snipPhase = d / (0.045f * FabricLayout.FabricSize);
+            _snipPhase = d / (cutSnipLength * FabricLayout.FabricSize);
             if (Mathf.Floor(before + 0.72f) != Mathf.Floor(_snipPhase + 0.72f)) _feel.Lint(head, Mathf.Atan2(dir.y, dir.x), 4);
             PlaceScissors(head, dir, cutScissorsSize);
             return newHits;
@@ -602,24 +720,28 @@ namespace GraphNode.Gameplay.View
             foreach (var pin in _pins) pin.SetVisible(false);
             var rig = Instantiate(piecePrefab, elements);
             _pieceView = new PieceView(rig, hole, _solPoints, _outlineTris, _fabricBase, _fabricLight, _fabricDark, _fabricLine,
-                holeColor, WithAlpha(threadColor, 1f));
+                holeColor, WithAlpha(threadColor, 1f), pieceStyle);
         }
 
-        public void SetLift(float lift) => _pieceView.SetLift(lift, Mathf.Sin(_clock * 4.5f) * 0.022f * lift);
+        public void SetLift(float lift) => _pieceView.SetLift(lift, Mathf.Sin(_clock * pieceStyle.SwayRate) * pieceStyle.SwayAmplitude * lift);
 
         public void SetFill(float amount) => _pieceView.SetFill(amount);
 
         /// <summary>Bay về ô: tâm và cỡ ô (đơn vị thế giới) lấy từ HUD.</summary>
-        public void SetFly(float u, Vector3 slotCenter, float slotSize) => _pieceView.SetFly(u, slotCenter, slotSize * 0.74f);
+        public void SetFly(float u, Vector3 slotCenter, float slotSize) => _pieceView.SetFly(u, slotCenter, slotSize * pieceStyle.FlySlotFit);
 
         // ---------- cập nhật lớp động ----------
 
         private void UpdateFill()
         {
-            if (_maskVersion == _state.Version) return;
+            if (_presenting || _maskVersion == _state.Version) return;
             _maskVersion = _state.Version;
+            WriteMask(_state.Mask);
+        }
+
+        private void WriteMask(byte[] mask)
+        {
             const int size = Core.Outline.RegionMask.GridSize;
-            var mask = _state.Mask;
             // hàng 0 của lưới là mép trên vải (y xuống), hàng 0 của texture là mép dưới
             for (int ty = 0; ty < size; ty++)
             {
@@ -634,6 +756,26 @@ namespace GraphNode.Gameplay.View
             _maskTexture.Apply(false);
         }
 
+        /// <summary>
+        /// Vùng tô vẽ bằng đa giác của sợi chỉ khi viền không tự cắt: khi đó đa giác và mặt nạ chấm điểm là cùng một vùng,
+        /// nên mép sắc như bản web mà vẫn đúng phần được tính điểm. Viền tự cắt hay màn gấp (mặt nạ gồm cả bản soi gương)
+        /// thì tô bằng mặt nạ 200 × 200 như cũ.
+        /// </summary>
+        private void UpdateFillShape(float intro)
+        {
+            if (_fillMesh == null || _cutting) return;
+            bool polygon = _state.Level.Fold == null && _fillShape.Build(_points, FillStride);
+            _fillMesh.Clear();
+            if (polygon) _fillMesh.AddTriangles(_fillShape.Points, _fillShape.Triangles, (Color32)WithAlpha(maskColor, maskAlpha * intro));
+            _fillMesh.Apply();
+            fill.enabled = !polygon;
+        }
+
+        private StrokeMesh _fillMesh;
+        private readonly FillPolygon _fillShape = new FillPolygon();
+        // lấy một điểm mỗi 3 điểm của sợi chỉ: lệch dưới 0,4 pt so với đường chỉ, nằm dưới nét chỉ 2,8 pt
+        private const int FillStride = 3;
+
         private void UpdateThread(float intro)
         {
             if (_cutting) return;
@@ -644,11 +786,11 @@ namespace GraphNode.Gameplay.View
             _colors.Clear();
             for (int i = 0; i < _points.Count; i++)
             {
-                var c = YarnColor(_cumulative[i] / total + _clock * 0.09f, _taut);
+                var c = YarnColor(_cumulative[i] / total + _clock * yarnDriftRate, _taut);
                 c.a = (byte)(255 * _nodeAlpha * intro); // snap: sợi chỉ mờ cùng node
                 _colors.Add(c);
             }
-            _thread.AddPolyline(_points, _colors, 2.8f + 0.7f * _taut + _feel.PluckWidth, true);
+            _thread.AddPolyline(_points, _colors, threadWidth + threadTautWidth * _taut + _feel.PluckWidth, true);
             _thread.Apply();
         }
 
@@ -723,25 +865,50 @@ namespace GraphNode.Gameplay.View
             }
         }
 
-        private static Color32 YarnColor(float phase, float taut)
+        private Color32 YarnColor(float phase, float taut)
         {
-            int n = Yarn.Length;
+            int n = yarn.Length;
             float u = (phase % 1f + 1f) % 1f * n;
             int i = (int)u;
             float f = u - i, s = 0.5f - 0.5f * Mathf.Cos(f * Mathf.PI);
-            Color c = Color.Lerp(Yarn[i % n], Yarn[(i + 1) % n], s);
-            return Color.Lerp(c, new Color32(232, 196, 120, 255), taut * 0.18f);
+            Color c = Color.Lerp(yarn[i % n], yarn[(i + 1) % n], s);
+            return Color.Lerp(c, yarnTautTint, taut * yarnTautMix);
         }
 
         private static Color32 WithAlpha(Color c, float a) => new Color(c.r, c.g, c.b, a);
 
-        private void OnDestroy()
+        /// <summary>
+        /// Dọn màn đang hiển thị để dựng màn kế ngay trong scene này (không nạp lại scene): hủy node, chốt, kéo, mảnh vừa
+        /// cắt, mesh và texture của màn cũ, đưa các lớp về trạng thái đầu. Gọi trước <see cref="Bind"/> lần sau.
+        /// </summary>
+        public void Unbind()
+        {
+            if (_state == null) return;
+            ReleaseResources();
+            for (int i = elements.childCount - 1; i >= 0; i--) Destroy(elements.GetChild(i).gameObject);
+            _pieceView = null;
+            _presenting = _cutting = false;
+            _nodeAlpha = _nodeSize = 1f;
+            _fitVersion = _maskVersion = -1;
+            _ghostIntro = -1f;
+            fill.enabled = true;
+            if (_ghostRenderer != null) _ghostRenderer.enabled = true;
+            if (_threadRenderer != null) _threadRenderer.enabled = true;
+            if (_cutLineRenderer != null) _cutLineRenderer.enabled = true;
+            _state = null;
+        }
+
+        private void ReleaseResources()
         {
             if (_maskSprite != null) Destroy(_maskSprite);
             if (_maskTexture != null) Destroy(_maskTexture);
-            foreach (var s in new[] { _ghost, _thread, _veil, _cutLine, _waves, _gaps, _zips, _glowMesh, _effectsMesh })
+            _maskSprite = null;
+            _maskTexture = null;
+            foreach (var s in new[] { _ghost, _thread, _veil, _cutLine, _waves, _gaps, _zips, _glowMesh, _effectsMesh, _fillMesh })
                 if (s != null) Destroy(s.Mesh);
             _pieceView?.Destroy();
         }
+
+        private void OnDestroy() => ReleaseResources();
     }
 }

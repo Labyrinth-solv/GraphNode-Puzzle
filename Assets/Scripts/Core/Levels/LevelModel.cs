@@ -16,7 +16,22 @@ namespace GraphNode.Core.Levels
     {
         Easy,
         Medium,
-        Hard
+        Hard,
+        Hell
+    }
+
+    public enum LevelRuleset { Legacy, WebV2 }
+
+    public readonly struct StartGenOverride
+    {
+        public readonly float? FabricMargin;
+        public readonly int? MaxTries;
+
+        public StartGenOverride(float? fabricMargin, int? maxTries)
+        {
+            FabricMargin = fabricMargin;
+            MaxTries = maxTries;
+        }
     }
 
     public enum FoldAxis
@@ -80,6 +95,8 @@ namespace GraphNode.Core.Levels
     {
         public string Id { get; }
         public Difficulty Difficulty { get; }
+        public LevelRuleset Ruleset { get; }
+        public StartGenOverride GenerationOverride { get; }
         public float WinThreshold { get; }
         public int NodeCount => Solution.Length;
 
@@ -109,7 +126,8 @@ namespace GraphNode.Core.Levels
             NodeKind[] kinds, bool[] locked, Float2[] solution, Float2[] start,
             int[] ring, NodeEdge[] innerEdges, int[] bendFree, float[] startBend,
             IReadOnlyCollection<int> straightEdges = null, IReadOnlyDictionary<int, float> solutionBendOverride = null,
-            bool keepStart = false, FoldSpec fold = null)
+            bool keepStart = false, FoldSpec fold = null, LevelRuleset ruleset = LevelRuleset.Legacy,
+            StartGenOverride generationOverride = default)
         {
             if (string.IsNullOrEmpty(id)) throw new ArgumentException("id is required", nameof(id));
             Solution = solution ?? throw new ArgumentNullException(nameof(solution));
@@ -128,6 +146,8 @@ namespace GraphNode.Core.Levels
 
             Id = id;
             Difficulty = difficulty;
+            Ruleset = ruleset;
+            GenerationOverride = generationOverride;
             WinThreshold = winThreshold;
             Kinds = kinds;
             Locked = locked;

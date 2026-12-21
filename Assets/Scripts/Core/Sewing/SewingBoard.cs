@@ -70,6 +70,7 @@ namespace GraphNode.Core.Sewing
         private readonly SewingParams _params;
         private readonly Piece[] _pieces;
         private readonly Float2[] _halfSize;
+        private readonly float[] _trayScales;
         private int _dragging = -1;
         private Float2 _grabOffset;
 
@@ -80,18 +81,20 @@ namespace GraphNode.Core.Sewing
         /// <param name="boundsMin">Góc nhỏ của khung bao viền mảnh (bề rộng vải).</param>
         /// <param name="homes">Chỗ của từng mảnh trong khay.</param>
         public SewingBoard(SewingParams parameters, IReadOnlyList<PiecePlacement> placements, IReadOnlyList<Float2> boundsMin,
-            IReadOnlyList<Float2> boundsMax, IReadOnlyList<Float2> homes)
+            IReadOnlyList<Float2> boundsMax, IReadOnlyList<Float2> homes, IReadOnlyList<float> trayScales = null)
         {
             _params = parameters;
             int n = placements.Count;
             _pieces = new Piece[n];
             _halfSize = new Float2[n];
+            _trayScales = new float[n];
             for (int i = 0; i < n; i++)
             {
                 var a = placements[i].ToLayout(boundsMin[i]);
                 var b = placements[i].ToLayout(boundsMax[i]);
                 _halfSize[i] = (b - a) * 0.5f;
-                _pieces[i] = new Piece { Home = homes[i], Target = (a + b) * 0.5f, Position = homes[i], Scale = parameters.TrayScale };
+                _trayScales[i] = trayScales != null ? trayScales[i] : parameters.TrayScale;
+                _pieces[i] = new Piece { Home = homes[i], Target = (a + b) * 0.5f, Position = homes[i], Scale = _trayScales[i] };
             }
         }
 
@@ -158,7 +161,7 @@ namespace GraphNode.Core.Sewing
             for (int i = 0; i < _pieces.Length; i++)
             {
                 ref var p = ref _pieces[i];
-                float scaleTarget = p.Placed || i == _dragging ? 1f : _params.TrayScale;
+                float scaleTarget = p.Placed || i == _dragging ? 1f : _trayScales[i];
                 p.Scale += (scaleTarget - p.Scale) * Math.Min(1f, dt * _params.ScaleRate);
                 if (p.Snapping)
                 {

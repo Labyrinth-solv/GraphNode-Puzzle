@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf96ab67eac0ef4a9173a90cbc1e48e, type: 3}
+  m_Name: TextureImportRules
+  m_EditorClassIdentifier: 
+  rules:
+  - name: WebDemo UI (Canvas)
+    folder: Assets/Art/Sprites/WebDemo/
+    namePrefixes:
+    - ui_
+    - bar_
+    - slot_
+    pixelsPerUnit: 100
+    mipmaps: 1
+    filterMode: 2
+    mobileFormat: 48
+    paddingPx: 4
+    borders:
+    - file: bar_fill
+      border: {x: 24, y: 0, z: 24, w: 0}
+    - file: bar_back
+      border: {x: 39, y: 0, z: 39, w: 0}
+    - file: bar_frame
+      border: {x: 39, y: 0, z: 39, w: 0}
+    - file: ui_card
+      border: {x: 60, y: 60, z: 60, w: 60}
+    - file: ui_card_outlined
+      border: {x: 60, y: 60, z: 60, w: 60}
+    paddedFiles:
+    - ui_card
+    - ui_card_outlined
+  - name: WebDemo world sprites (1 unit = 1 pt)
+    folder: Assets/Art/Sprites/WebDemo/
+    namePrefixes: []
+    pixelsPerUnit: 3
+    mipmaps: 1
+    filterMode: 2
+    mobileFormat: 48
+    paddingPx: 0
+    borders: []
+    paddedFiles: []

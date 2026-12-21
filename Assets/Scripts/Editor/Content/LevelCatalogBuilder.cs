@@ -9,8 +9,7 @@ namespace GraphNode.Editor.Content
 {
     /// <summary>
     /// Sinh lại LevelCatalog từ mọi file JSON trong Content/Levels (tài liệu kiến trúc mục 5.7). Mỗi file được đọc thử và
-    /// kiểm tra bằng LevelValidator; file lỗi đọc thì bỏ ra khỏi catalog và báo lỗi, level có lỗi luật thì vẫn vào catalog
-    /// nhưng báo lỗi để người thiết kế sửa.
+    /// kiểm tra bằng LevelValidator; file lỗi đọc hoặc lỗi luật đều bị bỏ khỏi catalog và báo lỗi để sửa.
     /// </summary>
     public static class LevelCatalogBuilder
     {
@@ -44,13 +43,14 @@ namespace GraphNode.Editor.Content
                     Debug.LogError($"[GraphNode] {path}: cannot read level ({e.Message})");
                     continue;
                 }
-                var report = LevelValidator.Validate(level, ValidatorParams.WebDemo);
+                var report = LevelValidator.Validate(level, ValidatorParams.ForLevel(level));
                 foreach (var issue in report.Issues)
                 {
                     if (issue.Severity == IssueSeverity.Error) { errors++; Debug.LogError($"[GraphNode] {path}: {issue}"); }
                     else Debug.LogWarning($"[GraphNode] {path}: {issue}");
                 }
                 var dto = Newtonsoft.Json.JsonConvert.DeserializeObject<LevelDto>(text.text);
+                if (report.HasErrors) continue;
                 entries.Add((level.Id, text, dto.ChapterId ?? "", dto.ProductId ?? "", dto.SlotIndex));
             }
             // thứ tự chơi: chương, rồi ô trong sản phẩm, rồi id (để danh sách ổn định)
@@ -68,6 +68,8 @@ namespace GraphNode.Editor.Content
             {
                 var item = list.GetArrayElementAtIndex(i);
                 item.FindPropertyRelative("id").stringValue = entries[i].id;
+                var dto = Newtonsoft.Json.JsonConvert.DeserializeObject<LevelDto>(entries[i].json.text);
+                item.FindPropertyRelative("displayName").stringValue = dto.DisplayName ?? entries[i].id;
                 item.FindPropertyRelative("json").objectReferenceValue = entries[i].json;
                 item.FindPropertyRelative("chapterId").stringValue = entries[i].chapter;
                 item.FindPropertyRelative("productId").stringValue = entries[i].product;

@@ -14,6 +14,12 @@ namespace GraphNode.App.Flow
         public LevelRequest CurrentRequest { get; private set; }
         public string PendingProduct { get; private set; }
 
+        /// <summary>
+        /// Scene Gameplay đang mở đăng ký hàm này: màn kế dựng ngay trong scene (bỏ thời gian nạp scene và dựng lại cả
+        /// camera, HUD, bàn chơi). Trả false thì nạp scene như thường.
+        /// </summary>
+        public Func<LevelRequest, bool> InPlaceLevelLoader { get; set; }
+
         public GameFlow(ISceneTransition transition)
         {
             _transition = transition ?? throw new ArgumentNullException(nameof(transition));
@@ -23,6 +29,7 @@ namespace GraphNode.App.Flow
         {
             CurrentRequest = request ?? throw new ArgumentNullException(nameof(request));
             PendingProduct = null;
+            if (InPlaceLevelLoader != null && InPlaceLevelLoader(request)) return UniTask.CompletedTask;
             return _transition.GoToAsync(SceneIds.Gameplay, ct);
         }
 

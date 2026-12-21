@@ -24,8 +24,14 @@ namespace GraphNode.Gameplay.Presentation
         public Hud.HudView Hud { get; }
         public int SlotIndex { get; }
 
-        public PresentationContext(PuzzleView view, WinSequenceParams parameters, IAudioService audio = null, Hud.HudView hud = null, int slotIndex = 0)
+        /// <summary>Số cảm giác (âm lượng nốt leo…); luôn có giá trị, null lúc dựng thì lấy mặc định.</summary>
+        public PlayFeelTuning Feel { get; }
+
+        public PresentationContext(PuzzleView view, WinSequenceParams parameters, IAudioService audio = null, Hud.HudView hud = null, int slotIndex = 0,
+            IClock clock = null, PlayFeelTuning feel = null)
         {
+            _clock = clock;
+            Feel = feel ?? new PlayFeelTuning();
             View = view;
             Params = parameters;
             Audio = audio;
@@ -33,8 +39,11 @@ namespace GraphNode.Gameplay.Presentation
             SlotIndex = slotIndex;
         }
 
-        /// <summary>Thời gian khung hình đã nhân hệ số tua.</summary>
-        public float Delta => Time.deltaTime * Speed;
+        private readonly IClock _clock;
+
+        /// <summary>Thời gian khung hình của đồng hồ game (0 khi tạm dừng) đã nhân hệ số tua; test không có đồng hồ thì dùng
+        /// thời gian khung của Unity.</summary>
+        public float Delta => (_clock != null ? _clock.DeltaTime : Time.deltaTime) * Speed;
     }
 
     /// <summary>
@@ -93,7 +102,7 @@ namespace GraphNode.Gameplay.Presentation
         // mỗi node lưỡi kéo chạm phát một nốt cao hơn nốt trước (thang ngũ cung leo, không vòng về)
         private static int PlayRising(PresentationContext c, int rank, int newHits)
         {
-            for (int i = 0; i < newHits; i++) c.Audio?.PlayNote("note_rise", rank++, 0.07f);
+            for (int i = 0; i < newHits; i++) c.Audio?.PlayNote("note_rise", rank++, c.Feel.RisingNoteVolume);
             return rank;
         }
     }

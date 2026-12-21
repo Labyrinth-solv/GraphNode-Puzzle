@@ -21,6 +21,7 @@ namespace GraphNode.Services.Audio
 
         [Tooltip("Âm lượng tham chiếu lúc kết xuất clip; âm lượng phát = âm lượng muốn có / số này")]
         [SerializeField] private float referenceVolume = 0.1f;
+        [Tooltip("Các clip theo id; sinh lại bằng menu Rebuild Audio Library")]
         [SerializeField] private List<Entry> clips = new List<Entry>();
 
         public float ReferenceVolume => referenceVolume;

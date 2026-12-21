@@ -276,6 +276,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1509615305501059316, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 77
+      objectReference: {fileID: 0}
     - target: {fileID: 2741245372437714116, guid: 2faac4dd1e8d0354fa3f2a4118425d19, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
@@ -346,7 +378,7 @@ MonoBehaviour:
   editorFallbackLevel: scoop
   devHints: 3
   devPieceSlots: 2
-  replayDelaySeconds: 1.5
+  replayDelaySeconds: 0.3
 --- !u!4 &578269464
 Transform:
   m_ObjectHideFlags: 0

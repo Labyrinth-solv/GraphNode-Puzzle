@@ -17,11 +17,13 @@ namespace GraphNode.Services.Audio
         // âm sắc -> clip theo bậc, dựng một lần từ các id dạng "âm sắc_NN"
         private readonly Dictionary<string, List<AudioClip>> _notes = new Dictionary<string, List<AudioClip>>();
         private int _next;
-        private readonly Transform _host;
 
         public bool Muted { get; set; }
+        public bool MusicMuted { get; set; }
 
-        public AudioService(AudioLibrary library, Transform host, int voices = 12)
+        /// <param name="voices">Pool giọng dựng sẵn trong prefab (<see cref="AudioRig"/>); dịch vụ chỉ đặt clip và phát.</param>
+        /// <param name="loops">Âm lặp dựng sẵn; id không có trong danh sách thì SetLoop bỏ qua.</param>
+        public AudioService(AudioLibrary library, IReadOnlyList<AudioSource> voices, IReadOnlyList<AudioLoopSlot> loops = null)
         {
             _reference = library != null ? Mathf.Max(1e-4f, library.ReferenceVolume) : 1f;
             if (library != null)
@@ -36,15 +38,18 @@ namespace GraphNode.Services.Audio
                     while (list.Count <= step) list.Add(null);
                     list[step] = e.clip;
                 }
-            _host = host;
-            _voices = new AudioSource[voices];
-            for (int i = 0; i < voices; i++)
-            {
-                var src = host.gameObject.AddComponent<AudioSource>();
-                src.playOnAwake = false;
-                src.spatialBlend = 0f;
-                _voices[i] = src;
-            }
+            var pool = new List<AudioSource>();
+            if (voices != null)
+                for (int i = 0; i < voices.Count; i++)
+                    if (voices[i] != null) pool.Add(voices[i]);
+            _voices = pool.ToArray();
+            if (loops != null)
+                for (int i = 0; i < loops.Count; i++)
+                {
+                    var s = loops[i];
+                    if (s == null || s.Source == null || string.IsNullOrEmpty(s.Id)) continue;
+                    _loops[s.Id] = s;
+                }
         }
 
         public void PlaySfx(string sfxId, float volume = 1f)
@@ -64,45 +69,36 @@ namespace GraphNode.Services.Audio
         public void SetLoop(string loopId, float volume, float pitch = 1f, float lowpassHz = 0f)
         {
             bool on = !Muted && volume > 1e-4f;
-            if (!_loops.TryGetValue(loopId, out var loop))
-            {
-                if (!on || !_clips.TryGetValue(loopId, out var clip) || _host == null) return;
-                // mỗi vòng lặp một đối tượng con riêng: bộ lọc của Unity áp lên mọi nguồn cùng đối tượng, đặt chung host
-                // thì lọc luôn các nốt; tạo lần đầu dùng rồi giữ lại
-                var child = new GameObject("Loop " + loopId);
-                child.transform.SetParent(_host, false);
-                var src = child.AddComponent<AudioSource>();
-                src.playOnAwake = false;
-                src.spatialBlend = 0f;
-                src.loop = true;
-                src.clip = clip;
-                var lp = child.AddComponent<AudioLowPassFilter>();
-                lp.enabled = false;
-                _loops[loopId] = loop = new Loop { Source = src, Filter = lp };
-            }
-            if (loop.Source == null) return;
+            // nguồn lặp dựng sẵn trong prefab; id lạ hoặc nguồn đã bị hủy cùng phạm vi App thì bỏ qua
+            if (!_loops.TryGetValue(loopId, out var loop) || loop.Source == null) return;
+            var src = loop.Source;
             if (!on)
             {
-                if (loop.Source.isPlaying) loop.Source.Stop();
+                if (src.isPlaying) src.Stop();
                 return;
             }
-            loop.Source.volume = Mathf.Clamp01(volume / _reference);
-            loop.Source.pitch = pitch;
-            loop.Filter.enabled = lowpassHz > 0f;
-            if (lowpassHz > 0f) loop.Filter.cutoffFrequency = lowpassHz;
-            if (!loop.Source.isPlaying) loop.Source.Play();
+            if (src.clip == null)
+            {
+                // clip lấy từ AudioLibrary theo id, để thay file âm thanh không phải sửa prefab
+                if (!_clips.TryGetValue(loopId, out var clip)) return;
+                src.clip = clip;
+            }
+            src.loop = true;
+            src.volume = Mathf.Clamp01(volume / _reference);
+            src.pitch = pitch;
+            if (loop.Filter != null)
+            {
+                loop.Filter.enabled = lowpassHz > 0f;
+                if (lowpassHz > 0f) loop.Filter.cutoffFrequency = lowpassHz;
+            }
+            if (!src.isPlaying) src.Play();
         }
 
-        private sealed class Loop
-        {
-            public AudioSource Source;
-            public AudioLowPassFilter Filter;
-        }
-
-        private readonly Dictionary<string, Loop> _loops = new Dictionary<string, Loop>();
+        private readonly Dictionary<string, AudioLoopSlot> _loops = new Dictionary<string, AudioLoopSlot>();
 
         private void Play(AudioClip clip, float volume)
         {
+            if (_voices.Length == 0) return;
             var v = _voices[_next];
             // nguồn âm bị hủy cùng phạm vi App (thoát game, test dọn dẹp) mà một scene còn gọi trong khung cuối: bỏ qua
             if (v == null) return;

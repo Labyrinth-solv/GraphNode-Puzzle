@@ -28,22 +28,8 @@ namespace GraphNode.Gameplay.View
     {
         private const int Steps = 24;
         private const int CircleSegments = 32;
-        private const float IdleForPinWaves = 2.8f;
-        private const float IdleForDeepHint = 1.8f;
-        private const float HintAfterRelease = 0.25f, HintFadeIn = 0.4f;
-        /// <summary>Dây lệch đích từ mức này mới gợi ý (theo bề rộng vải, như hintEdges của web).</summary>
-        private const float HintMinError = 0.012f;
-        private const float ZipSeconds = 0.32f;
-
-        private static readonly Color Honey = new Color32(0xFF, 0xD2, 0x69, 0xFF);
-        private static readonly Color HoneyDeep = new Color32(0xDF, 0xB1, 0x5B, 0xFF);
-        private static readonly Color Butter = new Color32(0xFF, 0xF2, 0xCF, 0xFF);
-        private static readonly Color Silk = new Color32(0xFF, 0xF8, 0xE8, 0xFF);
-        private static readonly Color Spark = new Color32(0xFF, 0xFD, 0xF5, 0xFF);
-        private static readonly Color DragRing = new Color32(0xFF, 0xE7, 0xA8, 0xFF);
-        private static readonly Color DragHalo = new Color32(0xE8, 0xB8, 0x68, 0xFF);
-        private static readonly Color IdleHalo = new Color32(0xD8, 0x98, 0x38, 0xFF);
-        private static readonly Color InkSoft = new Color32(0x6B, 0x5B, 0x53, 0xFF);
+        // bán kính sprite chấm (quầng chốt) và sprite cúc len theo pt, để đổi bán kính mong muốn thành tỉ lệ co
+        private const float HaloSpriteRadius = 3.2f, BeadSpriteRadius = 5.6f;
 
         private struct ActiveZip
         {
@@ -52,6 +38,7 @@ namespace GraphNode.Gameplay.View
         }
 
         private readonly PuzzleState _state;
+        private readonly FeedbackStyle _style;
         private readonly StrokeMesh _waves, _gaps, _zips;
         private readonly SpriteRenderer[] _pinHalos;
         private readonly SpriteRenderer[] _beads;
@@ -64,9 +51,10 @@ namespace GraphNode.Gameplay.View
         private float _clock;
 
         public FeedbackView(PuzzleState state, StrokeMesh waves, StrokeMesh gaps, StrokeMesh zips,
-            SpriteRenderer[] pinHalos, SpriteRenderer[] beads)
+            SpriteRenderer[] pinHalos, SpriteRenderer[] beads, FeedbackStyle style = null)
         {
             _state = state;
+            _style = style ?? new FeedbackStyle();
             _waves = waves;
             _gaps = gaps;
             _zips = zips;
@@ -75,8 +63,6 @@ namespace GraphNode.Gameplay.View
             _bendScratch = new float[state.Topology.RingLength];
         }
 
-        private static readonly Color RoseDeep = new Color32(0xD4, 0x83, 0x7C, 0xFF);
-        private static readonly Color Mustard = new Color32(0xE9, 0xC4, 0x6A, 0xFF);
         private Core.Rules.Hint _hint;
         private float _hintUntil = -1f, _hintDuration = 1f;
 
@@ -95,7 +81,7 @@ namespace GraphNode.Gameplay.View
         {
             float left = _hintUntil - _clock;
             if (left <= 0f || _hint.Kind == Core.Rules.HintKind.None) return;
-            float t = _hintDuration - left, alpha = Mathf.Min(1f, left * 2f), pulse = 0.5f + 0.5f * Mathf.Sin(t * 8f);
+            float t = _hintDuration - left, alpha = Mathf.Min(1f, left / _style.HintFadeOutSeconds), pulse = 0.5f + 0.5f * Mathf.Sin(t * _style.HintPulseRate);
             Float2 a, b;
             if (_hint.Kind == Core.Rules.HintKind.Edge)
             {
@@ -116,18 +102,18 @@ namespace GraphNode.Gameplay.View
             _pts2.Clear();
             _pts2.Add(FabricLayout.FabricToWorld(a));
             _pts2.Add(FabricLayout.FabricToWorld(b));
-            _zips.AddDashedOpen(_pts2, WithA(RoseDeep, alpha), 2f, 4f, 5f);
+            _zips.AddDashedOpen(_pts2, WithA(_style.RoseDeep, alpha), _style.HintDashWidth, _style.HintDashLength, _style.HintDashGap);
             _pts.Clear();
             _cols.Clear();
             var c = FabricLayout.FabricToWorld(b);
-            float r = 15f + 4f * pulse;
+            float r = _style.HintRingRadius + _style.HintRingSwing * pulse;
             for (int i = 0; i < CircleSegments; i++)
             {
                 float ang = i * Mathf.PI * 2f / CircleSegments;
                 _pts.Add(c + new Vector3(Mathf.Cos(ang) * r, Mathf.Sin(ang) * r, 0f));
-                _cols.Add(WithA(Mustard, alpha));
+                _cols.Add(WithA(_style.Mustard, alpha));
             }
-            _zips.AddPolyline(_pts, _cols, 3f, true);
+            _zips.AddPolyline(_pts, _cols, _style.HintRingWidth, true);
         }
 
         /// <summary>Dây k vừa khớp viền: vệt chỉ vàng lóe từ giữa dây lan ra hai đầu (có thể trễ một chút).</summary>
@@ -144,7 +130,7 @@ namespace GraphNode.Gameplay.View
             if (!hidden)
             {
                 DrawPinWaves(input);
-                DrawCurveHints(input);
+                if (_state.CurveGuideReady) DrawCurveHints(input);
                 DrawZips();
                 DrawHint();
             }
@@ -158,44 +144,28 @@ namespace GraphNode.Gameplay.View
         private void DrawPinWaves(FeedbackInput input)
         {
             var pins = _state.Pins;
-            bool idle = !input.DraggingNode && input.DraggingEdge < 0 && input.SinceAction > IdleForPinWaves && !pins.AllFilled;
+            bool idle = _state.IdlePinWaves && !input.DraggingNode && input.DraggingEdge < 0 && input.SinceAction > _style.IdleForPinWaves && !pins.AllFilled;
             if (!input.DraggingNode && !idle) return;
-            float idleAge = input.SinceAction - IdleForPinWaves;
+            float idleAge = input.SinceAction - _style.IdleForPinWaves;
+            // kéo node: thời gian là đồng hồ phản hồi; để yên: giây kể từ lúc bắt đầu để yên
+            var wave = input.DraggingNode ? _style.DragWave : _style.IdleWave;
+            float time = input.DraggingNode ? _clock : idleAge;
             for (int j = 0; j < pins.PinCount; j++)
             {
                 if (pins.PinToNode[j] >= 0) continue;
                 var c = FabricLayout.FabricToWorld(_state.Level.Solution[j]);
-                float phase, r1, a1;
-                if (input.DraggingNode)
+                float phase = Mathf.Repeat(time * wave.WaveRate + j * wave.WavePhasePerPin, wave.WavePeriod) / wave.WavePeriod;
+                float r1 = wave.RadiusStart + wave.RadiusSpan * phase;
+                float a1 = (1f - phase) * wave.AlphaMax;
+                Ring(c, r1, wave.ShadowWidth, WithA(_style.InkSoft, a1 * wave.ShadowAlpha));
+                Ring(c, r1, wave.RingWidth, WithA(wave.RingColor, a1));
+                if (phase > wave.EchoStart)
                 {
-                    phase = Mathf.Repeat(_clock * 1.8f + j * 0.16f, 1f);
-                    r1 = 8.5f + 24f * phase;
-                    a1 = (1f - phase) * 0.78f;
-                    Ring(c, r1, 3.6f, WithA(InkSoft, a1 * 0.16f));
-                    Ring(c, r1, 2.0f, WithA(DragRing, a1));
-                    if (phase > 0.38f)
-                    {
-                        float p2 = (phase - 0.38f) / 0.62f;
-                        Ring(c, 8.5f + 24f * p2, 1.6f, WithA(Silk, (1f - p2) * 0.5f));
-                    }
-                    float pulse = 0.5f + 0.5f * Mathf.Sin(_clock * 7.5f + j);
-                    Halo(j, c, 10.5f + 3f * pulse, WithA(DragHalo, 0.28f + 0.18f * pulse));
+                    float p2 = (phase - wave.EchoStart) / (1f - wave.EchoStart);
+                    Ring(c, wave.RadiusStart + wave.RadiusSpan * p2, wave.EchoWidth, WithA(_style.Silk, (1f - p2) * wave.EchoAlpha));
                 }
-                else
-                {
-                    phase = Mathf.Repeat(idleAge * 0.85f + j * 0.18f, 1.4f) / 1.4f;
-                    r1 = 8.5f + 26f * phase;
-                    a1 = (1f - phase) * 0.82f;
-                    Ring(c, r1, 3.6f, WithA(InkSoft, a1 * 0.16f));
-                    Ring(c, r1, 2.2f, WithA(Honey, a1));
-                    if (phase > 0.35f)
-                    {
-                        float p2 = (phase - 0.35f) / 0.65f;
-                        Ring(c, 8.5f + 26f * p2, 1.6f, WithA(Silk, (1f - p2) * 0.55f));
-                    }
-                    float breath = 0.5f + 0.5f * Mathf.Sin(idleAge * 4.5f + j * 0.7f);
-                    Halo(j, c, 11f + 3.5f * breath, WithA(IdleHalo, 0.32f + 0.22f * breath));
-                }
+                float pulse = 0.5f + 0.5f * Mathf.Sin(time * wave.HaloRate + j * wave.HaloPhasePerPin);
+                Halo(j, c, wave.HaloRadius + wave.HaloRadiusSwing * pulse, WithA(wave.HaloColor, wave.HaloAlphaBase + wave.HaloAlphaSwing * pulse));
             }
         }
 
@@ -217,8 +187,7 @@ namespace GraphNode.Gameplay.View
             var sr = _pinHalos[j];
             sr.enabled = true;
             sr.transform.position = c;
-            // sprite chấm có bán kính 3,2 pt
-            sr.transform.localScale = Vector3.one * (r / 3.2f);
+            sr.transform.localScale = Vector3.one * (r / HaloSpriteRadius);
             sr.color = color;
         }
 
@@ -227,22 +196,22 @@ namespace GraphNode.Gameplay.View
         private void DrawCurveHints(FeedbackInput input)
         {
             if (_state.Score >= _state.Level.WinThreshold || input.DraggingNode) return;
-            if (input.SinceNodeRelease < HintAfterRelease) return;
-            float fadeIn = Mathf.Clamp01((input.SinceNodeRelease - HintAfterRelease) / HintFadeIn);
-            float depth = input.SinceAction > IdleForDeepHint ? 1f : 0.85f;
+            if (input.SinceNodeRelease < _style.HintAfterRelease) return;
+            float fadeIn = Mathf.Clamp01((input.SinceNodeRelease - _style.HintAfterRelease) / _style.HintFadeIn);
+            float depth = input.SinceAction > _style.IdleForDeepHint ? 1f : _style.DepthBeforeIdle;
             var topo = _state.Topology;
             int n = topo.RingLength, shown = 0;
             for (int k = 0; k < n; k++)
             {
                 if (!_state.Pins.TryGetEdgeTarget(k, _state.Positions, _state.FoldLine, out float h)) continue;
-                if (Mathf.Abs(_state.Bends[k] - h) < HintMinError) continue;
-                float emph = System.Array.IndexOf(_state.Level.BendFree, k) >= 0 ? 1f : 0.75f;
+                if (Mathf.Abs(_state.Bends[k] - h) < _style.HintMinError) continue;
+                float emph = System.Array.IndexOf(_state.Level.BendFree, k) >= 0 ? _style.EmphasisFree : _style.EmphasisOther;
                 int a = topo.RingNode(k), b = topo.RingNode((k + 1) % n);
                 SampleEdge(a, b, _state.Bends, _cur);
                 System.Array.Copy(_state.Bends, _bendScratch, n);
                 _bendScratch[k] = h;
                 SampleEdge(a, b, _bendScratch, _sol);
-                float breath = 0.5f + 0.5f * Mathf.Sin(_clock * 3.2f + shown * 0.8f);
+                float breath = 0.5f + 0.5f * Mathf.Sin(_clock * _style.BreathRate + shown * _style.BreathPhasePerHint);
 
                 // mảng trăng khuyết giữa dây và cung đích: tứ giác nối từng cặp điểm cùng bậc
                 _pts.Clear();
@@ -255,40 +224,42 @@ namespace GraphNode.Gameplay.View
                     _tris.Add(c0); _tris.Add(c1); _tris.Add(s0);
                     _tris.Add(s0); _tris.Add(c1); _tris.Add(s1);
                 }
-                _gaps.AddTriangles(_pts, _tris, WithA(Butter, (0.28f + 0.22f * breath * depth) * fadeIn * emph));
+                _gaps.AddTriangles(_pts, _tris, WithA(_style.Butter, (_style.GapAlphaBase + _style.GapAlphaBreath * breath * depth) * fadeIn * emph));
 
                 // hào quang tơ quanh dây
-                Polyline(_cur, 12f, WithA(Honey, (0.26f + 0.18f * breath * depth) * fadeIn * emph));
-                Polyline(_cur, 6f, WithA(Silk, (0.44f + 0.28f * breath * depth) * fadeIn * emph));
+                Polyline(_cur, _style.GlowWidth, WithA(_style.Honey, (_style.GlowAlphaBase + _style.GlowAlphaBreath * breath * depth) * fadeIn * emph));
+                Polyline(_cur, _style.CoreWidth, WithA(_style.Silk, (_style.CoreAlphaBase + _style.CoreAlphaBreath * breath * depth) * fadeIn * emph));
 
                 // sóng nét đứt trôi từ dây về cung đích (không khi đang kéo chính dây này)
                 if (input.DraggingEdge != k)
                 {
-                    float wTime = _clock * 0.95f + shown * 0.35f;
+                    float wTime = _clock * _style.DriftRate + shown * _style.DriftPhasePerHint;
                     for (int w = 0; w < 2; w++)
                     {
                         float u = Mathf.Repeat(wTime + w * 0.5f, 1f);
                         if (u <= 0.05f || u >= 0.95f) continue;
                         _pts2.Clear();
                         for (int s = 0; s <= Steps; s++) _pts2.Add(FabricLayout.FabricToWorld(Float2.Lerp(_cur[s], _sol[s], u)));
-                        _gaps.AddDashedOpen(_pts2, WithA(Honey, Mathf.Sin(Mathf.PI * u) * (0.68f + 0.22f * depth) * fadeIn * emph), 2f, 4f, 4f);
+                        _gaps.AddDashedOpen(_pts2, WithA(_style.Honey, Mathf.Sin(Mathf.PI * u) * (_style.DriftAlphaBase + _style.DriftAlphaDepth * depth) * fadeIn * emph),
+                            _style.DriftWidth, _style.DriftDash, _style.DriftGap);
                     }
                 }
 
                 // cung đích nét đứt
                 _pts2.Clear();
                 for (int s = 0; s <= Steps; s++) _pts2.Add(FabricLayout.FabricToWorld(_sol[s]));
-                _gaps.AddDashedOpen(_pts2, WithA(HoneyDeep, (0.58f + 0.35f * breath) * fadeIn * emph), 2.2f, 4f, 4f);
+                _gaps.AddDashedOpen(_pts2, WithA(_style.HoneyDeep, (_style.TargetAlphaBase + _style.TargetAlphaBreath * breath) * fadeIn * emph),
+                    _style.TargetWidth, _style.TargetDash, _style.TargetGap);
 
                 // nút cúc len giữa dây
                 if (shown < _beads.Length)
                 {
                     var bead = _beads[shown];
-                    float bb = 0.5f + 0.5f * Mathf.Sin(_clock * 3.5f + shown * 0.9f);
-                    float r = (5.2f + 0.8f * bb) * (0.4f + 0.6f * fadeIn);
+                    float bb = 0.5f + 0.5f * Mathf.Sin(_clock * _style.BeadRate + shown * _style.BeadPhasePerHint);
+                    float r = (_style.BeadRadius + _style.BeadRadiusSwing * bb) * (_style.BeadMinScale + (1f - _style.BeadMinScale) * fadeIn);
                     bead.enabled = true;
                     bead.transform.position = FabricLayout.FabricToWorld(_cur[Steps / 2]);
-                    bead.transform.localScale = Vector3.one * (r / 5.6f);
+                    bead.transform.localScale = Vector3.one * (r / BeadSpriteRadius);
                     bead.color = new Color(1f, 1f, 1f, emph);
                 }
                 shown++;
@@ -316,28 +287,29 @@ namespace GraphNode.Gameplay.View
             for (int i = _activeZips.Count - 1; i >= 0; i--)
             {
                 var z = _activeZips[i];
-                float el = (_clock - z.Start) / ZipSeconds;
+                float el = (_clock - z.Start) / _style.ZipSeconds;
                 if (el < 0f) continue;
                 if (el >= 1f) { _activeZips.RemoveAt(i); continue; }
                 SampleEdge(topo.RingNode(z.Edge), topo.RingNode((z.Edge + 1) % n), _state.Bends, _cur);
-                float spread = 1f - (1f - Mathf.Clamp01(el * 1.5f)) * (1f - Mathf.Clamp01(el * 1.5f));
-                float u0 = Mathf.Clamp01(0.5f - spread * 0.55f), u1 = Mathf.Clamp01(0.5f + spread * 0.55f);
+                float travel = Mathf.Clamp01(el * _style.ZipSpreadSpeed);
+                float spread = 1f - (1f - travel) * (1f - travel);
+                float u0 = Mathf.Clamp01(0.5f - spread * _style.ZipReach), u1 = Mathf.Clamp01(0.5f + spread * _style.ZipReach);
                 float alpha = 1f - el;
                 _pts2.Clear();
                 _cols.Clear();
                 for (int s = 0; s <= 16; s++)
                 {
                     _pts2.Add(FabricLayout.FabricToWorld(EdgePointAt(Mathf.Lerp(u0, u1, s / 16f))));
-                    _cols.Add(WithA(Honey, alpha * 0.82f));
+                    _cols.Add(WithA(_style.Honey, alpha * _style.ZipGlowAlpha));
                 }
-                _zips.AddPolyline(_pts2, _cols, 7.5f + (1f - el) * 4f, false);
-                for (int s = 0; s < _cols.Count; s++) _cols[s] = WithA(Spark, alpha * 0.98f);
-                _zips.AddPolyline(_pts2, _cols, 2.8f + (1f - el) * 1.4f, false);
-                if (el < 0.75f)
+                _zips.AddPolyline(_pts2, _cols, _style.ZipGlowWidth + (1f - el) * _style.ZipGlowWidthFade, false);
+                for (int s = 0; s < _cols.Count; s++) _cols[s] = WithA(_style.Spark, alpha * _style.ZipCoreAlpha);
+                _zips.AddPolyline(_pts2, _cols, _style.ZipCoreWidth + (1f - el) * _style.ZipCoreWidthFade, false);
+                if (el < _style.ZipGlintUntil)
                 {
-                    float gA = 1f - el / 0.75f, gr = 4.2f * gA;
-                    Diamond(_pts2[0], gr, WithA(Spark, gA));
-                    Diamond(_pts2[_pts2.Count - 1], gr, WithA(Spark, gA));
+                    float gA = 1f - el / _style.ZipGlintUntil, gr = _style.ZipGlintSize * gA;
+                    Diamond(_pts2[0], gr, WithA(_style.Spark, gA));
+                    Diamond(_pts2[_pts2.Count - 1], gr, WithA(_style.Spark, gA));
                 }
             }
         }

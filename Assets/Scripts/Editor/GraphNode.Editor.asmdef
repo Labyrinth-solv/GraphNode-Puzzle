@@ -11,7 +11,8 @@
         "GraphNode.Visuals",
         "GraphNode.UI",
         "UnityEngine.UI",
-        "GraphNode.Meta"
+        "GraphNode.Meta",
+        "Unity.2D.Sprite.Editor"
     ],
     "includePlatforms": [
         "Editor"

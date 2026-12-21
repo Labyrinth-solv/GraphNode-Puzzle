@@ -40,6 +40,8 @@ namespace GraphNode.Editor.Content
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.planeDistance = 5f;
             canvas.sortingOrder = 30;
+            // dự án Linear: màu đỉnh UI hiểu theo sRGB để mã màu hex (thẻ, mảnh vải) hiện đúng như bản web
+            canvas.vertexColorAlwaysGammaSpace = true;
             var scaler = root.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(390f, 844f) * Ui;
@@ -54,9 +56,10 @@ namespace GraphNode.Editor.Content
             var catcher = content.gameObject.AddComponent<Image>();
             catcher.color = new Color(1f, 1f, 1f, 0f);
             var fade = content.gameObject.AddComponent<CanvasGroup>();
+            // khung thu vào vùng an toàn cùng cách với HUD màn chơi
+            content.gameObject.AddComponent<SafeFrameFitter>();
 
             var baseFabric = Shape(content, "Base");
-            var stage = Shape(content, "Stage");
             var tray = Child(content, "Tray");
             Place(tray, 20f, 628f, 350f, 152f);
             var trayImage = Sliced(tray, "ui_card");
@@ -87,8 +90,6 @@ namespace GraphNode.Editor.Content
             var so = new SerializedObject(screen);
             so.FindProperty("content").objectReferenceValue = content;
             so.FindProperty("fade").objectReferenceValue = fade;
-            so.FindProperty("baseFabric").objectReferenceValue = baseFabric;
-            so.FindProperty("stage").objectReferenceValue = stage;
             so.FindProperty("placedLayer").objectReferenceValue = placed;
             so.FindProperty("hintLayer").objectReferenceValue = hints;
             so.FindProperty("floatingLayer").objectReferenceValue = floating;
@@ -102,6 +103,7 @@ namespace GraphNode.Editor.Content
 
             PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             Object.DestroyImmediate(root);
+            SewingM3Scaffold.Upgrade();
             AssetDatabase.SaveAssets();
             Debug.Log("[GraphNode] sewing screen prefab ready");
         }

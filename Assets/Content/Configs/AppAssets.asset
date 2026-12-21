@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef99752a929f1d74b9731937380fd74a, type: 3}
   m_Name: AppAssets
   m_EditorClassIdentifier: 
+  appRoot: {fileID: 8025436838855623328, guid: a6b3348d4da5983499ff43f0ebde2a61, type: 3}
   audioLibrary: {fileID: 11400000, guid: 6345e738d18e31c4c9f2a72a199ce807, type: 2}
   strings: {fileID: 11400000, guid: e01fbdd8352ed2e40a7e98c1b1b9f909, type: 2}
+  levels: {fileID: 11400000, guid: 73f4b9271d6e0374b9cf8ca1218b32f2, type: 2}
+  products: {fileID: 11400000, guid: 8107f047384b95847be28e78c2d3e651, type: 2}

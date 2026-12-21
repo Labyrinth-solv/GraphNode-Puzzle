@@ -19,6 +19,7 @@ namespace GraphNode.Services.Localization
             [TextArea] public string value;
         }
 
+        [Tooltip("Các chuỗi hiển thị theo khóa")]
         [SerializeField] private List<Entry> entries = new List<Entry>();
 
         public IReadOnlyList<Entry> Entries => entries;

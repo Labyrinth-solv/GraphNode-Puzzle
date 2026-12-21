@@ -2,30 +2,32 @@ using Cysharp.Threading.Tasks;
 using GraphNode.Data.Definitions;
 using GraphNode.Foundation.Contracts;
 using GraphNode.Foundation.Logging;
+using GraphNode.Foundation.Services;
 using GraphNode.Meta.Sewing;
 using UnityEngine;
 
 namespace GraphNode.App.Scopes
 {
     /// <summary>
-    /// Lớp nối của scene Home. Chưa có tiệm may hay giao diện (giao diện do người dùng làm); Meta nối vào ở M4.
-    /// Bản thử M2: Home tự vào một màn để chơi được trên máy khi chưa có nút bấm.
+    /// Lớp nối của scene Home. Chưa có giao diện Home: tới Home thì mở màn ghép nếu có sản phẩm chờ, không thì vào thẳng
+    /// màn chơi tiếp theo tiến trình đã lưu (<see cref="IProgression.ResumeLevelId"/>).
     /// </summary>
     public sealed class HomeScope : MonoBehaviour
     {
-        [Tooltip("Bản thử M2: tự vào màn này khi tới Home (để trống thì không tự vào). Bỏ khi Home có giao diện.")]
-        [SerializeField] private string devAutoStartLevel = "";
         [Tooltip("Dùng khi bấm Play thẳng từ Home trong Editor (phạm vi App chưa có)")]
         [SerializeField] private Bootstrap.AppAssets appAssets;
         [Header("Tiệm may: ghép sản phẩm đủ mảnh")]
+        [Tooltip("Màn ghép thành phẩm ở tiệm may; thiếu thì Home không mở màn ghép")]
         [SerializeField] private SewingScreen sewing;
+        [Tooltip("Danh sách sản phẩm để ghép")]
         [SerializeField] private ProductCatalog products;
+        [Tooltip("Danh sách level, để biết màn kế sau khi ghép xong")]
         [SerializeField] private LevelCatalog levels;
         [Tooltip("Bấm Play thẳng từ Home trong Editor: mở màn ghép của sản phẩm này (để trống thì không)")]
         [SerializeField] private string editorSewProduct = "";
 
-        /// <summary>Test luồng scene tắt việc tự vào màn để tự điều khiển.</summary>
-        public static bool SuppressDevAutoStart { get; set; }
+        /// <summary>Test luồng scene tắt việc tự vào màn chơi tiếp để tự điều khiển.</summary>
+        public static bool SuppressAutoResume { get; set; }
 
         private AppScope _app;
 
@@ -34,13 +36,21 @@ namespace GraphNode.App.Scopes
             _app = AppScope.EnsureCreated(appAssets);
         }
 
+        // vòng lặp chính của scene Home: một chỗ gọi Tick theo đồng hồ game, không để màn con tự chạy Update
+        private void Update()
+        {
+            if (_app != null && sewing != null && sewing.isActiveAndEnabled) sewing.Tick(_app.Clock.DeltaTime);
+        }
+
         private void Start()
         {
             string pending = _app.Flow.PendingProduct;
-            if (string.IsNullOrEmpty(pending) && !SuppressDevAutoStart) pending = editorSewProduct;
+            if (string.IsNullOrEmpty(pending) && !SuppressAutoResume) pending = editorSewProduct;
             if (!string.IsNullOrEmpty(pending) && TrySew(pending)) return;
             if (sewing != null) sewing.gameObject.SetActive(false);
-            if (!SuppressDevAutoStart && !string.IsNullOrEmpty(devAutoStartLevel)) StartLevelAsync(devAutoStartLevel).Forget();
+            if (SuppressAutoResume) return;
+            string resume = _app.Progression.ResumeLevelId;
+            if (!string.IsNullOrEmpty(resume)) StartLevelAsync(resume).Forget();
         }
 
         /// <summary>Mở màn ghép của sản phẩm; xong thì vào mảnh đầu của sản phẩm sau theo thứ tự catalog (chưa có Meta).</summary>
@@ -57,7 +67,7 @@ namespace GraphNode.App.Scopes
             {
                 string next = levels != null ? levels.NextLevelId(last) : null;
                 if (!string.IsNullOrEmpty(next)) StartLevelAsync(next).Forget();
-            });
+            }, _app.Haptics);
             return true;
         }
 

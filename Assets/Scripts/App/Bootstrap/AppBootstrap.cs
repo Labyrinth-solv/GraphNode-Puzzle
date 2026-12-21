@@ -3,13 +3,15 @@ using GraphNode.App.Scopes;
 using GraphNode.Foundation.Logging;
 using GraphNode.Foundation.Services;
 using UnityEngine;
+using GraphNode.Foundation.Validation;
 
 namespace GraphNode.App.Bootstrap
 {
     /// <summary>Điểm vào của scene Boot: dựng phạm vi App, nạp save rồi sang Home.</summary>
     public sealed class AppBootstrap : MonoBehaviour
     {
-        [SerializeField] private AppAssets appAssets;
+        [Tooltip("Tài nguyên phạm vi App (prefab AppRoot, âm thanh, bảng chuỗi)")]
+        [SerializeField, Required] private AppAssets appAssets;
 
         private void Start() => RunAsync().Forget();
 

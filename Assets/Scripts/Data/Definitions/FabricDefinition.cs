@@ -10,10 +10,15 @@ namespace GraphNode.Data.Definitions
     [CreateAssetMenu(menuName = "GraphNode/Fabric", fileName = "Fabric")]
     public sealed class FabricDefinition : ScriptableObject
     {
+        [Tooltip("Id vải, level trỏ tới bằng id này")]
         [SerializeField] private string id;
+        [Tooltip("Màu nền (tông giữa) của chuyển sắc vải")]
         [SerializeField] private Color baseColor = Color.white;
+        [Tooltip("Tông sáng ở trên trái")]
         [SerializeField] private Color light = Color.white;
+        [Tooltip("Tông tối ở dưới phải")]
         [SerializeField] private Color dark = Color.gray;
+        [Tooltip("Màu viền mực của mảnh")]
         [SerializeField] private Color line = new Color32(0x2A, 0x23, 0x26, 0xFF);
 
         public string Id => id;

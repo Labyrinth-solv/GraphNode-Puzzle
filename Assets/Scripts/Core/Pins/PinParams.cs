@@ -14,16 +14,40 @@ namespace GraphNode.Core.Pins
         public readonly float MagnetPull;
         /// <summary>Node mép gấp chỉ tính là đã cắm khi kim lệch trục lời giải không quá ngần này.</summary>
         public readonly float FoldLineTolerance;
+        /// <summary>
+        /// Đã lọt vào vùng hút của một chốt thì phải ra xa hơn ngần này mới thoát (độ trễ, không nhỏ hơn MagnetRadius):
+        /// mép vùng hút không giật ra vào, và ngón tay trượt nhẹ lúc nhấc lên không làm mất chốt.
+        /// </summary>
+        public readonly float MagnetExitRadius;
+        /// <summary>Thả tay cách một chốt trống dưới ngần này thì node cắm hẳn vào chốt, kể cả khi đã ra khỏi vùng hút.</summary>
+        public readonly float ReleaseSnapRadius;
+        /// <summary>Lực hút theo đường cong mềm (smoothstep, "dính" rõ ở gần chốt) thay cho đường thẳng của bản web.</summary>
+        public readonly bool SoftPull;
 
-        public PinParams(float onRadius, float magnetRadius, float magnetPull, float foldLineTolerance)
+        public PinParams(float onRadius, float magnetRadius, float magnetPull, float foldLineTolerance,
+            float magnetExitRadius = -1f, float releaseSnapRadius = -1f, bool softPull = false)
         {
             OnRadius = onRadius;
             MagnetRadius = magnetRadius;
             MagnetPull = magnetPull;
             FoldLineTolerance = foldLineTolerance;
+            // số âm là tắt: bằng bán kính hút như bản web
+            MagnetExitRadius = magnetExitRadius < magnetRadius ? magnetRadius : magnetExitRadius;
+            ReleaseSnapRadius = releaseSnapRadius < 0f ? magnetRadius : releaseSnapRadius;
+            SoftPull = softPull;
         }
 
         public static readonly PinParams WebDemo = new PinParams(0.046f, 0.048f, 0.5f, 0.025f);
+    }
+
+    /// <summary>Đường cong lực hút dùng chung cho chốt, độ uốn: x là độ gần đích 0 (mép vùng) tới 1 (đúng đích).</summary>
+    public static class MagnetCurve
+    {
+        public static float Weight(float closeness, bool soft)
+        {
+            float x = closeness < 0f ? 0f : (closeness > 1f ? 1f : closeness);
+            return soft ? x * x * (3f - 2f * x) : x;
+        }
     }
 
     /// <summary>Thông số hút độ uốn khi kéo dây (đặc tả mục Uốn cạnh; số tạm của bản web chính).</summary>
@@ -42,10 +66,20 @@ namespace GraphNode.Core.Pins
         public readonly float GrabBiasMaxBend;
         /// <summary>Quãng ngón tay trượt (bề rộng vải) trước khi bắt đầu bù, và quãng để bù hết.</summary>
         public readonly float GrabBiasStart, GrabBiasSpan;
+        /// <summary>Đã vào vùng hút độ uốn thì phải lệch đích hơn ngần này mới thoát (độ trễ).</summary>
+        public readonly float MagnetExitRadius;
+        /// <summary>Thả tay khi độ uốn lệch đích dưới ngần này thì dây bật hẳn về đúng độ uốn mẫu.</summary>
+        public readonly float ReleaseSnapRadius;
+        /// <summary>Lực hút theo đường cong mềm thay cho đường thẳng.</summary>
+        public readonly bool SoftPull;
 
         public BendParams(float limit, float magnetRadius, float magnetPull, float snapStraight, float snapStraightAtStraightTarget,
-            float grabBiasMaxBend = 0.02f, float grabBiasStart = 8f / 362f, float grabBiasSpan = 24f / 362f)
+            float grabBiasMaxBend = 0.02f, float grabBiasStart = 8f / 362f, float grabBiasSpan = 24f / 362f,
+            float magnetExitRadius = -1f, float releaseSnapRadius = -1f, bool softPull = false)
         {
+            MagnetExitRadius = magnetExitRadius < magnetRadius ? magnetRadius : magnetExitRadius;
+            ReleaseSnapRadius = releaseSnapRadius < 0f ? magnetRadius : releaseSnapRadius;
+            SoftPull = softPull;
             Limit = limit;
             MagnetRadius = magnetRadius;
             MagnetPull = magnetPull;

@@ -26,10 +26,13 @@ namespace GraphNode.Data.Definitions
             public int[] triangles;
         }
 
+        [Tooltip("Id sản phẩm, level và catalog trỏ tới bằng id này")]
         [SerializeField] private string id;
+        [Tooltip("Các mảnh của sản phẩm: level, vị trí đặt, vải, viền")]
         [SerializeField] private List<Piece> pieces = new List<Piece>();
         [Tooltip("Id level từ mảnh nằm dưới cùng tới mảnh nằm trên cùng")]
         [SerializeField] private List<string> backToFront = new List<string>();
+        [Tooltip("Màu nền sân khấu khi hoàn thiện sản phẩm")]
         [SerializeField] private Color stageColor = new Color32(0xF0, 0xCF, 0x83, 0xFF);
 
         public string Id => id;

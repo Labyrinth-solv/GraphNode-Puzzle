@@ -49,6 +49,15 @@ namespace GraphNode.Data.Serialization
             }
 
             var difficulty = ParseDifficulty(dto.Difficulty);
+            var ruleset = dto.Ruleset switch
+            {
+                null or "" => LevelRuleset.Legacy,
+                "web-v2" => LevelRuleset.WebV2,
+                _ => throw new FormatException($"unknown ruleset '{dto.Ruleset}'")
+            };
+            var gen = dto.StartGenOverride;
+            if (gen != null && (gen.FabricMargin <= 0f || gen.FabricMargin >= 0.5f || gen.MaxTries <= 0))
+                throw new FormatException($"level {dto.Id}: invalid startGenOverride");
             var inner = new NodeEdge[dto.InnerEdges?.Length ?? 0];
             for (int i = 0; i < inner.Length; i++) inner[i] = new NodeEdge(dto.InnerEdges[i][0], dto.InnerEdges[i][1]);
 
@@ -62,9 +71,14 @@ namespace GraphNode.Data.Serialization
                 fold = new FoldSpec(axis, dto.Fold.SolutionLine, dto.Fold.StartLine, chains);
             }
 
-            return new LevelModel(dto.Id, difficulty, dto.WinThreshold ?? DefaultThreshold(difficulty),
+            float threshold = dto.WinThreshold ?? (ruleset == LevelRuleset.WebV2 ? difficulty switch
+            {
+                Difficulty.Easy => 0.95f, Difficulty.Medium => 0.96f, Difficulty.Hard => 0.97f, _ => 0.98f
+            } : DefaultThreshold(difficulty));
+            return new LevelModel(dto.Id, difficulty, threshold,
                 kinds, locked, sol, start, dto.Ring, inner, dto.BendFree, dto.StartBend,
-                dto.StraightEdges, dto.SolBendOverride, dto.KeepStart, fold);
+                dto.StraightEdges, dto.SolBendOverride, dto.KeepStart, fold, ruleset,
+                new StartGenOverride(gen?.FabricMargin, gen?.MaxTries));
         }
 
         private static Difficulty ParseDifficulty(string s) => s switch
@@ -72,6 +86,7 @@ namespace GraphNode.Data.Serialization
             "easy" => Difficulty.Easy,
             "medium" => Difficulty.Medium,
             "hard" => Difficulty.Hard,
+            "hell" => Difficulty.Hell,
             _ => throw new FormatException($"unknown difficulty '{s}'")
         };
 

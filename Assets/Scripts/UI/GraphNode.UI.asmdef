@@ -2,6 +2,7 @@
     "name": "GraphNode.UI",
     "rootNamespace": "GraphNode.UI",
     "references": [
+        "GraphNode.Core",
         "GraphNode.Foundation",
         "UniTask",
         "Unity.TextMeshPro",

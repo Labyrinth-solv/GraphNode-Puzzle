@@ -95,11 +95,16 @@ namespace GraphNode.Core.Generation
             }
 
             double scale = 1, bestErr = 9;
+            bool preferCrossings = level.Ruleset == LevelRuleset.WebV2 && level.Difficulty == Difficulty.Hell;
+            double bestHellScore = double.NegativeInfinity;
+            int hellHits = 0;
             Float2[] best = null, last = null;
+            var curve = new Float2[17];
             double margin = gen.FabricMargin;
             for (int tries = 0; tries < gen.MaxTries; tries++)
             {
-                var pos = new Float2[n];
+                var pos = preferCrossings && fold == null ? HellPositions(sol, free, tier, gen, rand) : new Float2[n];
+                if (!preferCrossings || fold != null)
                 for (int k = 0; k < n; k++)
                 {
                     var p = sol[k];
@@ -129,16 +134,24 @@ namespace GraphNode.Core.Generation
                 }
                 last = pos;
                 if (!Spaced(pos, sol, free, gen)) continue;
+                if (gen.CurveMargin > 0f && !CurvesWithinBounds(topo, shape, pos, startBend,
+                    (float)x0, gen.CurveMargin, 16, curve)) continue;
 
                 mask.RenderPiece(pos, startBend, fold != null ? (float)x0 : 0f, work);
                 double v = Math.Max(0, MatchScorer.Iou(work, solMask) - bendPen);
                 double err = v > hi ? v - hi : (v < lo ? lo - v : 0);
-                if (err < bestErr)
+                if (preferCrossings && err == 0)
+                {
+                    double value = EdgeCrossings(topo, pos) * 10 - v;
+                    if (bestErr > 0 || value > bestHellScore) { bestErr = 0; bestHellScore = value; best = pos; }
+                    if (++hellHits >= 24) break;
+                }
+                else if (err < bestErr)
                 {
                     bestErr = err;
                     best = pos;
                 }
-                if (err == 0) break;
+                if (!preferCrossings && err == 0) break;
                 scale = Clamp(scale * (v > hi ? 1.06 : 0.95), 0.5, 2.5);
             }
 
@@ -162,6 +175,7 @@ namespace GraphNode.Core.Generation
                 if (sh < gen.MinBendForBendFree) continue;
                 if (!free[a] && !free[b]) continue;
                 double len = Float2.Distance(level.Solution[a], level.Solution[b]);
+                if (len < gen.MinBendLength) continue;
                 cands.Add((k, sh * (0.6 + len)));
             }
             // sắp xếp ổn định theo điểm giảm dần, như Array.prototype.sort của bản web. Hình đối xứng cho hai cạnh cùng điểm;
@@ -196,6 +210,74 @@ namespace GraphNode.Core.Generation
             }
             return true;
         }
+
+        internal static bool CurvesWithinBounds(RingTopology topo, IEdgeShape shape, Float2[] pos, float[] bends,
+            float foldLine, float margin, int steps, Float2[] buffer)
+        {
+            foreach (var edge in topo.Edges)
+            {
+                int count = shape.Sample(pos, bends, edge.A, edge.B, steps, false, buffer);
+                for (int i = 0; i < count; i++)
+                {
+                    float x = buffer[i].X, y = buffer[i].Y;
+                    if (x < margin || x > 1f - margin || y < margin || y > 1f - margin) return false;
+                    if (topo.Fold == null) continue;
+                    float rx = topo.Fold.Axis == FoldAxis.Y ? x : 2f * foldLine - x;
+                    float ry = topo.Fold.Axis == FoldAxis.Y ? 2f * foldLine - y : y;
+                    if (rx < margin || rx > 1f - margin || ry < margin || ry > 1f - margin) return false;
+                }
+            }
+            return true;
+        }
+
+        private static int EdgeCrossings(RingTopology topo, Float2[] p)
+        {
+            int count = 0;
+            for (int i = 0; i < topo.Edges.Count; i++)
+            for (int j = i + 1; j < topo.Edges.Count; j++)
+            {
+                var a = topo.Edges[i]; var b = topo.Edges[j];
+                if (a.A == b.A || a.A == b.B || a.B == b.A || a.B == b.B) continue;
+                if (Cross(p[a.A], p[a.B], p[b.A]) * Cross(p[a.A], p[a.B], p[b.B]) < 0 &&
+                    Cross(p[b.A], p[b.B], p[a.A]) * Cross(p[b.A], p[b.B], p[a.B]) < 0) count++;
+            }
+            return count;
+        }
+
+        private static Float2[] HellPositions(Float2[] sol, bool[] free, TierParams tier, StartGenParams gen, SeededRandom rand)
+        {
+            var pos = (Float2[])sol.Clone();
+            var assigned = new bool[sol.Length];
+            var order = new List<int>();
+            for (int i = 0; i < sol.Length; i++) { assigned[i] = !free[i]; if (free[i]) order.Add(i); }
+            for (int i = order.Count - 1; i > 0; i--)
+            {
+                int j = (int)(rand.NextDouble() * (i + 1));
+                (order[i], order[j]) = (order[j], order[i]);
+            }
+            foreach (int node in order)
+            {
+                bool placed = false;
+                for (int attempt = 0; attempt < 24; attempt++)
+                {
+                    var q = new Float2((float)(gen.FabricMargin + rand.NextDouble() * (1 - 2 * (double)gen.FabricMargin)),
+                        (float)(gen.FabricMargin + rand.NextDouble() * (1 - 2 * (double)gen.FabricMargin)));
+                    if (Float2.Distance(q, sol[node]) < tier.DistMin) continue;
+                    bool valid = true;
+                    for (int i = 0; i < sol.Length && valid; i++)
+                        if (assigned[i] && Float2.Distance(q, pos[i]) < gen.MinGap) valid = false;
+                    for (int i = 0; i < sol.Length && valid; i++)
+                        if (Float2.Distance(q, sol[i]) < gen.PinClear) valid = false;
+                    if (!valid) continue;
+                    pos[node] = q; assigned[node] = true; placed = true; break;
+                }
+                if (!placed) break;
+            }
+            return pos;
+        }
+
+        private static double Cross(Float2 a, Float2 b, Float2 c) =>
+            ((double)b.X - a.X) * ((double)c.Y - a.Y) - ((double)b.Y - a.Y) * ((double)c.X - a.X);
 
         private static bool[] FoldNodes(LevelModel level, RingTopology topo)
         {

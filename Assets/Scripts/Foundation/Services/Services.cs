@@ -17,7 +17,11 @@ namespace GraphNode.Foundation.Services
         /// </summary>
         void SetLoop(string loopId, float volume, float pitch = 1f, float lowpassHz = 0f);
 
+        /// <summary>Tắt hiệu ứng âm, nốt và âm lặp (công tắc Âm thanh).</summary>
         bool Muted { get; set; }
+
+        /// <summary>Tắt nhạc nền (công tắc Nhạc). Bản 1.0 chưa có bản nhạc nào; giữ cờ để nhạc thêm sau tự theo.</summary>
+        bool MusicMuted { get; set; }
     }
 
     /// <summary>Rung nhận chuỗi nhịp (ms), không chỉ một xung; tắt được trong Cài đặt.</summary>
@@ -48,10 +52,15 @@ namespace GraphNode.Foundation.Services
         string Get(string key);
     }
 
-    /// <summary>Thời gian thật và thời gian khung hình, để test tái hiện được.</summary>
+    /// <summary>
+    /// Đồng hồ game duy nhất: vòng lặp chính của mỗi scope đọc DeltaTime rồi gọi Tick các hệ thống. Tạm dừng (mở popup)
+    /// thì DeltaTime bằng 0; UI chạy theo thời gian thật nên vẫn hoạt động. Thời gian thật dùng cho đo đạc, test.
+    /// </summary>
     public interface IClock
     {
+        /// <summary>Giây của khung hiện tại theo đồng hồ game; 0 khi tạm dừng.</summary>
         float DeltaTime { get; }
+        bool Paused { get; set; }
         double RealtimeSinceStartup { get; }
     }
 

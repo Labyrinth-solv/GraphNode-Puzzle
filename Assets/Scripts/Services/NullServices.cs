@@ -11,6 +11,7 @@ namespace GraphNode.Services
     public sealed class NullAudioService : IAudioService
     {
         public bool Muted { get; set; }
+        public bool MusicMuted { get; set; }
         public void PlaySfx(string sfxId, float volume = 1f) { }
         public void PlayNote(string timbreId, int step, float volume = 1f) { }
         public void SetLoop(string loopId, float volume, float pitch = 1f, float lowpassHz = 0f) { }
@@ -54,5 +55,13 @@ namespace GraphNode.Services
         public void Set<T>(string sectionKey, T value) => _sections[sectionKey] = value;
 
         public UniTask FlushAsync(CancellationToken ct) => UniTask.CompletedTask;
+    }
+
+    /// <summary>Tiến trình khi không có catalog (công cụ, test): mọi màn đều mở, không lưu gì.</summary>
+    public sealed class OpenProgression : IProgression
+    {
+        public bool IsCompleted(string levelId) => false;
+        public bool IsUnlocked(string levelId) => true;
+        public string ResumeLevelId => null;
     }
 }

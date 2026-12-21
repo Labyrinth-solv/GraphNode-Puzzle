@@ -12,20 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b57a18fe44b48ba4184bfff45bd22117, type: 3}
   m_Name: GameplayBalanceConfig
   m_EditorClassIdentifier: 
+  webV2: {fileID: 11400000, guid: ae4ff69e344ef5a4bb409e6f00e5ed95, type: 2}
   bendPenaltyWeight: 0.18
   bendPenaltyMinSpan: 0.04
   bendPenaltyErrorCap: 1.2
   bendPenaltyAutoFreeThreshold: 0.015
   pinOnRadius: 0.046
-  pinMagnetRadius: 0.048
+  pinMagnetRadius: 0.06
   pinMagnetPull: 0.5
   pinFoldLineTolerance: 0.025
+  pinMagnetExitRadius: 0.075
+  pinReleaseSnapRadius: 0.075
+  pinSoftPull: 1
   bendLimit: 0.35
-  bendMagnetRadius: 0.035
+  bendMagnetRadius: 0.05
   bendMagnetPull: 0.5
   bendSnapStraight: 0.018
   bendSnapStraightAtStraightTarget: 0.022
+  bendMagnetExitRadius: 0.06
+  bendReleaseSnapRadius: 0.06
+  bendSoftPull: 1
   edgeWasOff: 0.012
+  readyLatchMinHoldSeconds: 0.1
+  readyLatchGraceSeconds: 0.15
   needleMin: 0.25
   needleMax: 0.5
   needleMagnetRadius: 0.025
@@ -47,3 +56,40 @@ MonoBehaviour:
   liftSeconds: 0.45
   fillSeconds: 0.75
   flySeconds: 0.65
+  feel:
+    runnerNoteVolume: 0.045
+    runnerNoteMatchBoost: 0.045
+    runnerNoteDragScale: 0.6
+    milestoneLowScore: 0.7
+    milestoneLowGap: 0.08
+    milestoneHighScore: 0.85
+    milestoneNoteVolume: 0.055
+    grabNoteVolume: 0.08
+    pinHoverVolume: 0.1
+    pinSnapVolume: 0.1
+    dropEdgeVolumeScale: 0.8571428
+    hintChordVolume: 0.6
+    edgeSlideMinU: 0.14
+    edgeSlideMaxU: 0.86
+    edgeSlideNoteStep: 0.095
+    edgeSlideNoteVolume: 0.028
+    chainedSnapBend: 0.025
+    needleMagnetVolume: 0.06
+    needleTickStep: 0.025
+    needleTickVolume: 0.04
+    risingNoteVolume: 0.07
+    dragAudio:
+      fullMotionSpeedPt: 700
+      motionFollowRate: 10
+      humReleaseSeconds: 0.06
+      rustleReleaseSeconds: 0.04
+      activeSeconds: 0.05
+      cutoffBaseHz: 350
+      cutoffTensionRangeHz: 1300
+      cutoffSeconds: 0.05
+      humBaseVolume: 0.005
+      humMotionVolume: 0.035
+      rustleBaseVolume: 0.0001
+      rustleMotionVolume: 0.016
+      rustleTensionDamp: 0.5
+      silenceVolume: 0.0002

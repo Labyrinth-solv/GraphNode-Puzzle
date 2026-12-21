@@ -12,11 +12,10 @@ namespace GraphNode.Gameplay.View
     public sealed class PieceView
     {
         private const int TexSize = 128;
-        private const float OutlineWidth = 4.2f;
-        /// <summary>Lúc bay về ô, mảnh vẽ đè lên HUD Canvas.</summary>
-        private const int AboveHudOrder = 40;
+        private const float OutlineWidth = PieceTone.OutlineWidthPt;
 
         private readonly PieceRig _rig;
+        private readonly PieceStyle _style;
         private readonly Transform _piece;
         private readonly MeshRenderer _shadow;
         private readonly MeshRenderer[] _renderers;
@@ -32,9 +31,10 @@ namespace GraphNode.Gameplay.View
         /// <param name="outline">Viền lời giải (toạ độ scene, khép kín, không lặp điểm đầu).</param>
         /// <param name="triangles">Tam giác hóa sẵn của viền.</param>
         public PieceView(PieceRig rig, MeshFilter hole, List<Vector3> outline, List<int> triangles,
-            Color baseColor, Color light, Color dark, Color line, Color holeColor, Color thread)
+            Color baseColor, Color light, Color dark, Color line, Color holeColor, Color thread, PieceStyle style = null)
         {
             _rig = rig;
+            _style = style ?? new PieceStyle();
             _piece = rig.transform;
             float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
             foreach (var p in outline)
@@ -49,7 +49,7 @@ namespace GraphNode.Gameplay.View
             // lỗ trên khung vải: màu lỗ và viền chỉ nét đứt, nằm yên chỗ cũ
             var holeMesh = new StrokeMesh("Hole");
             holeMesh.AddTriangles(outline, triangles, holeColor);
-            holeMesh.AddDashedLoop(outline, thread, 1.6f, 5f, 4f);
+            holeMesh.AddDashedLoop(outline, thread, _style.HoleDashWidth, _style.HoleDashLength, _style.HoleDashGap);
             holeMesh.Apply();
             Own(holeMesh.Mesh);
             hole.sharedMesh = holeMesh.Mesh;
@@ -60,13 +60,13 @@ namespace GraphNode.Gameplay.View
             foreach (var p in outline) local.Add(p - _center);
 
             var shadowMesh = new StrokeMesh("PieceShadow");
-            shadowMesh.AddTriangles(local, triangles, new Color(0.29f, 0.23f, 0.21f, 0.18f));
+            shadowMesh.AddTriangles(local, triangles, _style.ShadowColor);
             shadowMesh.Apply();
             rig.Shadow.sharedMesh = Own(shadowMesh.Mesh);
             _shadow = rig.Shadow.GetComponent<MeshRenderer>();
 
             var cream = new StrokeMesh("PieceCream");
-            cream.AddTriangles(local, triangles, new Color32(0xFF, 0xF7, 0xE8, 0xFF));
+            cream.AddTriangles(local, triangles, _style.CreamColor);
             cream.Apply();
             rig.Cream.sharedMesh = Own(cream.Mesh);
 
@@ -83,7 +83,7 @@ namespace GraphNode.Gameplay.View
             rig.Color.sharedMesh = Own(colorMesh);
             _texture = new Texture2D(TexSize, TexSize, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             Own(_texture);
-            _gradient = BuildGradient(w, h, light, baseColor, dark);
+            _gradient = PieceTone.Build(TexSize, w, h, light, baseColor, dark);
             _pixels = new Color32[_gradient.Length];
             var block = new MaterialPropertyBlock();
             block.SetTexture("_MainTex", _texture);
@@ -103,11 +103,11 @@ namespace GraphNode.Gameplay.View
             rig.gameObject.SetActive(true);
         }
 
-        /// <summary>Nhấc: lên 12 pt, to 1,04 lần, lắc nhẹ quanh tâm (độ nhấc lift 0–1, góc lắc theo radian).</summary>
+        /// <summary>Nhấc lên, phóng to nhẹ, lắc nhẹ quanh tâm (độ nhấc lift 0–1, góc lắc theo radian; số trong PieceStyle).</summary>
         public void SetLift(float lift, float swayRadians)
         {
-            _piece.position = _center + new Vector3(0f, 12f * lift, 0f);
-            _piece.localScale = Vector3.one * (1f + 0.04f * lift);
+            _piece.position = _center + new Vector3(0f, _style.LiftHeight * lift, 0f);
+            _piece.localScale = Vector3.one * (1f + _style.LiftScale * lift);
             _piece.rotation = Quaternion.Euler(0f, 0f, -swayRadians * Mathf.Rad2Deg);
         }
 
@@ -119,12 +119,12 @@ namespace GraphNode.Gameplay.View
             {
                 int row = y * TexSize;
                 bool shown = y < edge;
-                bool rim = shown && fill < 1f && y >= edge - 2;
+                bool rim = shown && fill < 1f && y >= edge - _style.RimRows;
                 for (int x = 0; x < TexSize; x++)
                 {
                     var c = _gradient[row + x];
                     if (!shown) c.a = 0;
-                    else if (rim) c = Color32.Lerp(c, new Color32(255, 255, 255, 255), 0.55f);
+                    else if (rim) c = Color32.Lerp(c, new Color32(255, 255, 255, 255), _style.RimBrighten);
                     _pixels[row + x] = c;
                 }
             }
@@ -132,41 +132,24 @@ namespace GraphNode.Gameplay.View
             _texture.Apply(false);
         }
 
-        /// <summary>Bay vào ô: từ chỗ nhấc tới tâm ô, theo cung vồng 70 pt, nhỏ dần cho vừa ô cỡ fitSize; vẽ đè lên HUD.</summary>
+        /// <summary>Bay vào ô: từ chỗ nhấc tới tâm ô, theo cung vồng, nhỏ dần cho vừa ô cỡ fitSize; vẽ đè lên HUD.</summary>
         public void SetFly(float u, Vector3 slotCenter, float fitSize)
         {
             if (!_aboveHud)
             {
                 _aboveHud = true;
-                for (int i = 0; i < _renderers.Length; i++) _renderers[i].sortingOrder = _baseOrders[i] + AboveHudOrder;
+                for (int i = 0; i < _renderers.Length; i++) _renderers[i].sortingOrder = _baseOrders[i] + _style.AboveHudOrder;
             }
-            var from = _center + new Vector3(0f, 12f, 0f);
-            _piece.position = Vector3.Lerp(from, slotCenter, u) + new Vector3(0f, 70f * Mathf.Sin(Mathf.PI * u), 0f);
-            _piece.localScale = Vector3.one * Mathf.Lerp(1.04f, fitSize / _maxDim, u);
+            var from = _center + new Vector3(0f, _style.LiftHeight, 0f);
+            _piece.position = Vector3.Lerp(from, slotCenter, u) + new Vector3(0f, _style.FlyArcHeight * Mathf.Sin(Mathf.PI * u), 0f);
+            _piece.localScale = Vector3.one * Mathf.Lerp(1f + _style.LiftScale, fitSize / _maxDim, u);
             _piece.rotation = Quaternion.identity;
-            _shadow.enabled = u < 0.8f;
+            _shadow.enabled = u < _style.ShadowHideAt;
         }
 
         public void Destroy()
         {
             foreach (var o in _owned) if (o != null) Object.Destroy(o);
-        }
-
-        private static Color32[] BuildGradient(float w, float h, Color light, Color baseColor, Color dark)
-        {
-            // chuyển sắc tròn như paintFlat của bản web: tâm sáng ở (0,32w; 0,28h) tính từ góc trên trái
-            var px = new Color32[TexSize * TexSize];
-            float cx = 0.32f * w, cy = 0.28f * h, r = Mathf.Max(w, h) * 0.75f;
-            for (int y = 0; y < TexSize; y++)
-            for (int x = 0; x < TexSize; x++)
-            {
-                float ptX = (x + 0.5f) / TexSize * w, ptY = (1f - (y + 0.5f) / TexSize) * h;
-                float t = Mathf.Clamp01(Mathf.Sqrt((ptX - cx) * (ptX - cx) + (ptY - cy) * (ptY - cy)) / r);
-                Color c = t < 0.55f ? Color.Lerp(light, baseColor, t / 0.55f) : Color.Lerp(baseColor, dark, (t - 0.55f) / 0.45f);
-                c.a = 1f;
-                px[y * TexSize + x] = c;
-            }
-            return px;
         }
 
         private T Own<T>(T o) where T : Object

@@ -1,3 +1,4 @@
+using GraphNode.Data.Configs;
 using GraphNode.Foundation.Services;
 using UnityEngine;
 
@@ -15,10 +16,17 @@ namespace GraphNode.Gameplay.Session
         private static readonly int[] Penta = { 0, 2, 4, 7, 9 };
 
         private readonly IAudioService _audio;
+        private readonly DragAudioTuning _tuning;
         private bool _active;
-        private float _motion, _humVolume, _rustleVolume, _pitch = 1f, _cutoff = 350f;
+        private float _motion, _humVolume, _rustleVolume, _pitch = 1f, _cutoff;
 
-        public DragAudio(IAudioService audio) => _audio = audio;
+        /// <param name="tuning">Số tiếng ngân; null thì dùng mặc định (test, cảnh chưa nối cấu hình).</param>
+        public DragAudio(IAudioService audio, DragAudioTuning tuning = null)
+        {
+            _audio = audio;
+            _tuning = tuning ?? new DragAudioTuning();
+            _cutoff = _tuning.CutoffBaseHz;
+        }
 
         public void Begin() => _active = true;
 
@@ -30,22 +38,23 @@ namespace GraphNode.Gameplay.Session
         public void Tick(float dt, float tension, bool ready, float speedPt)
         {
             if (_audio == null) return;
-            float humTarget = 0f, rustleTarget = 0f, humTau = 0.06f, rustleTau = 0.04f;
+            var t = _tuning;
+            float humTarget = 0f, rustleTarget = 0f, humTau = t.HumReleaseSeconds, rustleTau = t.RustleReleaseSeconds;
             if (_active)
             {
-                _motion += (Mathf.Min(1f, speedPt / 700f) - _motion) * Mathf.Min(1f, dt * 10f);
+                _motion += (Mathf.Min(1f, speedPt / t.FullMotionSpeedPt) - _motion) * Mathf.Min(1f, dt * t.MotionFollowRate);
                 int step = ready ? Steps : Mathf.Min(Steps - 1, Mathf.FloorToInt(tension * Steps));
                 // cao độ so với Đô 3 của clip: bậc 5 là Đô 4
                 _pitch = Mathf.Pow(2f, step / Steps + Penta[step % Steps] / 12f);
-                _cutoff += (350f + 1300f * tension - _cutoff) * Mathf.Min(1f, dt / 0.05f);
-                humTarget = 0.005f + 0.035f * _motion;
-                rustleTarget = 0.0001f + 0.016f * _motion * (1f - 0.5f * tension);
-                humTau = rustleTau = 0.05f;
+                _cutoff += (t.CutoffBaseHz + t.CutoffTensionRangeHz * tension - _cutoff) * Mathf.Min(1f, dt / t.CutoffSeconds);
+                humTarget = t.HumBaseVolume + t.HumMotionVolume * _motion;
+                rustleTarget = t.RustleBaseVolume + t.RustleMotionVolume * _motion * (1f - t.RustleTensionDamp * tension);
+                humTau = rustleTau = t.ActiveSeconds;
             }
             _humVolume += (humTarget - _humVolume) * Mathf.Min(1f, dt / humTau);
             _rustleVolume += (rustleTarget - _rustleVolume) * Mathf.Min(1f, dt / rustleTau);
-            if (!_active && _humVolume < 2e-4f) _humVolume = 0f;
-            if (!_active && _rustleVolume < 2e-4f) _rustleVolume = 0f;
+            if (!_active && _humVolume < t.SilenceVolume) _humVolume = 0f;
+            if (!_active && _rustleVolume < t.SilenceVolume) _rustleVolume = 0f;
             if (!_active) _motion = 0f;
             _audio.SetLoop(Hum, _humVolume, _pitch, _cutoff);
             _audio.SetLoop(Rustle, _rustleVolume);

@@ -310,7 +310,7 @@ namespace GraphNode.Gameplay.View
                 wv += env * 2.2f * b.Dir * Mathf.Exp(-bAge * 15f) * (1f - bAge / 0.30f) * Mathf.Sin(bAge * 52f);
 
             // đứng yên đã lâu, đủ chốt mà chưa đạt: dây còn lệch đích vẫy nhẹ về phía đích
-            if (active && hasTarget && !_dragging && _sinceAction > 1.8f && _state.Pins.AllFilled && _state.Score < _state.Level.WinThreshold
+            if (_state.IdleBendCue && active && hasTarget && !_dragging && _sinceAction > 1.8f && _state.Pins.AllFilled && _state.Score < _state.Level.WinThreshold
                 && Mathf.Abs(bend - targetBend) > 0.012f)
             {
                 float pulse = 0.5f + 0.5f * Mathf.Sin((_sinceAction - 1.8f) * 3.2f + k * 0.7f);
