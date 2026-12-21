@@ -416,6 +416,89 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2885385679960013424
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2028771779707030930}
+  - component: {fileID: 3793371249529683859}
+  - component: {fileID: 345291514153914139}
+  m_Layer: 0
+  m_Name: FillPolygon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2028771779707030930
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2885385679960013424}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3909592264060084503}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &3793371249529683859
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2885385679960013424}
+  m_Mesh: {fileID: 0}
+--- !u!23 &345291514153914139
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2885385679960013424}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 04cd41d13f4370642865410357c1d2b8, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &3730668866237330949
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,6 +625,7 @@ Transform:
   - {fileID: 7774472261260358576}
   - {fileID: 2426469190044763547}
   - {fileID: 2090773270089395738}
+  - {fileID: 2028771779707030930}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1692432502602230876
@@ -557,6 +641,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fill: {fileID: 2604575431054837641}
+  fillPolygon: {fileID: 3793371249529683859}
   ghost: {fileID: 2313818781512732521}
   thread: {fileID: 1634270493303820222}
   cutVeil: {fileID: 6410036197823270916}
@@ -583,11 +668,168 @@ MonoBehaviour:
   holeColor: {r: 0.8901961, g: 0.7607843, b: 0.7137255, a: 1}
   mustard: {r: 0.9137255, g: 0.76862746, b: 0.41568628, a: 1}
   veilColor: {r: 1, g: 0.9882353, b: 0.9647059, a: 0.5019608}
+  pulseRippleColor: {r: 1, g: 0.96862745, b: 0.9098039, a: 1}
+  yarn:
+  - serializedVersion: 2
+    rgba: 4285692630
+  - serializedVersion: 2
+    rgba: 4284263134
+  - serializedVersion: 2
+    rgba: 4287278198
+  - serializedVersion: 2
+    rgba: 4290287218
+  - serializedVersion: 2
+    rgba: 4289233580
+  yarnTautTint:
+    serializedVersion: 2
+    rgba: 4286104808
+  yarnTautMix: 0.18
+  yarnDriftRate: 0.09
+  threadWidth: 2.8
+  threadTautWidth: 0.7
+  tautStart: 0.35
+  ghostFillAlpha: 0.13
+  ghostDashAlpha: 0.9
+  ghostDashWidth: 2
+  ghostDashLength: 7
+  ghostDashGap: 6
   settleTime: 0.12
   pulseTime: 0.45
   snipRate: 3.2
   cutScissorsSize: 20
   trailDots: 7
+  dragNodeScale: 1.15
+  nodePulseScale: 0.3
+  pinPulseScale: 0.25
+  introNodeRate: 14
+  bendSettleStart: 0.01
+  bendSettleEnd: 0.002
+  scissorsBob: 1.2
+  trailSpacing: 0.014
+  trailAlpha: 0.8
+  cutLineWidth: 3.2
+  cutSnipLength: 0.045
+  feedbackStyle:
+    honey: {r: 1, g: 0.8235294, b: 0.4117647, a: 1}
+    honeyDeep: {r: 0.8745098, g: 0.69411767, b: 0.35686275, a: 1}
+    butter: {r: 1, g: 0.9490196, b: 0.8117647, a: 1}
+    silk: {r: 1, g: 0.972549, b: 0.9098039, a: 1}
+    spark: {r: 1, g: 0.99215686, b: 0.9607843, a: 1}
+    inkSoft: {r: 0.41960785, g: 0.35686275, b: 0.3254902, a: 1}
+    roseDeep: {r: 0.83137256, g: 0.5137255, b: 0.4862745, a: 1}
+    mustard: {r: 0.9137255, g: 0.76862746, b: 0.41568628, a: 1}
+    idleForPinWaves: 2.8
+    idleForDeepHint: 1.8
+    hintAfterRelease: 0.25
+    hintFadeIn: 0.4
+    hintMinError: 0.012
+    zipSeconds: 0.32
+    dragWave:
+      waveRate: 1.8
+      wavePhasePerPin: 0.16
+      wavePeriod: 1
+      radiusStart: 8.5
+      radiusSpan: 24
+      alphaMax: 0.78
+      ringColor: {r: 1, g: 0.90588236, b: 0.65882355, a: 1}
+      ringWidth: 2
+      shadowWidth: 3.6
+      shadowAlpha: 0.16
+      echoStart: 0.38
+      echoWidth: 1.6
+      echoAlpha: 0.5
+      haloRate: 7.5
+      haloPhasePerPin: 1
+      haloRadius: 10.5
+      haloRadiusSwing: 3
+      haloColor: {r: 0.9098039, g: 0.72156864, b: 0.40784314, a: 1}
+      haloAlphaBase: 0.28
+      haloAlphaSwing: 0.18
+    idleWave:
+      waveRate: 0.85
+      wavePhasePerPin: 0.18
+      wavePeriod: 1.4
+      radiusStart: 8.5
+      radiusSpan: 26
+      alphaMax: 0.82
+      ringColor: {r: 1, g: 0.8235294, b: 0.4117647, a: 1}
+      ringWidth: 2.2
+      shadowWidth: 3.6
+      shadowAlpha: 0.16
+      echoStart: 0.35
+      echoWidth: 1.6
+      echoAlpha: 0.55
+      haloRate: 4.5
+      haloPhasePerPin: 0.7
+      haloRadius: 11
+      haloRadiusSwing: 3.5
+      haloColor: {r: 0.84705883, g: 0.59607846, b: 0.21960784, a: 1}
+      haloAlphaBase: 0.32
+      haloAlphaSwing: 0.22
+    emphasisFree: 1
+    emphasisOther: 0.75
+    depthBeforeIdle: 0.85
+    breathRate: 3.2
+    breathPhasePerHint: 0.8
+    gapAlphaBase: 0.28
+    gapAlphaBreath: 0.22
+    glowWidth: 12
+    glowAlphaBase: 0.26
+    glowAlphaBreath: 0.18
+    coreWidth: 6
+    coreAlphaBase: 0.44
+    coreAlphaBreath: 0.28
+    driftRate: 0.95
+    driftPhasePerHint: 0.35
+    driftWidth: 2
+    driftDash: 4
+    driftGap: 4
+    driftAlphaBase: 0.68
+    driftAlphaDepth: 0.22
+    targetWidth: 2.2
+    targetDash: 4
+    targetGap: 4
+    targetAlphaBase: 0.58
+    targetAlphaBreath: 0.35
+    beadRate: 3.5
+    beadPhasePerHint: 0.9
+    beadRadius: 5.2
+    beadRadiusSwing: 0.8
+    beadMinScale: 0.4
+    zipSpreadSpeed: 1.5
+    zipReach: 0.55
+    zipGlowWidth: 7.5
+    zipGlowWidthFade: 4
+    zipGlowAlpha: 0.82
+    zipCoreWidth: 2.8
+    zipCoreWidthFade: 1.4
+    zipCoreAlpha: 0.98
+    zipGlintUntil: 0.75
+    zipGlintSize: 4.2
+    hintDashWidth: 2
+    hintDashLength: 4
+    hintDashGap: 5
+    hintRingRadius: 15
+    hintRingSwing: 4
+    hintRingWidth: 3
+    hintPulseRate: 8
+    hintFadeOutSeconds: 0.5
+  pieceStyle:
+    shadowColor: {r: 0.29, g: 0.23, b: 0.21, a: 0.18}
+    creamColor: {r: 1, g: 0.96862745, b: 0.9098039, a: 1}
+    rimBrighten: 0.55
+    rimRows: 2
+    holeDashWidth: 1.6
+    holeDashLength: 5
+    holeDashGap: 4
+    liftHeight: 12
+    liftScale: 0.04
+    swayAmplitude: 0.022
+    swayRate: 4.5
+    flyArcHeight: 70
+    flySlotFit: 0.74
+    shadowHideAt: 0.8
+    aboveHudOrder: 40
 --- !u!1 &4356535001909458483
 GameObject:
   m_ObjectHideFlags: 0
@@ -977,7 +1219,7 @@ Transform:
   m_GameObject: {fileID: 5791429436069624678}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -15, z: 0}
+  m_LocalPosition: {x: 0, y: -7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1024,7 +1266,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 7b014bfa50fcf564a9da2505b377b3db, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1cd425f04f6150848803cdb474f39fff, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
