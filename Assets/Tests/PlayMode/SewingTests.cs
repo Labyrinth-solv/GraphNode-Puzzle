@@ -24,11 +24,11 @@ namespace GraphNode.Tests.PlayMode
         [UnityTest]
         public IEnumerator Sew_PlaceEveryPiece_Finish_ThenNextProduct() => UniTask.ToCoroutine(async () =>
         {
-            HomeScope.SuppressDevAutoStart = true;
+            HomeScope.SuppressAutoResume = true;
             await SceneManager.LoadSceneAsync(SceneIds.Gameplay);
             await UniTask.Yield();
             var app = AppScope.Current;
-            await app.Flow.SewProductAsync("cupcake", app.LifetimeToken);
+            await app.Flow.SewProductAsync("snail", app.LifetimeToken);
             Assert.AreEqual(SceneIds.Home, SceneManager.GetActiveScene().name);
             await UniTask.Yield();
 
@@ -76,7 +76,7 @@ namespace GraphNode.Tests.PlayMode
             await UniTask.Yield();
             var gameplay = Object.FindObjectOfType<GameplayScope>();
             Assert.IsNotNull(gameplay);
-            Assert.AreEqual("duck_body", gameplay.Request.LevelId, "next product starts at its first piece");
+            Assert.AreEqual("tote_bag", gameplay.Request.LevelId, "next product starts at its first piece");
         });
 
         [UnityTearDown]

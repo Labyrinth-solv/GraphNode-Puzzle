@@ -23,30 +23,30 @@ namespace GraphNode.Tests.PlayMode
         [UnityTest]
         public IEnumerator Chain_CarriesDonePieces_WithinAProduct_AndResetsOnTheNext() => UniTask.ToCoroutine(async () =>
         {
-            HomeScope.SuppressDevAutoStart = true;
+            HomeScope.SuppressAutoResume = true;
             await SceneManager.LoadSceneAsync(SceneIds.Gameplay);
             await UniTask.Yield();
             var catalog = Scope.Catalog;
 
-            var afterBase = DevLevelChain.Next(catalog, new LevelRequest("cupcake_base"));
-            Assert.AreEqual("cupcake_frosting", afterBase.LevelId);
-            CollectionAssert.AreEqual(new[] { "cupcake_base" }, afterBase.DonePieces);
+            var afterBase = DevLevelChain.Next(catalog, new LevelRequest("snail_leaf"));
+            Assert.AreEqual("snail_body", afterBase.LevelId);
+            CollectionAssert.AreEqual(new[] { "snail_leaf" }, afterBase.DonePieces);
             var afterFrosting = DevLevelChain.Next(catalog, afterBase);
-            Assert.AreEqual("cupcake_heart", afterFrosting.LevelId);
-            CollectionAssert.AreEqual(new[] { "cupcake_base", "cupcake_frosting" }, afterFrosting.DonePieces);
+            Assert.AreEqual("snail_shell", afterFrosting.LevelId);
+            CollectionAssert.AreEqual(new[] { "snail_leaf", "snail_body" }, afterFrosting.DonePieces);
             var afterHeart = DevLevelChain.Next(catalog, afterFrosting);
-            Assert.AreEqual("duck_body", afterHeart.LevelId);
+            Assert.AreEqual("tote_bag", afterHeart.LevelId);
             Assert.AreEqual(0, afterHeart.DonePieces.Count, "a new product starts with empty slots");
         });
 
         [UnityTest]
         public IEnumerator DonePieces_AreDrawnInTheirSlots() => UniTask.ToCoroutine(async () =>
         {
-            HomeScope.SuppressDevAutoStart = true;
+            HomeScope.SuppressAutoResume = true;
             await SceneManager.LoadSceneAsync(SceneIds.Gameplay);
             await UniTask.Yield();
             var app = AppScope.Current;
-            await app.Flow.StartLevelAsync(new LevelRequest("cupcake_heart", donePieces: new[] { "cupcake_base", "cupcake_frosting" }), app.LifetimeToken);
+            await app.Flow.StartLevelAsync(new LevelRequest("snail_shell", donePieces: new[] { "snail_leaf", "snail_body" }), app.LifetimeToken);
             for (int i = 0; i < 3; i++) await UniTask.Yield();
 
             var row = GameObject.Find("SlotRow").transform;

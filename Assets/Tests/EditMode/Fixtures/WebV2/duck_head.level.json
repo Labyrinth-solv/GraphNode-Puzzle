@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "duck_head",
+  "displayName": "Đầu vịt",
+  "chapterId": "ch03",
+  "productId": "duck",
+  "slotIndex": 1,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.384,
+        0.78
+      ],
+      "startPos": [
+        0.384,
+        0.78
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.15,
+        0.46
+      ],
+      "startPos": [
+        0.06,
+        0.764135
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.396,
+        0.16
+      ],
+      "startPos": [
+        0.396,
+        0.16
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.72,
+        0.36
+      ],
+      "startPos": [
+        0.94,
+        0.185022
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.904,
+        0.57
+      ],
+      "startPos": [
+        0.94,
+        0.748026
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.626,
+        0.68
+      ],
+      "startPos": [
+        0.605817,
+        0.903924
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    2
+  ],
+  "startBend": [
+    -0.045,
+    0,
+    0,
+    0.02,
+    -0.044,
+    -0.052
+  ],
+  "fabricId": "duck_head",
+  "solBendOverride": {
+    "0": -0.045,
+    "1": -0.087,
+    "2": -0.096,
+    "3": 0.02,
+    "4": -0.044,
+    "5": -0.052
+  }
+}

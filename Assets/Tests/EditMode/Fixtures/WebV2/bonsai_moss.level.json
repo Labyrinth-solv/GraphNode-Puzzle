@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "bonsai_moss",
+  "displayName": "Cụm rêu",
+  "chapterId": "ch07",
+  "productId": "bonsai",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.083,
+        0.611
+      ],
+      "startPos": [
+        0.083,
+        0.611
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.39,
+        0.415
+      ],
+      "startPos": [
+        0.06,
+        0.284361
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.72,
+        0.472
+      ],
+      "startPos": [
+        0.772669,
+        0.126335
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.926,
+        0.673
+      ],
+      "startPos": [
+        0.576663,
+        0.453068
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.531,
+        0.65
+      ],
+      "startPos": [
+        0.860815,
+        0.676409
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "startBend": [
+    0,
+    0,
+    0,
+    0.01,
+    0
+  ],
+  "fabricId": "bonsai_moss",
+  "solBendOverride": {
+    "0": -0.0554,
+    "1": -0.0952,
+    "2": -0.0654,
+    "3": 0.01,
+    "4": -0.0466
+  }
+}

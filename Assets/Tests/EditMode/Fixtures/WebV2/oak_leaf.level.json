@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "oak_leaf",
+  "displayName": "Lá sồi",
+  "chapterId": "ch05",
+  "productId": "acorn",
+  "slotIndex": 0,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.42,
+        0.06
+      ],
+      "startPos": [
+        0.42,
+        0.06
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.864,
+        0.094
+      ],
+      "startPos": [
+        0.94,
+        0.075992
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.8,
+        0.316
+      ],
+      "startPos": [
+        0.8,
+        0.316
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.566,
+        0.874
+      ],
+      "startPos": [
+        0.827042,
+        0.94
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.244,
+        0.91
+      ],
+      "startPos": [
+        0.602683,
+        0.94
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.084,
+        0.634
+      ],
+      "startPos": [
+        0.084,
+        0.634
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.24,
+        0.47
+      ],
+      "startPos": [
+        0.672199,
+        0.530213
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.18,
+        0.26
+      ],
+      "startPos": [
+        0.06,
+        0.15643
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    2
+  ],
+  "startBend": [
+    0,
+    -0.012,
+    0,
+    0.002,
+    0.028,
+    -0.028,
+    -0.046,
+    0.022
+  ],
+  "fabricId": "oak_leaf",
+  "solBendOverride": {
+    "0": 0.024,
+    "1": -0.012,
+    "2": -0.035,
+    "3": 0.002,
+    "4": 0.028,
+    "5": -0.028,
+    "6": -0.046,
+    "7": 0.022
+  }
+}

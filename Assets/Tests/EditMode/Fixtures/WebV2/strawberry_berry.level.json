@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "strawberry_berry",
+  "displayName": "Quả dâu",
+  "chapterId": "ch08",
+  "productId": "strawberry",
+  "slotIndex": 0,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.136,
+        0.28
+      ],
+      "startPos": [
+        0.331688,
+        0.06
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.379,
+        0.16
+      ],
+      "startPos": [
+        0.06,
+        0.06
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.712,
+        0.362
+      ],
+      "startPos": [
+        0.679119,
+        0.735249
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.861,
+        0.618
+      ],
+      "startPos": [
+        0.94,
+        0.523515
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.451,
+        0.815
+      ],
+      "startPos": [
+        0.451,
+        0.815
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.086,
+        0.684
+      ],
+      "startPos": [
+        0.06,
+        0.94
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "startBend": [
+    -0.0461,
+    0,
+    0,
+    0,
+    0,
+    0.0122
+  ],
+  "fabricId": "strawberry_berry",
+  "solBendOverride": {
+    "0": -0.0461,
+    "1": -0.025,
+    "2": -0.036,
+    "3": -0.0392,
+    "4": -0.0732,
+    "5": 0.0122
+  }
+}

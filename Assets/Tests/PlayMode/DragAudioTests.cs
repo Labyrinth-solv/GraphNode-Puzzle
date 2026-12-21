@@ -12,6 +12,7 @@ namespace GraphNode.Tests.PlayMode
         {
             public readonly Dictionary<string, (float volume, float pitch, float cutoff)> Loops = new Dictionary<string, (float, float, float)>();
             public bool Muted { get; set; }
+            public bool MusicMuted { get; set; }
             public void PlaySfx(string sfxId, float volume = 1f) { }
             public void PlayNote(string timbreId, int step, float volume = 1f) { }
             public void SetLoop(string loopId, float volume, float pitch = 1f, float lowpassHz = 0f) => Loops[loopId] = (volume, pitch, lowpassHz);

@@ -41,6 +41,19 @@ namespace GraphNode.Tests.EditMode
             _owned.Clear();
         }
 
+        // pool giọng và âm lặp như prefab AppRoot: giọng trên host, mỗi âm lặp một đối tượng con có bộ lọc
+        private AudioService Make(int voices)
+        {
+            var pool = new AudioSource[voices];
+            for (int i = 0; i < voices; i++) pool[i] = _host.AddComponent<AudioSource>();
+            var child = new GameObject("Loop hum_loop");
+            child.transform.SetParent(_host.transform, false);
+            var src = child.AddComponent<AudioSource>();
+            var lp = child.AddComponent<AudioLowPassFilter>();
+            lp.enabled = false;
+            return new AudioService(_library, pool, new[] { new AudioLoopSlot("hum_loop", src, lp) });
+        }
+
         private AudioSource LastVoice(AudioService service, int voices, int played)
         {
             var sources = _host.GetComponents<AudioSource>();
@@ -51,7 +64,7 @@ namespace GraphNode.Tests.EditMode
         [Test]
         public void PlayNote_PicksClipByStep_AndScalesVolumeByReference()
         {
-            var service = new AudioService(_library, _host.transform, 4);
+            var service = Make(4);
             service.PlayNote("note_pop", 1, 0.05f);
             var v = LastVoice(service, 4, 1);
             Assert.AreEqual("note_pop_01", v.clip.name);
@@ -61,7 +74,7 @@ namespace GraphNode.Tests.EditMode
         [Test]
         public void PlayNote_StepBeyondClips_UsesHighestStep()
         {
-            var service = new AudioService(_library, _host.transform, 4);
+            var service = Make(4);
             service.PlayNote("note_pop", 9, 0.1f);
             Assert.AreEqual("note_pop_02", LastVoice(service, 4, 1).clip.name);
         }
@@ -69,7 +82,7 @@ namespace GraphNode.Tests.EditMode
         [Test]
         public void Voices_RotateAndMuteSilences()
         {
-            var service = new AudioService(_library, _host.transform, 2);
+            var service = Make(2);
             service.PlaySfx("drop");
             service.PlaySfx("drop");
             service.PlaySfx("drop");
@@ -84,7 +97,7 @@ namespace GraphNode.Tests.EditMode
         [Test]
         public void SetLoop_UsesOwnChildSource_WithPitchAndFilter_ZeroStops()
         {
-            var service = new AudioService(_library, _host.transform, 2);
+            var service = Make(2);
             service.SetLoop("hum_loop", 0.02f, 1.5f, 900f);
             var child = _host.transform.Find("Loop hum_loop");
             Assert.IsNotNull(child, "loop lives on its own child so its filter does not touch the note voices");
@@ -108,7 +121,7 @@ namespace GraphNode.Tests.EditMode
         [Test]
         public void UnknownIds_AreIgnored()
         {
-            var service = new AudioService(_library, _host.transform, 2);
+            var service = Make(2);
             Assert.DoesNotThrow(() => service.PlaySfx("nope"));
             Assert.DoesNotThrow(() => service.PlayNote("nope", 0));
         }

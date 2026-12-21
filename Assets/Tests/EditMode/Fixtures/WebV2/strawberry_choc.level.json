@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "strawberry_choc",
+  "displayName": "Sô-cô-la",
+  "chapterId": "ch08",
+  "productId": "strawberry",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.356,
+        0.058
+      ],
+      "startPos": [
+        0.789502,
+        0.06
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.608,
+        0.258
+      ],
+      "startPos": [
+        0.256376,
+        0.13306
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.696,
+        0.488
+      ],
+      "startPos": [
+        0.301539,
+        0.353335
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.52,
+        0.954
+      ],
+      "startPos": [
+        0.52,
+        0.954
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.456,
+        0.624
+      ],
+      "startPos": [
+        0.763165,
+        0.734869
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.336,
+        0.84
+      ],
+      "startPos": [
+        0.06,
+        0.94
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.28,
+        0.496
+      ],
+      "startPos": [
+        0.614827,
+        0.370641
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.32,
+        0.282
+      ],
+      "startPos": [
+        0.211892,
+        0.654567
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0
+  ],
+  "startBend": [
+    0,
+    -0.038,
+    -0.006,
+    -0.016,
+    -0.016,
+    -0.014188,
+    0.006,
+    -0.028
+  ],
+  "fabricId": "strawberry_choc",
+  "solBendOverride": {
+    "0": -0.028,
+    "1": -0.038,
+    "2": -0.006,
+    "3": -0.016,
+    "4": -0.016,
+    "6": 0.006,
+    "7": -0.028
+  }
+}

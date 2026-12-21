@@ -7,7 +7,14 @@
         "GraphNode.Core",
         "GraphNode.Foundation",
         "GraphNode.Data",
-        "GraphNode.Services"
+        "GraphNode.Services",
+        "GraphNode.Visuals",
+        "GraphNode.Gameplay",
+        "GraphNode.UI",
+        "GraphNode.Meta",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "GraphNode.Editor"
     ],
     "includePlatforms": [
         "Editor"

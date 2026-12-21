@@ -26,7 +26,7 @@ namespace GraphNode.Tests.PlayMode
         [UnityTest]
         public IEnumerator IdlePins_ShowHalos_ThenFilledPins_ShowBendHint() => UniTask.ToCoroutine(async () =>
         {
-            HomeScope.SuppressDevAutoStart = true;
+            HomeScope.SuppressAutoResume = true;
             await SceneManager.LoadSceneAsync(SceneIds.Gameplay);
             await UniTask.Yield();
             var s = Object.FindObjectOfType<GameplayScope>().State;

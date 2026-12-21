@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "strawberry_leaves",
+  "displayName": "Đài lá",
+  "chapterId": "ch08",
+  "productId": "strawberry",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.634,
+        0.112
+      ],
+      "startPos": [
+        0.41355,
+        0.06
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.515,
+        0.378
+      ],
+      "startPos": [
+        0.515,
+        0.378
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.246,
+        0.465
+      ],
+      "startPos": [
+        0.184094,
+        0.824733
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.488,
+        0.643
+      ],
+      "startPos": [
+        0.921964,
+        0.526299
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.452,
+        0.883
+      ],
+      "startPos": [
+        0.158843,
+        0.624966
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.765,
+        0.605
+      ],
+      "startPos": [
+        0.588995,
+        0.913135
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    4,
+    5
+  ],
+  "startBend": [
+    0,
+    0.0155,
+    0.02,
+    0.0308,
+    0,
+    0
+  ],
+  "fabricId": "strawberry_leaves",
+  "solBendOverride": {
+    "0": 0.029,
+    "1": 0.0155,
+    "2": 0.02,
+    "3": 0.0308,
+    "4": 0.024,
+    "5": 0.0348
+  }
+}

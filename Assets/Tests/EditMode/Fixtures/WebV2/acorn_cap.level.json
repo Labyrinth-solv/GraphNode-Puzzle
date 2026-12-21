@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "acorn_cap",
+  "displayName": "Mũ hạt dẻ",
+  "chapterId": "ch05",
+  "productId": "acorn",
+  "slotIndex": 2,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.38,
+        0.23
+      ],
+      "startPos": [
+        0.38,
+        0.23
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.69,
+        0.1
+      ],
+      "startPos": [
+        0.905337,
+        0.167404
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.745,
+        0.345
+      ],
+      "startPos": [
+        0.745,
+        0.345
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.94,
+        0.555
+      ],
+      "startPos": [
+        0.94,
+        0.736393
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.775,
+        0.77
+      ],
+      "startPos": [
+        0.449017,
+        0.769977
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.46,
+        0.51
+      ],
+      "startPos": [
+        0.661953,
+        0.605023
+      ]
+    },
+    {
+      "id": 6,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.09,
+        0.48
+      ],
+      "startPos": [
+        0.378146,
+        0.432075
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    4,
+    5
+  ],
+  "startBend": [
+    0.06,
+    0.045,
+    -0.025,
+    -0.032,
+    0,
+    0,
+    -0.105
+  ],
+  "fabricId": "acorn_cap",
+  "solBendOverride": {
+    "0": 0.06,
+    "1": 0.045,
+    "2": -0.025,
+    "3": -0.032,
+    "4": -0.026,
+    "5": -0.012,
+    "6": -0.105
+  }
+}

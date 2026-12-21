@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "mushroom_cap",
+  "displayName": "Mũ nấm đỏ",
+  "chapterId": "ch04",
+  "productId": "mushroom",
+  "slotIndex": 1,
+  "difficulty": "medium",
+  "winThreshold": 0.95,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.5,
+        0.225
+      ],
+      "startPos": [
+        0.5,
+        0.225
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.86,
+        0.415
+      ],
+      "startPos": [
+        0.94,
+        0.195014
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.915,
+        0.67
+      ],
+      "startPos": [
+        0.740774,
+        0.538147
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.095,
+        0.67
+      ],
+      "startPos": [
+        0.095,
+        0.67
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.14,
+        0.415
+      ],
+      "startPos": [
+        0.084457,
+        0.085288
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    2
+  ],
+  "startBend": [
+    -0.057,
+    -0.034,
+    0,
+    -0.028,
+    -0.057
+  ],
+  "fabricId": "mushroom_cap",
+  "solBendOverride": {
+    "0": -0.057,
+    "1": -0.034,
+    "2": -0.11,
+    "3": -0.028,
+    "4": -0.057
+  }
+}

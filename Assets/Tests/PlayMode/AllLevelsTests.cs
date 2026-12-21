@@ -22,7 +22,7 @@ namespace GraphNode.Tests.PlayMode
         [UnityTest]
         public IEnumerator EveryCatalogLevel_OpensAndRenders() => UniTask.ToCoroutine(async () =>
         {
-            HomeScope.SuppressDevAutoStart = true;
+            HomeScope.SuppressAutoResume = true;
             await SceneManager.LoadSceneAsync(SceneIds.Gameplay);
             await UniTask.Yield();
             var app = AppScope.Current;

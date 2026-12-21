@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "sunflower_petals",
+  "displayName": "Vòng cánh hoa",
+  "chapterId": "ch06",
+  "productId": "sunflower",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.3792,
+        0.1803
+      ],
+      "startPos": [
+        0.08,
+        0.31173
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.6127,
+        0.1737
+      ],
+      "startPos": [
+        0.6127,
+        0.1737
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.813,
+        0.3482
+      ],
+      "startPos": [
+        0.421105,
+        0.568697
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.8046,
+        0.6158
+      ],
+      "startPos": [
+        0.92,
+        0.37272
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.6119,
+        0.8326
+      ],
+      "startPos": [
+        0.503641,
+        0.353228
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.3767,
+        0.8135
+      ],
+      "startPos": [
+        0.08,
+        0.820856
+      ]
+    },
+    {
+      "id": 6,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.1822,
+        0.6108
+      ],
+      "startPos": [
+        0.424762,
+        0.911837
+      ]
+    },
+    {
+      "id": 7,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.1781,
+        0.3723
+      ],
+      "startPos": [
+        0.08,
+        0.08
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    3,
+    5
+  ],
+  "startBend": [
+    -0.1448,
+    -0.1514,
+    -0.1514,
+    0,
+    -0.1448,
+    0,
+    -0.1404,
+    -0.1514
+  ],
+  "fabricId": "sunflower_petals",
+  "startGenOverride": {
+    "edge": 0.08,
+    "tries": 4000
+  },
+  "solBendOverride": {
+    "0": -0.1448,
+    "1": -0.1514,
+    "2": -0.1514,
+    "3": -0.1601,
+    "4": -0.1448,
+    "5": -0.1557,
+    "6": -0.1404,
+    "7": -0.1514
+  }
+}

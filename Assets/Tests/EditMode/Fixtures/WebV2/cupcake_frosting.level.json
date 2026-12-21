@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cupcake_frosting",
+  "displayName": "Kem bánh",
+  "chapterId": "ch02",
+  "productId": "cupcake",
+  "slotIndex": 1,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.09,
+        0.597
+      ],
+      "startPos": [
+        0.06,
+        0.72373
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.295,
+        0.365
+      ],
+      "startPos": [
+        0.295,
+        0.365
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.546,
+        0.384
+      ],
+      "startPos": [
+        0.779,
+        0.152036
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.91,
+        0.561
+      ],
+      "startPos": [
+        0.91,
+        0.561
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.632,
+        0.625
+      ],
+      "startPos": [
+        0.5987,
+        0.837753
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.34,
+        0.62
+      ],
+      "startPos": [
+        0.499767,
+        0.487244
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    2
+  ],
+  "startBend": [
+    0,
+    -0.019,
+    0,
+    -0.039,
+    0.015,
+    -0.017
+  ],
+  "fabricId": "cupcake_frosting",
+  "solBendOverride": {
+    "0": -0.05,
+    "1": -0.019,
+    "2": -0.062,
+    "3": -0.039,
+    "4": 0.015,
+    "5": -0.017
+  }
+}

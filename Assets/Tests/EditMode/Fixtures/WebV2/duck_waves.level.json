@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "duck_waves",
+  "displayName": "Sóng nước",
+  "chapterId": "ch03",
+  "productId": "duck",
+  "slotIndex": 2,
+  "difficulty": "medium",
+  "winThreshold": 0.92,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.065,
+        0.47
+      ],
+      "startPos": [
+        0.065,
+        0.47
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.355,
+        0.46
+      ],
+      "startPos": [
+        0.311553,
+        0.302024
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.645,
+        0.46
+      ],
+      "startPos": [
+        0.651176,
+        0.257545
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.935,
+        0.47
+      ],
+      "startPos": [
+        0.935,
+        0.47
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.78,
+        0.675
+      ],
+      "startPos": [
+        0.94,
+        0.805531
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.22,
+        0.675
+      ],
+      "startPos": [
+        0.286537,
+        0.509816
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    1
+  ],
+  "startBend": [
+    0,
+    0,
+    -0.048,
+    -0.028,
+    -0.022,
+    -0.028
+  ],
+  "fabricId": "duck_waves",
+  "solBendOverride": {
+    "0": -0.048,
+    "1": -0.054,
+    "2": -0.048,
+    "3": -0.028,
+    "4": -0.022,
+    "5": -0.028
+  }
+}

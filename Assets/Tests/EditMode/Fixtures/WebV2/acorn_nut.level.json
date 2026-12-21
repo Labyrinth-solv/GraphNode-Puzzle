@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "acorn_nut",
+  "displayName": "Hạt dẻ",
+  "chapterId": "ch05",
+  "productId": "acorn",
+  "slotIndex": 1,
+  "difficulty": "medium",
+  "winThreshold": 0.95,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.5,
+        0.123
+      ],
+      "startPos": [
+        0.5,
+        0.123
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.89,
+        0.417
+      ],
+      "startPos": [
+        0.73616,
+        0.729266
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.7,
+        0.82
+      ],
+      "startPos": [
+        0.822362,
+        0.94
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.308,
+        0.815
+      ],
+      "startPos": [
+        0.308,
+        0.815
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.09,
+        0.528
+      ],
+      "startPos": [
+        0.06,
+        0.159265
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.148,
+        0.215
+      ],
+      "startPos": [
+        0.387434,
+        0.43543
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    2
+  ],
+  "startBend": [
+    -0.045,
+    0,
+    0,
+    -0.045,
+    -0.025,
+    -0.023
+  ],
+  "fabricId": "acorn_nut",
+  "solBendOverride": {
+    "0": -0.045,
+    "1": -0.063,
+    "2": -0.047,
+    "3": -0.045,
+    "4": -0.025,
+    "5": -0.023
+  }
+}

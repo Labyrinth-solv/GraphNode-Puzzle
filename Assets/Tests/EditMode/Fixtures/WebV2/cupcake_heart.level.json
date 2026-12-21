@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "cupcake_heart",
+  "displayName": "Trái tim",
+  "chapterId": "ch02",
+  "productId": "cupcake",
+  "slotIndex": 2,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.608,
+        0.358
+      ],
+      "startPos": [
+        0.498749,
+        0.57403
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.89,
+        0.371
+      ],
+      "startPos": [
+        0.94,
+        0.582365
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.854,
+        0.736
+      ],
+      "startPos": [
+        0.731489,
+        0.906106
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.254,
+        0.885
+      ],
+      "startPos": [
+        0.203259,
+        0.94
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.11,
+        0.476
+      ],
+      "startPos": [
+        0.11,
+        0.476
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.306,
+        0.11
+      ],
+      "startPos": [
+        0.306,
+        0.11
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    1,
+    4
+  ],
+  "startBend": [
+    -0.0825,
+    0,
+    -0.042,
+    -0.048,
+    0,
+    -0.093
+  ],
+  "fabricId": "cupcake_heart",
+  "solBendOverride": {
+    "0": -0.0825,
+    "1": -0.042,
+    "2": -0.042,
+    "3": -0.048,
+    "4": -0.072,
+    "5": -0.093
+  }
+}

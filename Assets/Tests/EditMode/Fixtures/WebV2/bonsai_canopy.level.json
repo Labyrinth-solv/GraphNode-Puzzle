@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "bonsai_canopy",
+  "displayName": "Tán lá",
+  "chapterId": "ch07",
+  "productId": "bonsai",
+  "slotIndex": 3,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.242,
+        0.35
+      ],
+      "startPos": [
+        0.242,
+        0.35
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.491,
+        0.31
+      ],
+      "startPos": [
+        0.705164,
+        0.737591
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.842,
+        0.43
+      ],
+      "startPos": [
+        0.818552,
+        0.084865
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.89,
+        0.69
+      ],
+      "startPos": [
+        0.468562,
+        0.469819
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.337,
+        0.708
+      ],
+      "startPos": [
+        0.49705,
+        0.94
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.073,
+        0.572
+      ],
+      "startPos": [
+        0.098288,
+        0.19126
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    4
+  ],
+  "startBend": [
+    0.0322,
+    -0.005,
+    -0.047,
+    -0.0044,
+    0,
+    -0.005
+  ],
+  "fabricId": "bonsai_canopy",
+  "solBendOverride": {
+    "0": 0.0322,
+    "1": -0.005,
+    "2": -0.047,
+    "3": -0.0044,
+    "4": -0.08,
+    "5": -0.005
+  }
+}

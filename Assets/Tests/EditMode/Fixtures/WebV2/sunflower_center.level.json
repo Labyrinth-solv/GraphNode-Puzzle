@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "sunflower_center",
+  "displayName": "Nhụy hoa",
+  "chapterId": "ch06",
+  "productId": "sunflower",
+  "slotIndex": 2,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.499,
+        0.218
+      ],
+      "startPos": [
+        0.07847,
+        0.309088
+      ]
+    },
+    {
+      "id": 1,
+      "type": "c",
+      "locked": true,
+      "solutionPos": [
+        0.76,
+        0.36
+      ],
+      "startPos": [
+        0.76,
+        0.36
+      ]
+    },
+    {
+      "id": 2,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.76,
+        0.642
+      ],
+      "startPos": [
+        0.483264,
+        0.329248
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.499,
+        0.783
+      ],
+      "startPos": [
+        0.110695,
+        0.94
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.239,
+        0.642
+      ],
+      "startPos": [
+        0.407058,
+        0.94
+      ]
+    },
+    {
+      "id": 5,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.239,
+        0.36
+      ],
+      "startPos": [
+        0.581672,
+        0.583005
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "startBend": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    -0.048
+  ],
+  "fabricId": "sunflower_center",
+  "solBendOverride": {
+    "0": -0.048,
+    "1": -0.048,
+    "2": -0.048,
+    "3": -0.048,
+    "4": -0.048,
+    "5": -0.048
+  }
+}

@@ -21,12 +21,16 @@ namespace GraphNode.Tests.EditMode
     {
         public static readonly string Folder = Path.Combine(Application.dataPath, "Tests", "EditMode", "Fixtures", "WebDemo");
         public static readonly string FolderV2 = Path.Combine(Application.dataPath, "Tests", "EditMode", "Fixtures", "WebDemoV2");
+        public static readonly string CurrentFolder = Path.Combine(Application.dataPath, "Tests", "EditMode", "Fixtures", "WebV2");
         private const string V2 = "v2/";
+        private const string Current = "web-v2/";
 
         private static JObject _expected, _expectedV2;
+        private static JObject _currentExpected;
 
         public static JObject Expected => _expected ??= JObject.Parse(File.ReadAllText(Path.Combine(Folder, "expected.json")));
         public static JObject ExpectedV2 => _expectedV2 ??= JObject.Parse(File.ReadAllText(Path.Combine(FolderV2, "expected.json")));
+        public static JObject CurrentExpected => _currentExpected ??= JObject.Parse(File.ReadAllText(Path.Combine(CurrentFolder, "expected.json")));
 
         /// <summary>Mọi mảnh của cả hai bộ (bộ mới có tiền tố "v2/").</summary>
         public static IEnumerable<string> LevelIds()
@@ -36,9 +40,12 @@ namespace GraphNode.Tests.EditMode
                 yield return Path.GetFileName(path).Replace(".level.json", "");
             foreach (var path in Directory.GetFiles(FolderV2, "*.level.json"))
                 yield return V2 + Path.GetFileName(path).Replace(".level.json", "");
+            foreach (var path in Directory.GetFiles(CurrentFolder, "*.level.json"))
+                yield return Current + Path.GetFileName(path).Replace(".level.json", "");
         }
 
         private static (string folder, string name, bool v2) Resolve(string id) =>
+            id.StartsWith(Current) ? (CurrentFolder, id.Substring(Current.Length), false) :
             id.StartsWith(V2) ? (FolderV2, id.Substring(V2.Length), true) : (Folder, id, false);
 
         public static LevelModel Load(string id)
@@ -50,7 +57,7 @@ namespace GraphNode.Tests.EditMode
         public static JObject ExpectedFor(string id)
         {
             var r = Resolve(id);
-            return (JObject)(r.v2 ? ExpectedV2 : Expected)["levels"][r.name];
+            return (JObject)(r.folder == CurrentFolder ? CurrentExpected : r.v2 ? ExpectedV2 : Expected)["levels"][r.name];
         }
 
         /// <summary>Bộ dựng của lõi cho một level, như phiên chơi sẽ dựng lúc vào màn.</summary>

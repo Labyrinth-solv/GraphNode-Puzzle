@@ -13,7 +13,7 @@ namespace GraphNode.Tests.PlayMode
     {
         public static IEnumerator Run()
         {
-            HomeScope.SuppressDevAutoStart = false;
+            HomeScope.SuppressAutoResume = false;
             var empty = SceneManager.CreateScene("TestEmpty_" + Time.frameCount);
             SceneManager.SetActiveScene(empty);
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)

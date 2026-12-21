@@ -18,7 +18,8 @@ namespace GraphNode.Tests.EditMode
         [TestCaseSource(nameof(Levels))]
         public void WebDemoLevel_HasNoErrors(string id)
         {
-            var report = LevelValidator.Validate(WebDemoFixtures.Load(id), ValidatorParams.WebDemo);
+            var level = WebDemoFixtures.Load(id);
+            var report = LevelValidator.Validate(level, ValidatorParams.ForLevel(level));
             foreach (var issue in report.Issues)
             {
                 if (issue.Severity == IssueSeverity.Error) Assert.Fail($"{id}: {issue}");

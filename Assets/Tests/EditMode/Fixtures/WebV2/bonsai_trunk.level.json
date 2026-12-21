@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "bonsai_trunk",
+  "displayName": "Thân gỗ",
+  "chapterId": "ch07",
+  "productId": "bonsai",
+  "slotIndex": 1,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.18,
+        0.12
+      ],
+      "startPos": [
+        0.481111,
+        0.06
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.525,
+        0.335
+      ],
+      "startPos": [
+        0.237844,
+        0.195729
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.695,
+        0.18
+      ],
+      "startPos": [
+        0.562119,
+        0.561594
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.93,
+        0.2
+      ],
+      "startPos": [
+        0.901932,
+        0.554075
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.65,
+        0.57
+      ],
+      "startPos": [
+        0.337073,
+        0.787926
+      ]
+    },
+    {
+      "id": 5,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.68,
+        0.89
+      ],
+      "startPos": [
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "id": 6,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.13,
+        0.89
+      ],
+      "startPos": [
+        0.13,
+        0.89
+      ]
+    },
+    {
+      "id": 7,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.335,
+        0.44
+      ],
+      "startPos": [
+        0.060523,
+        0.348796
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    3,
+    4
+  ],
+  "startBend": [
+    -0.006,
+    -0.005,
+    -0.063,
+    0,
+    0,
+    0,
+    0.002,
+    -0.008
+  ],
+  "fabricId": "bonsai_trunk",
+  "solBendOverride": {
+    "0": -0.006,
+    "1": -0.005,
+    "2": -0.063,
+    "3": 0.045,
+    "4": 0.062,
+    "5": 0,
+    "6": 0.002,
+    "7": -0.008
+  }
+}

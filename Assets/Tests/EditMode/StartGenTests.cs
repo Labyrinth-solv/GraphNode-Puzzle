@@ -35,7 +35,8 @@ namespace GraphNode.Tests.EditMode
             var level = WebDemoFixtures.Load(id);
             var exp = WebDemoFixtures.ExpectedFor(id);
             bool byDesigner = exp["bendFreeByDesigner"].ToObject<bool>();
-            var result = StartPositionGenerator.Generate(level, TierParams.WebDemo(level.Difficulty), StartGenParams.WebDemo,
+            var profile = GraphNode.Core.Levels.ValidatorParams.ForLevel(level);
+            var result = StartPositionGenerator.Generate(level, profile.Tier(level.Difficulty), profile.StartGen,
                 BendPenaltyParams.WebDemo, byDesigner ? level.BendFree : null, StartPositionGenerator.DefaultSeedKey(level));
 
             CollectionAssert.AreEqual(level.BendFree, result.BendFree, $"{id}: bendFree");
@@ -69,8 +70,9 @@ namespace GraphNode.Tests.EditMode
             var level = WebDemoFixtures.Load(id);
             // vị trí đầu đặt tay (keepStart) không qua trình sinh nên không xét khoảng cách ở đây
             if (level.KeepStart) return;
-            var gen = StartGenParams.WebDemo;
-            var result = StartPositionGenerator.Generate(level, TierParams.WebDemo(level.Difficulty), gen, BendPenaltyParams.WebDemo,
+            var profile = GraphNode.Core.Levels.ValidatorParams.ForLevel(level);
+            var gen = profile.StartGen;
+            var result = StartPositionGenerator.Generate(level, profile.Tier(level.Difficulty), gen, BendPenaltyParams.WebDemo,
                 level.BendFree, StartPositionGenerator.DefaultSeedKey(level));
             Assert.IsFalse(result.UsedFallback, $"{id}: generator found a spaced placement");
             var p = result.Start;

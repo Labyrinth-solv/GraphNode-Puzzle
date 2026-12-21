@@ -29,7 +29,7 @@ namespace GraphNode.Tests.PlayMode
         [UnityTest]
         public IEnumerator Intro_ThenEffects_DrawOnBoardLayers() => UniTask.ToCoroutine(async () =>
         {
-            HomeScope.SuppressDevAutoStart = true;
+            HomeScope.SuppressAutoResume = true;
             await SceneManager.LoadSceneAsync(SceneIds.Gameplay);
             await UniTask.Yield();
             var view = Object.FindObjectOfType<PuzzleView>();

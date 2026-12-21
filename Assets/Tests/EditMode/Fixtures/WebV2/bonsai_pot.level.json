@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "bonsai_pot",
+  "displayName": "Chậu gốm",
+  "chapterId": "ch07",
+  "productId": "bonsai",
+  "slotIndex": 0,
+  "difficulty": "hard",
+  "winThreshold": 0.97,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.07,
+        0.39
+      ],
+      "startPos": [
+        0.06,
+        0.572375
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.537,
+        0.405
+      ],
+      "startPos": [
+        0.537,
+        0.405
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.93,
+        0.395
+      ],
+      "startPos": [
+        0.94,
+        0.27562
+      ]
+    },
+    {
+      "id": 3,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.75,
+        0.615
+      ],
+      "startPos": [
+        0.94,
+        0.777139
+      ]
+    },
+    {
+      "id": 4,
+      "type": "c",
+      "locked": false,
+      "solutionPos": [
+        0.24,
+        0.615
+      ],
+      "startPos": [
+        0.06,
+        0.777312
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    2,
+    4
+  ],
+  "startBend": [
+    0,
+    0,
+    0,
+    -0.015,
+    0
+  ],
+  "fabricId": "bonsai_pot",
+  "solBendOverride": {
+    "2": -0.048,
+    "3": -0.015,
+    "4": -0.042
+  }
+}

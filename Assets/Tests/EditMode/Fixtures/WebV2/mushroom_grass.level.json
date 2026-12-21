@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "ruleset": "web-v2",
+  "id": "mushroom_grass",
+  "displayName": "Cụm cỏ",
+  "chapterId": "ch04",
+  "productId": "mushroom",
+  "slotIndex": 2,
+  "difficulty": "medium",
+  "winThreshold": 0.94,
+  "startSeed": 0,
+  "keepStart": false,
+  "nodes": [
+    {
+      "id": 0,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.5,
+        0.31
+      ],
+      "startPos": [
+        0.557004,
+        0.069995
+      ]
+    },
+    {
+      "id": 1,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.665,
+        0.5
+      ],
+      "startPos": [
+        0.665,
+        0.5
+      ]
+    },
+    {
+      "id": 2,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.915,
+        0.45
+      ],
+      "startPos": [
+        0.829033,
+        0.632132
+      ]
+    },
+    {
+      "id": 3,
+      "type": "s",
+      "locked": false,
+      "solutionPos": [
+        0.085,
+        0.45
+      ],
+      "startPos": [
+        0.06,
+        0.514235
+      ]
+    },
+    {
+      "id": 4,
+      "type": "s",
+      "locked": true,
+      "solutionPos": [
+        0.335,
+        0.505
+      ],
+      "startPos": [
+        0.335,
+        0.505
+      ]
+    }
+  ],
+  "ring": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "innerEdges": [],
+  "bendFree": [
+    2
+  ],
+  "startBend": [
+    -0.015,
+    -0.064,
+    0,
+    -0.067,
+    -0.015
+  ],
+  "fabricId": "mushroom_grass",
+  "solBendOverride": {
+    "0": -0.015,
+    "1": -0.064,
+    "2": -0.21,
+    "3": -0.067,
+    "4": -0.015
+  }
+}

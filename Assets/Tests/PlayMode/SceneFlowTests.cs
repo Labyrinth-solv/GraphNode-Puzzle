@@ -16,7 +16,7 @@ namespace GraphNode.Tests.PlayMode
         [UnityTest]
         public IEnumerator Boot_GoesHome_ThenGameplay_ThenBackHome() => UniTask.ToCoroutine(async () =>
         {
-            HomeScope.SuppressDevAutoStart = true;
+            HomeScope.SuppressAutoResume = true;
             await SceneManager.LoadSceneAsync(SceneIds.Boot);
             await WaitForScene(SceneIds.Home);
             Assert.AreEqual(AppScope.TargetFrameRate, Application.targetFrameRate);
