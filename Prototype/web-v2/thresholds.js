@@ -2,7 +2,7 @@
    không có db thì lưu tạm trong trình duyệt này. */
 (function () {
   'use strict';
-  var KEY = 'gn-thresholds-v3-tier';
+  var KEY = 'gn-thresholds-v4-tier';
   // collection mới: collection 'thresholds' cũ còn ngưỡng trước khi chuẩn hóa theo tier, nếu đọc sẽ ghi đè số trong levels.js
   var DB_COLL = 'thresholds_v2';
   var btn = document.getElementById('thrBtn'), panel = document.getElementById('thrPanel');
@@ -11,12 +11,14 @@
   // Xóa cache cũ nếu còn tồn đọng trong localStorage của trình duyệt từ các phiên trước
   try {
     localStorage.removeItem('gn-thresholds');
+    localStorage.removeItem('gn-thresholds-v3-tier');
   } catch (e) {}
 
   var TIER_DEFAULTS = {
-    easy: 0.94,
-    medium: 0.95,
-    hard: 0.96
+    easy: 0.95,
+    medium: 0.96,
+    hard: 0.97,
+    hell: 0.98
   };
 
   function defaultFor(l) {
@@ -63,7 +65,7 @@
       });
       apply(map);
       render();
-      note.textContent = 'Đã đặt lại về ngưỡng mặc định theo Tier (Easy 94%, Medium 95%, Hard 96%).';
+      note.textContent = 'Đã đặt lại về ngưỡng mặc định theo Tier (Easy 95%, Medium 96%, Hard 97%, Hell 98%).';
     });
   }
 

@@ -15,7 +15,9 @@
     duck: '#E1EEF8',
     mushroom: '#EFF2E4',
     acorn: '#F2E7D5',
-    sunflower: '#E3EFE4'
+    sunflower: '#E3EFE4',
+    bonsai: '#E4EFE0',
+    strawberry: '#FAF0E2'
   };
   var FONT = '"Baloo 2", system-ui, -apple-system, "Segoe UI", sans-serif';
   // Tấm vải vuông trong thẻ trắng, rộng gần hết chiều ngang màn hình (362/390 ≈ 93%) để node và viền dễ nhìn, dễ chạm.
@@ -32,6 +34,23 @@
   // Một bán kính duy nhất để coi node là đã cắm vào chốt: bộ đếm chốt, điều kiện thắng, gợi ý uốn, nút kéo dây,
   // hiệu ứng khớp dây và chốt đã có người đều dùng chung, để không tín hiệu nào báo "đã cắm" khi tín hiệu khác báo chưa.
   var PIN_ON_R = PIN_SNAP_R + 0.008;
+  // Mức Khó (hard = nguyên mức Địa ngục cũ): thu hẹp nam châm chốt/dây/kim, tắt nhắc nhịp dây.
+  // Mức Địa ngục (hell mới - vắt óc >= 5p): tắt hẳn bản vẽ 1:1 & chốt × trống trên vải, tắt mọi gợi ý uốn dây & nam châm dò vị trí.
+  var TIER_STYLE = {
+    easy:   { pill: 'DỄ',         note: 'Dễ',         fill: '#589C69', menu: '#417D50' },
+    medium: { pill: 'TRUNG BÌNH', note: 'Trung bình', fill: '#5B84A6', menu: '#466988' },
+    hard:   { pill: 'KHÓ',        note: 'Khó',        fill: '#D47420', menu: '#C26418' },
+    hell:   { pill: 'ĐỊA NGỤC',   note: 'Địa ngục',   fill: '#C83226', menu: '#B83226' }
+  };
+  function tierOf() { return (typeof LV !== 'undefined' && LV[S.li] && LV[S.li].def) ? LV[S.li].def.tier : ''; }
+  function isHard() { return tierOf() === 'hard'; }
+  function isHell() { return tierOf() === 'hell'; }
+  function pinMagR() { return isHell() ? 0 : (isHard() ? 0.034 : PIN_MAG_R); }
+  function pinOnR() { return isHell() ? 0.052 : (isHard() ? 0.032 : PIN_ON_R); }
+  function edgeMagR() { return isHell() ? 0 : (isHard() ? 0.022 : MAG_R); }
+  function magPull() { return isHell() ? 0 : (isHard() ? 0.32 : MAG_PULL); }
+  function needleMagR() { return isHell() ? 0 : (isHard() ? 0.015 : NEEDLE_MAG_R); }
+  function needleMagPull() { return isHell() ? 0 : (isHard() ? 0.35 : NEEDLE_MAG_PULL); }
   // Snap khi thắng: mọi node (và cây kim) đi cùng một tốc độ cố định, đi thẳng một mạch không tăng giảm tốc.
   // Phase dài theo node xa nhất, kẹp trong [MIN, MAX]; xa quá thì cả nhóm cùng nhanh lên một tốc độ chung. (giá trị tạm)
   var SNAP_SPEED = 0.4, SNAP_MIN = 0.2, SNAP_MAX = 0.5, SETTLE_T = 0.12;
@@ -453,34 +472,41 @@
   // (danh sách một cột cũ cao hơn màn hình khi có 6 sản phẩm nên không chọn được các màn cuối).
   var MENU = [], MENU_HEAD = [];
   PRODUCTS.forEach(function (p, pi) {
-    MENU_HEAD.push({ label: p.label + (p.standalone ? ' · thử riêng' : ''), pi: pi });
+    var t0 = p.levels.length ? LEVELS[p.levels[0]].tier : '';
+    var sameTier = t0 && p.levels.every(function (li) { return LEVELS[li].tier === t0; });
+    var tier = sameTier ? t0 : '';
+    var tierNote = (tier && TIER_STYLE[tier]) ? (' · ' + TIER_STYLE[tier].note) : '';
+    MENU_HEAD.push({ label: p.label + (p.standalone ? ' · thử riêng' : '') + tierNote, pi: pi, tier: tier });
     p.levels.forEach(function (li) { MENU.push({ label: LEVELS[li].name, pi: pi, li: li }); });
     MENU.push({ label: 'Ghép thành phẩm', pi: pi, li: -1 });
   });
-  var MENU_X = 16, MENU_Y = 62, MENU_W = 358, MENU_PAD = 10, CHIP_H = 36, CHIP_GAP = 6, HEAD_H = 20, MENU_H = 0;
+  var MENU_X = 16, MENU_Y = 58, MENU_W = 358, MENU_PAD = 8, CHIP_H = 32, CHIP_GAP = 5, HEAD_H = 18, MENU_H = 0;
   // Tính vị trí từng nút (gọi mỗi lần vẽ, rẻ); vùng chạm nới thêm quanh nút cho dễ bấm.
   function layoutMenu() {
     var y = MENU_Y + MENU_PAD;
-    ctx.font = '600 13.5px ' + FONT;
+    ctx.font = '600 13px ' + FONT;
     MENU_HEAD.forEach(function (hd) {
       hd.y = y; y += HEAD_H;
       var x = MENU_X + MENU_PAD;
       MENU.forEach(function (m) {
         if (m.pi !== hd.pi) return;
-        var w = Math.ceil(ctx.measureText(m.label).width) + 22;
+        var w = Math.ceil(ctx.measureText(m.label).width) + 20;
         if (x + w > MENU_X + MENU_W - MENU_PAD) { x = MENU_X + MENU_PAD; y += CHIP_H + CHIP_GAP; }
         m.r = [x, y, w, CHIP_H]; x += w + CHIP_GAP;
       });
-      y += CHIP_H + 8;
+      y += CHIP_H + 6;
     });
-    MENU_H = y - MENU_Y - 8 + MENU_PAD;
+    MENU_H = y - MENU_Y - 6 + MENU_PAD;
   }
   window.GNMenuItems = function () { layoutMenu(); return MENU.map(function (m) { return { pi: m.pi, li: m.li, label: m.label, r: m.r }; }); };
   function menuCurrent(m) { return m.pi === S.pi && (m.li === -1 ? S.scene === 'reward' : (S.scene === 'play' && m.li === S.li)); }
+  function hintsForProduct(pi) {
+    return PRODUCTS[pi].levels.some(function (li) { return LEVELS[li].tier === 'hell'; }) ? 1 : 3;
+  }
   function jumpTo(m) {
-    S.parts = []; S.ripples = []; S.seamZips = []; S.edgeBounces = {}; S.cam = { scale: 1.0, targetScale: 1.0, x: 0, y: 0, targetX: 0, targetY: 0 }; S.readyGlowT = -9; S.winFlashT = -9; S.pi = m.pi; S.done = []; R = null; activeId = null;
+    S.menu = false; S.parts = []; S.ripples = []; S.seamZips = []; S.edgeBounces = {}; S.cam = { scale: 1.0, targetScale: 1.0, x: 0, y: 0, targetX: 0, targetY: 0 }; S.readyGlowT = -9; S.winFlashT = -9; S.pi = m.pi; S.done = []; S.hints = hintsForProduct(m.pi); R = null; activeId = null;
     var lv = PRODUCTS[m.pi].levels;
-    if (m.li === -1) { lv.forEach(function (l) { S.done[l] = true; }); S.scene = 'reward'; startReward(); }
+    if (m.li === -1) { lv.forEach(function (l) { S.done[l] = true; }); S.li = lv[0]; S.scene = 'reward'; startReward(); }
     else { for (var k = 0; k < lv.indexOf(m.li); k++) S.done[lv[k]] = true; S.scene = 'play'; loadLevel(m.li); }
     pop(noteF(2), 0.05);
   }
@@ -493,16 +519,17 @@
     rr(MENU_X, MENU_Y, MENU_W, MENU_H, 16); ctx.lineWidth = 2; ctx.strokeStyle = C.ink; ctx.stroke();
     MENU_HEAD.forEach(function (hd, k) {
       if (k > 0) { ctx.fillStyle = rgba(C.ink, 0.12); ctx.fillRect(MENU_X + MENU_PAD, hd.y - 4, MENU_W - MENU_PAD * 2, 1.2); }
-      text(hd.label, MENU_X + MENU_PAD + 2, hd.y + 7, 13, 800, C.inkSoft, 'left');
+      var hdCol = (hd.tier && TIER_STYLE[hd.tier]) ? TIER_STYLE[hd.tier].menu : C.inkSoft;
+      text(hd.label, MENU_X + MENU_PAD + 2, hd.y + 6, 12.5, 800, hdCol, 'left');
     });
     MENU.forEach(function (m) {
       var r = m.r, cur = menuCurrent(m);
-      rr(r[0], r[1], r[2], r[3], 10); ctx.fillStyle = cur ? C.chip : C.paper; ctx.fill();
+      rr(r[0], r[1], r[2], r[3], 9); ctx.fillStyle = cur ? C.chip : C.paper; ctx.fill();
       ctx.lineWidth = cur ? 2 : 1.3; ctx.strokeStyle = cur ? C.ink : rgba(C.ink, 0.25); ctx.stroke();
-      text(m.label, r[0] + r[2] / 2, r[1] + r[3] / 2 + 1, 13.5, m.li === -1 ? 700 : 600, C.ink, 'center');
+      text(m.label, r[0] + r[2] / 2, r[1] + r[3] / 2 + 1, 13, m.li === -1 ? 700 : 600, C.ink, 'center');
     });
   }
-  function loadProduct(p) { S.pi = p; S.done = []; S.scene = 'play'; R = null; loadLevel(PRODUCTS[p].levels[0]); }
+  function loadProduct(p) { S.pi = p; S.done = []; S.scene = 'play'; R = null; S.hints = hintsForProduct(p); loadLevel(PRODUCTS[p].levels[0]); }
   // Mốc màu thanh khớp: 70% và 85% theo đặc tả; level có ngưỡng thấp hơn thì kéo hai mốc xuống dưới ngưỡng.
   function m2() { return Math.min(M2, S.thr); }
   function m1() { return Math.min(M1, S.thr - 0.08); }
@@ -514,6 +541,7 @@
 
   function loadLevel(i) {
     S.li = i; var d = LV[i].def; S.thr = d.winThreshold || THR_DEFAULT;
+    if (isHell() && S.hints > 1) S.hints = 1;
     S.pos = d.start.map(function (p) { return p.slice(); });
     S.bend = (d.startBend ? d.startBend : d.solBend).slice();
     S.foldX = d.fold ? d.fold.startX : 0.5; S.needle = null;
@@ -542,7 +570,7 @@
     if (fo && Math.abs(S.foldX - fo.solX) > 0.025) return false;
     for (var i = 0; i < def.sol.length; i++) {
       var d = Math.hypot(pos[i][0] - def.sol[i][0], pos[i][1] - def.sol[i][1]);
-      if (d > PIN_ON_R) return false;
+      if (d > pinOnR()) return false;
     }
     return true;
   }
@@ -559,7 +587,7 @@
     var p = (targetQ && nodeIdx === targetQ.i) ? targetQ.pos : S.pos[nodeIdx];
     if (!p) return false;
     var d = Math.hypot(p[0] - lv.sol[nodeIdx][0], p[1] - lv.sol[nodeIdx][1]);
-    return d <= PIN_ON_R; // lúc thả vào chốt đã truyền vị trí chốt đích (targetQ) nên không cần nới cho nhịp settle
+    return d <= pinOnR(); // lúc thả vào chốt đã truyền vị trí chốt đích (targetQ) nên không cần nới cho nhịp settle
   }
 
   // Kiểm tra hai đầu mút của cạnh k có đang được cắm chính xác vào hai chốt mục tiêu hay không
@@ -575,7 +603,7 @@
     var def = LV[S.li].def, fo = foldOf();
     if (onFold(i) && fo && Math.abs(S.foldX - fo.solX) > 0.025) return -1;
     if (locked(i)) return i;
-    var p = (targetQ && i === targetQ.i) ? targetQ.pos : S.pos[i], best = -1, bd = PIN_ON_R;
+    var p = (targetQ && i === targetQ.i) ? targetQ.pos : S.pos[i], best = -1, bd = pinOnR();
     for (var j = 0; j < def.sol.length; j++) {
       var d = Math.hypot(p[0] - def.sol[j][0], p[1] - def.sol[j][1]);
       if (d <= bd) { bd = d; best = j; }
@@ -620,6 +648,7 @@
   window.GNHintEdges = function () { return hintEdges(); };
   // Tìm các cạnh kề với node vừa cắm mà cạnh đó vừa chính thức khép kín và khớp hoàn toàn vào viền mẫu
   function checkChainedEdgeSnaps(nodeIdx, targetPos) {
+    if (isHell()) return [];
     var lv = LV[S.li] ? LV[S.li].def : null;
     if (!lv || !lv.ring || !lv.sol) return [];
     var tQ = { i: nodeIdx, pos: targetPos || S.pos[nodeIdx] };
@@ -640,10 +669,11 @@
     var pinNode = new Array(n).fill(-1);
     var nodeMatched = new Array(pos.length).fill(-1);
     var pairs = [];
+    var onR = pinOnR();
     for (var j = 0; j < n; j++) {
       for (var i = 0; i < pos.length; i++) {
         var d = Math.hypot(pos[i][0] - sol[j][0], pos[i][1] - sol[j][1]);
-        if (d <= PIN_ON_R) {
+        if (d <= onR) {
           pairs.push({ j: j, i: i, d: d });
         }
       }
@@ -711,8 +741,8 @@
     var x = clamp(n.x0 + fc - n.sx, rg[0], rg[1]);
     if (Math.abs(fc - n.sx) > MOVE_EPS) n.moved = true;
     // hút nhẹ về đúng trục lời giải: càng gần càng hút, vừa lọt vào thì tick và rung ngắn
-    var dm = Math.abs(x - fo.solX), inMag = NEEDLE_MAG_ON && dm < NEEDLE_MAG_R;
-    if (inMag) x += (fo.solX - x) * NEEDLE_MAG_PULL * (1 - dm / NEEDLE_MAG_R);
+    var nmR = needleMagR(), dm = Math.abs(x - fo.solX), inMag = NEEDLE_MAG_ON && dm < nmR;
+    if (inMag) x += (fo.solX - x) * needleMagPull() * (1 - dm / nmR);
     if (inMag && !n.inMag) { softTone(pentaF(2, -1), 0.06, 0.14); vib(6); }
     n.inMag = inMag;
     S.moveAcc += Math.abs(x - S.foldX) * FS;
@@ -955,11 +985,11 @@
       else raw[0] = onFold(d.i) ? S.foldX : clamp(raw[0], 2 * S.foldX - FABRIC_EDGE, S.foldX);
     }
     var lv = LV[S.li], sol = lv.def.sol, n = sol.length;
-    var occ = new Array(n).fill(false);
+    var occ = new Array(n).fill(false), onR = pinOnR();
     for (var k = 0; k < S.pos.length; k++) {
       if (k === d.i) continue;
       for (var pj = 0; pj < n; pj++) {
-        if (Math.hypot(S.pos[k][0] - sol[pj][0], S.pos[k][1] - sol[pj][1]) <= PIN_ON_R) occ[pj] = true;
+        if (Math.hypot(S.pos[k][0] - sol[pj][0], S.pos[k][1] - sol[pj][1]) <= onR) occ[pj] = true;
       }
     }
     var bestD = 9, bestPin = null, bestJ = -1;
@@ -970,17 +1000,17 @@
       var dist = Math.hypot(raw[0] - sol[j][0], raw[1] - sol[j][1]);
       if (dist < bestD) { bestD = dist; bestPin = sol[j]; bestJ = j; }
     }
-    var inMag = bestD < PIN_MAG_R;
+    var pmR = pinMagR(), inMag = bestD < pmR;
     var q = inMag ? bestPin : null;
     if (inMag) {
-      var w = MAG_PULL * (1 - bestD / PIN_MAG_R);
+      var w = magPull() * (1 - bestD / pmR);
       raw = [raw[0] + (q[0] - raw[0]) * w, raw[1] + (q[1] - raw[1]) * w];
     }
     if (inMag && !d.inMag) { pinHoverSound(bestJ); vib(5); }
     var gx = clamp(Math.floor((raw[0] - GN.LO) / (GN.HI - GN.LO) * GN.N), 0, GN.N - 1);
     var gy = clamp(Math.floor((raw[1] - GN.LO) / (GN.HI - GN.LO) * GN.N), 0, GN.N - 1);
     var inPrev = LV[S.li].solMask[gy * GN.N + gx] === 1;
-    if (d.inPrev !== undefined && inPrev !== d.inPrev && !inMag) { softTone(pentaF(inPrev ? 1 : 0, -1), 0.045, 0.12); }
+    if (!isHell() && d.inPrev !== undefined && inPrev !== d.inPrev && !inMag) { softTone(pentaF(inPrev ? 1 : 0, -1), 0.045, 0.12); }
     d.inPrev = inPrev;
     d.inMag = inMag; d.magQ = inMag ? q : null;
     S.pos[d.i] = raw;
@@ -1014,18 +1044,19 @@
     // chỉ hút khi hai đầu dây đã ở hai chốt liền nhau trên viền mẫu; đích là độ uốn của cạnh lời giải giữa hai chốt đó
     var solH = ed.tgt ? ed.tgt.h : 0;
     var inMag = false, inSnap0 = false, magH = null, w0 = 0;
-    var dm = ed.tgt ? Math.abs(rawH - solH) : 9;
+    var emR = edgeMagR(), dm = ed.tgt ? Math.abs(rawH - solH) : 9;
     if (ed.tgt) ed.maxErr = Math.max(ed.maxErr || 0, dm); // để biết dây có thật sự bị kéo lệch rồi nắn lại không
-    if (dm < MAG_R) {
+    if (dm < emR) {
       inMag = true;
-      w0 = MAG_PULL * (1 - dm / MAG_R);
+      w0 = magPull() * (1 - dm / emR);
       rawH = rawH + (solH - rawH) * w0;
       magH = solH;
     }
-    if (!inMag && Math.abs(rawH) < 0.018) {
+    var snap0R = isHell() ? 0.008 : (isHard() ? 0.012 : 0.018), snap0MagR = isHell() ? 0 : (isHard() ? 0.015 : 0.022);
+    if (!inMag && Math.abs(rawH) < snap0R) {
       inSnap0 = true;
       rawH = 0;
-    } else if (inMag && Math.abs(solH) < 1e-4 && Math.abs(rawH) < 0.022) {
+    } else if (inMag && Math.abs(solH) < 1e-4 && Math.abs(rawH) < snap0MagR) {
       inSnap0 = true;
       rawH = 0;
       magH = 0;
@@ -1100,6 +1131,7 @@
       var lastWave = S.bend && S.bend._waves ? S.bend._waves[ed.k] : null;
       if (S.bend && S.bend._waves) S.bend._waves[ed.k] = null;
       if (cancel || !ed.moved) {
+        S.bend[ed.k] = ed.h0;
         pop(noteF(0) * 0.5, 0.06, 0, 0.12); vib(4);
         S.dirty = true; return;
       }
@@ -1108,7 +1140,7 @@
       // (cạnh nào cũng uốn được nên nắn dây thẳng về viền cũng là một lần khớp). Chỉ tính khi dây thật sự được sửa:
       // lúc bắt đầu kéo đã lệch đích từ 1,2%, hoặc trong lúc kéo bị kéo ra khỏi vùng hút; chạm nhẹ dây đang đúng thì không.
       var tg = ed.tgt;
-      var wasOff = !!tg && (Math.abs(ed.h0 - tg.h) >= 0.012 || (ed.maxErr || 0) >= MAG_R);
+      var wasOff = !!tg && (Math.abs(ed.h0 - tg.h) >= 0.012 || (ed.maxErr || 0) >= edgeMagR());
       var isTrueContourSnap = !!tg && wasOff && ed.magH !== null && Math.abs(ed.magH - tg.h) < 1e-4;
 
       if (isTrueContourSnap) {
@@ -1137,6 +1169,7 @@
       }
       // Thả tay ở khoảng trống ngoài viền mẫu (không snap)
       pop(noteF(0) * 0.5, 0.06, 0, 0.12); vib(4);
+      if (isHell()) canonicalizePins();
       recompute();
       if (S.iouV >= S.thr && checkPins(LV[S.li].def, S.pos).allFilled) { startWin(); return; }
       if (lastWave && (Math.abs(lastWave.skew) > 1e-3 || Math.abs(lastWave.rip) > 1e-4)) {
@@ -1192,6 +1225,7 @@
     }
     // Thả tự do vào khoảng trống (không dính chốt): tiếng rơi êm nhẹ trên vải
     pop(noteF(0) * 0.5, 0.07, 0, 0.12); vib(5);
+    if (isHell()) canonicalizePins();
     recompute();
     if (S.iouV >= S.thr && checkPins(LV[S.li].def, S.pos).allFilled) startWin();
   }
@@ -1330,8 +1364,8 @@
         fitFactor = uFit * uFit * (3 - 2 * uFit);
       }
       var isPinchingK = (S.edgeDrag && S.edgeDrag.k === k) || (S.waveSettle && S.waveSettle.k === k);
-      // dây nhắc nhẹ về phía đích khi người chơi đứng yên: mọi cạnh có đích theo chốt mà còn lệch, không chỉ bendFree
-      var bTg = allFilledIdle && LV[S.li] && LV[S.li].def === level ? edgeTarget(k) : null;
+      // dây nhắc nhẹ về phía đích khi người chơi đứng yên (tắt ở mức Khó và Địa ngục để không chỉ bài)
+      var bTg = (!isHard() && !isHell() && allFilledIdle && LV[S.li] && LV[S.li].def === level) ? edgeTarget(k) : null;
       var beckonWave = 0;
       if (bTg) {
         var bsolH = bTg.h;
@@ -1601,6 +1635,15 @@
     text(label, 36, 39, 16, 800, C.ink, 'left');
     // mũi tên báo chip mở được danh sách chọn màn
     ctx.beginPath(); ctx.moveTo(20 + w - 24, 35); ctx.lineTo(20 + w - 14, 35); ctx.lineTo(20 + w - 19, 41); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+    var ts = TIER_STYLE[tierOf()];
+    if (ts) {
+      var bx = 20 + w + 8;
+      ctx.font = '800 12px ' + FONT;
+      var bw = Math.ceil(ctx.measureText(ts.pill).width) + 20;
+      rr(bx, 25, bw, 26, 13); ctx.fillStyle = ts.fill; ctx.fill();
+      ctx.lineWidth = 1.6; ctx.strokeStyle = C.ink; ctx.stroke();
+      text(ts.pill, bx + bw * 0.5, 39, 12, 800, '#FFF8EE', 'center');
+    }
     rr(326, 16, 44, 44, 14); ctx.fillStyle = C.card; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = C.ink; ctx.stroke();
     gear(348, 38, 10);
     if (!soundOn || S.toast > 0) {
@@ -1613,7 +1656,12 @@
       ctx.restore();
     }
   }
-  function slotRect(i) { return [186 + i * 58, 168, 46, 46]; }
+  function slotRect(i) {
+    var n = product().levels.length;
+    if (n <= 3) return [186 + i * 58, 168, 46, 46];
+    var w = 38, step = Math.floor((170 - w) / (n - 1));
+    return [186 + i * step, 170, w, w];
+  }
   function fitTf(lv, cx, cy, size) {
     var b = lv.bbox, s = size / Math.max(b[2] - b[0], b[3] - b[1]);
     return { ox: cx - (b[0] + b[2]) / 2 * s, oy: cy - (b[1] + b[3]) / 2 * s, s: s };
@@ -1628,7 +1676,9 @@
     rr(172, 80, 198, 148, 18); ctx.fillStyle = C.card; ctx.fill();
     text('Độ khớp', 186, 101, 13, 700, C.inkSoft, 'left');
     var pinSt = checkPins(LV[S.li].def, S.pos);
-    text('Chốt: ' + pinSt.filledCount + '/' + pinSt.totalPins, 356, 101, 12, 700, pinSt.allFilled ? C.sageDeep : '#C88E3E', 'right');
+    var pinLabel = isHell() ? 'Chốt: ?/?' : ('Chốt: ' + pinSt.filledCount + '/' + pinSt.totalPins);
+    var pinCol = isHell() ? C.mute : (pinSt.allFilled ? C.sageDeep : '#C88E3E');
+    text(pinLabel, 356, 101, 12, 700, pinCol, 'right');
     var bx = 186, by = 112, bw = 170, bh = 22, raw = S.phase === 'play' || S.phase === 'intro' ? S.iouV : 1;
     var col = raw >= m2() ? C.barNear : (raw >= m1() ? C.barMid : C.barFar);
     var ready = (S.drag || S.edgeDrag) && S.iouV >= S.thr && pinSt.allFilled;
@@ -1653,7 +1703,7 @@
       var r = slotRect(i), li = lvls[i];
       rr(r[0], r[1], r[2], r[3], 10); ctx.fillStyle = C.paper; ctx.fill();
       ctx.setLineDash([4, 3]); ctx.lineWidth = 1.8; ctx.strokeStyle = C.thread; ctx.stroke(); ctx.setLineDash([]);
-      if (S.done[li]) { var t2 = fitTf(LV[li], r[0] + r[2] / 2, r[1] + r[3] / 2, 34); drawPiece(li, t2.ox, t2.oy, t2.s, 1, false, 0.6); }
+      if (S.done[li]) { var t2 = fitTf(LV[li], r[0] + r[2] / 2, r[1] + r[3] / 2, Math.round(r[2] * 34 / 46)); drawPiece(li, t2.ox, t2.oy, t2.s, 1, false, 0.6); }
     }
   }
   function drawBoosters() {
@@ -2441,6 +2491,7 @@
   }
 
   function drawTargetPins(intro) {
+    if (isHell()) return;
     var lv = LV[S.li];
     if (!lv || !lv.def || !lv.def.sol) return;
     var sol = lv.def.sol, n = sol.length;
@@ -2629,6 +2680,7 @@
   }
 
   function drawBreathingCrescentGaps(intro) {
+    if (isHell()) return;
     var lv = LV[S.li];
     if (!lv || !lv.def) return;
     var def = lv.def;
@@ -2755,6 +2807,7 @@
   // TẦNG 2: NÚT BỌ THÊU CÚC LEN (EMBROIDERED PINCH BEAD HANDLE)
   // Vẽ trên mặt sợi dây để người chơi có điểm chạm xúc giác (Affordance) rõ ràng
   function drawPinchBeads(intro) {
+    if (isHell()) return;
     var lv = LV[S.li];
     if (!lv || !lv.def) return;
     var def = lv.def;
@@ -2833,9 +2886,12 @@
     var intro = ph === 'intro' ? clamp(t / 0.5, 0, 1) : 1;
     var gone = ph === 'next' ? clamp(1 - t / 0.4, 0, 1) : 1;
     if (ph === 'intro' || ph === 'play' || ph === 'verify' || ph === 'snap') {
-      drawGhost(lv, intro);
+      var showBlueprint = !isHell() || ph === 'snap';
+      if (showBlueprint) drawGhost(lv, intro);
       drawSwayedFill(Math.min(1, MASK_A + (ph === 'verify' || ph === 'snap' ? 0.1 : 0)) * intro);
-      outlinePath(lv.outline, FX, FY, FS); ctx.setLineDash([7, 6]); ctx.lineWidth = 2; ctx.strokeStyle = rgba(C.thread, 0.9 * intro); ctx.stroke(); ctx.setLineDash([]);
+      if (showBlueprint) {
+        outlinePath(lv.outline, FX, FY, FS); ctx.setLineDash([7, 6]); ctx.lineWidth = 2; ctx.strokeStyle = rgba(C.thread, 0.9 * intro); ctx.stroke(); ctx.setLineDash([]);
+      }
       drawTargetPins(intro);
       drawBreathingCrescentGaps(intro);
       var snapK = ph === 'snap' ? clamp(t / S.snapT, 0, 1) : 0;
@@ -2936,7 +2992,7 @@
         drawPiece(S.li, -lv.cen[0] * FS * sc, -lv.cen[1] * FS * sc, FS * sc, fill, true, ph === 'fill' ? clamp((t - 0.7) / 0.3, 0, 1) : 0, 0);
         ctx.restore();
       } else if (ph === 'fly') {
-        var u = easeInOut(t / 0.65), sr = slotRect(product().levels.indexOf(S.li)), tf = fitTf(lv, sr[0] + sr[2] / 2, sr[1] + sr[3] / 2, 34);
+        var u = easeInOut(t / 0.65), sr = slotRect(product().levels.indexOf(S.li)), tf = fitTf(lv, sr[0] + sr[2] / 2, sr[1] + sr[3] / 2, Math.round(sr[2] * 34 / 46));
         var s0 = FS * 1.04, ox0 = X(lv.cen[0]) - lv.cen[0] * s0, oy0 = Y(lv.cen[1]) - 12 - lv.cen[1] * s0;
         drawPiece(S.li, lerp(ox0, tf.ox, u), lerp(oy0, tf.oy, u) - 70 * Math.sin(Math.PI * u), lerp(s0, tf.s, u), 1, u < 0.8, 1 - u, 0);
       }
@@ -2996,7 +3052,7 @@
   }
   function ptOf(li, x, y) { var t = placeOf(li); return [t.ox + x * t.s, t.oy + y * t.s]; }
   function backToFront() { return product().order; }
-  var HOMES = { 1: [[195, 704]], 2: [[118, 704], [292, 704]], 3: [[78, 704], [195, 704], [312, 704]] };
+  var HOMES = { 1: [[195, 704]], 2: [[118, 704], [292, 704]], 3: [[78, 704], [195, 704], [312, 704]], 4: [[72, 704], [154, 704], [234, 704], [314, 704]] };
   // v3: chia các đường may thành từng mũi khâu rời để mỗi mũi hiện ra phát đúng một nốt nhạc ngũ cung đi lên,
   // và mũi cuối có pha rút chỉ (đường may co lại, vải hơi nhăn rồi phẳng ra).
   function buildStitches(seams) {
@@ -3198,7 +3254,9 @@
     var p = product(), homes = HOMES[p.levels.length], fitted = fitProductPlaces(p);
     R = {
       t: 0, phase: 'enter', places: fitted, pieces: p.levels.map(function (li, k) {
-        return { i: li, tf: placeOf(li), home: homes[k], x: homes[k][0], y: homes[k][1], sc: 0.5, placed: false, back: null };
+        var b = LV[li].bbox, tf0 = fitted[li] || placeOf(li);
+        var homeSc = p.levels.length > 3 ? clamp(Math.min(72 / Math.max(1, (b[2] - b[0]) * tf0.s), 86 / Math.max(1, (b[3] - b[1]) * tf0.s)), 0.28, 0.72) : 0.5;
+        return { i: li, tf: placeOf(li), home: homes[k], homeSc: homeSc, x: homes[k][0], y: homes[k][1], sc: homeSc, placed: false, back: null };
       }), drag: null, stitch: 0, tap: null, reveal: 0, decor: [], decorT: 0, replay: 0, sq: 0, wig: 0,
       stitches: [], stDone: 0, cinch: 0, pucker: 0, cinchSound: 0, fast: 1, seamCen: [195, 395]
     };
@@ -3289,7 +3347,7 @@
   function updateReward(dt) {
     R.t += dt;
     R.pieces.forEach(function (pc) {
-      var targetSc = (R.drag && R.drag.pc === pc) || pc.placed ? 1 : 0.5;
+      var targetSc = (R.drag && R.drag.pc === pc) || pc.placed ? 1 : (pc.homeSc || 0.5);
       pc.sc += (targetSc - pc.sc) * Math.min(1, dt * 14);
       if (pc.snap) { pc.snap.t += dt; var u = easeOut(pc.snap.t / 0.2), tg = pieceCenterTarget(pc); pc.x = lerp(pc.snap.x, tg[0], u); pc.y = lerp(pc.snap.y, tg[1], u); if (pc.snap.t >= 0.2) pc.snap = null; }
       if (pc.back) { pc.back.t += dt; var v = easeOut(pc.back.t / 0.25); pc.x = lerp(pc.back.x, pc.home[0], v); pc.y = lerp(pc.back.y, pc.home[1], v); if (pc.back.t >= 0.25) pc.back = null; }
@@ -3404,6 +3462,34 @@
       if (R.decor.length >= DEC.length && R.t > DEC.length * 0.24 + 0.4) { R.phase = 'done'; R.t = 0; confetti(70); chord([0, 4, 7, 12, 16], 0.07, 0.09); }
     }
   }
+  // Quy đổi hệ tọa độ chuẩn hóa sau chuẩn hóa khoảng cách node về hệ gốc của từng lớp decor (tương ứng place mới).
+  var DECOR_TF = {
+    3:  [-0.0197,  0.0083, 1.0365],
+    4:  [-0.2252, -0.2184, 1.4962],
+    5:  [-0.0085, -0.0188, 1.0162],
+    6:  [-0.1226,  0.0432, 1.0891],
+    7:  [ 0.0012,  0.0289, 0.9976],
+    8:  [-0.0035,  0.0041, 1.0065],
+    9:  [-0.0279, -0.0325, 1.0651],
+    10: [-0.0117, -0.0301, 1.0237],
+    11: [ 0.0202,  0.0109, 0.9837],
+    12: [-0.0630, -0.0439, 1.1312],
+    13: [-0.0914, -0.0669, 1.1236],
+    14: [-0.0303, -0.0521, 1.0799],
+    15: [-0.0159, -0.0013, 1.0064],
+    17: [-0.0120, -0.0032, 1.0361],
+    18: [-0.0442, -0.0399, 1.0890],
+    19: [-0.1331, -0.1079, 1.2297],
+    20: [-0.0265, -0.0010, 1.0182]
+  };
+  function dTf(li) {
+    var tf = placeOf(li), t = DECOR_TF[li];
+    return t ? { ox: tf.ox + t[0] * tf.s, oy: tf.oy + t[1] * tf.s, s: tf.s * t[2] } : tf;
+  }
+  function dPt(li, u, v) {
+    var t = DECOR_TF[li];
+    return t ? ptOf(li, t[0] + t[2] * u, t[1] + t[2] * v) : ptOf(li, u, v);
+  }
   // Decor Hướng A phong cách Cartoon nghệ thuật (không mặt cười); hỗ trợ before (sau lưng mảnh), clipTo (trong clip mảnh) và after (đúng tầng chiều sâu).
   var DECOR = {
     icecream: [
@@ -3434,31 +3520,43 @@
       { at: function () { return ptOf(0, 0.48, 0.12); }, draw: function (p, k) { iceCreamCherryDecor(p, k); } }
     ],
     cupcake: [
-      { before: 3, at: function () { return ptOf(3, 0.44, 0.22); }, draw: function (p, k) { cupcakeHandleDecor(placeOf(3), k); } },
-      { clipTo: 2, at: function () { return ptOf(2, 0.50, 0.50); }, draw: function (p, k) { cupcakeBaseDecor(placeOf(2), k); } },
-      { clipTo: 3, at: function () { return ptOf(3, 0.50, 0.46); }, draw: function (p, k) { cupcakeFrostingDecor(placeOf(3), k); } },
-      { clipTo: 4, at: function () { return ptOf(4, 0.50, 0.48); }, draw: function (p, k) { cupcakeHeartDecor(placeOf(4), k); } }
+      { before: 3, at: function () { return dPt(3, 0.44, 0.22); }, draw: function (p, k) { cupcakeHandleDecor(dTf(3), k); } },
+      { clipTo: 2, at: function () { return dPt(2, 0.50, 0.50); }, draw: function (p, k) { cupcakeBaseDecor(dTf(2), k); } },
+      { clipTo: 3, at: function () { return dPt(3, 0.50, 0.46); }, draw: function (p, k) { cupcakeFrostingDecor(dTf(3), k); } },
+      { clipTo: 4, at: function () { return dPt(4, 0.50, 0.48); }, draw: function (p, k) { cupcakeHeartDecor(dTf(4), k); } }
     ],
     duck: [
-      { clipTo: 5, at: function () { return ptOf(5, 0.48, 0.52); }, draw: function (p, k) { duckBodyDecor(placeOf(5), k); } },
-      { clipTo: 6, at: function () { return ptOf(6, 0.56, 0.42); }, draw: function (p, k) { duckHeadDecor(placeOf(6), k); } },
-      { after: 6, at: function () { return ptOf(6, 0.62, 0.34); }, draw: function (p, k) { duckEyeDecor(p, k); } },
-      { clipTo: 7, at: function () { return ptOf(7, 0.50, 0.46); }, draw: function (p, k) { duckWavesDecor(placeOf(7), k); } }
+      { clipTo: 5, at: function () { return dPt(5, 0.48, 0.52); }, draw: function (p, k) { duckBodyDecor(dTf(5), k); } },
+      { clipTo: 6, at: function () { return dPt(6, 0.56, 0.42); }, draw: function (p, k) { duckHeadDecor(dTf(6), k); } },
+      { after: 6, at: function () { return dPt(6, 0.62, 0.34); }, draw: function (p, k) { duckEyeDecor(p, k); } },
+      { clipTo: 7, at: function () { return dPt(7, 0.50, 0.46); }, draw: function (p, k) { duckWavesDecor(dTf(7), k); } }
     ],
     mushroom: [
-      { clipTo: 8, at: function () { return ptOf(8, 0.50, 0.50); }, draw: function (p, k) { mushroomStemDecor(placeOf(8), k); } },
-      { clipTo: 9, at: function () { return ptOf(9, 0.50, 0.48); }, draw: function (p, k) { mushroomCapDecor(placeOf(9), k); } },
-      { clipTo: 10, at: function () { return ptOf(10, 0.50, 0.50); }, draw: function (p, k) { mushroomGrassDecor(placeOf(10), k); } }
+      { clipTo: 8, at: function () { return dPt(8, 0.50, 0.50); }, draw: function (p, k) { mushroomStemDecor(dTf(8), k); } },
+      { clipTo: 9, at: function () { return dPt(9, 0.50, 0.48); }, draw: function (p, k) { mushroomCapDecor(dTf(9), k); } },
+      { clipTo: 10, at: function () { return dPt(10, 0.50, 0.50); }, draw: function (p, k) { mushroomGrassDecor(dTf(10), k); } }
     ],
     acorn: [
-      { clipTo: 11, at: function () { return ptOf(11, 0.35, 0.50); }, draw: function (p, k) { oakLeafDecor(placeOf(11), k); } },
-      { clipTo: 12, at: function () { return ptOf(12, 0.50, 0.50); }, draw: function (p, k) { acornNutDecor(placeOf(12), k); } },
-      { clipTo: 13, at: function () { return ptOf(13, 0.55, 0.44); }, draw: function (p, k) { acornCapDecor(placeOf(13), k); } }
+      { clipTo: 11, at: function () { return dPt(11, 0.35, 0.50); }, draw: function (p, k) { oakLeafDecor(dTf(11), k); } },
+      { clipTo: 12, at: function () { return dPt(12, 0.50, 0.50); }, draw: function (p, k) { acornNutDecor(dTf(12), k); } },
+      { clipTo: 13, at: function () { return dPt(13, 0.55, 0.44); }, draw: function (p, k) { acornCapDecor(dTf(13), k); } }
     ],
     sunflower: [
-      { clipTo: 14, at: function () { return ptOf(14, 0.50, 0.65); }, draw: function (p, k) { sunflowerLeavesDecor(placeOf(14), k); } },
-      { clipTo: 15, at: function () { return ptOf(15, 0.50, 0.50); }, draw: function (p, k) { sunflowerPetalsDecor(placeOf(15), k); } },
-      { clipTo: 16, at: function () { return ptOf(16, 0.50, 0.50); }, draw: function (p, k) { sunflowerCenterDecor(placeOf(16), k); } }
+      { clipTo: 14, at: function () { return dPt(14, 0.50, 0.65); }, draw: function (p, k) { sunflowerLeavesDecor(dTf(14), k); } },
+      { clipTo: 15, at: function () { return dPt(15, 0.50, 0.50); }, draw: function (p, k) { sunflowerPetalsDecor(dTf(15), k); } },
+      { clipTo: 16, at: function () { return dPt(16, 0.50, 0.50); }, draw: function (p, k) { sunflowerCenterDecor(dTf(16), k); } }
+    ],
+    bonsai: [
+      { before: 17, at: function () { return dPt(17, 0.50, 0.58); }, draw: function (p, k) { bonsaiPotLegsDecor(dTf(17), k); } },
+      { clipTo: 17, at: function () { return dPt(17, 0.50, 0.49); }, draw: function (p, k) { bonsaiPotDecor(dTf(17), k); } },
+      { clipTo: 18, at: function () { return dPt(18, 0.50, 0.52); }, draw: function (p, k) { bonsaiTrunkDecor(dTf(18), k); } },
+      { clipTo: 19, at: function () { return dPt(19, 0.52, 0.52); }, draw: function (p, k) { bonsaiMossDecor(dTf(19), k); } },
+      { clipTo: 20, at: function () { return dPt(20, 0.50, 0.53); }, draw: function (p, k) { bonsaiCanopyDecor(dTf(20), k); } }
+    ],
+    strawberry: [
+      { clipTo: 22, at: function () { return dPt(22, 0.50, 0.50); }, draw: function (p, k) { strawberryLeavesDecor(dTf(22), k); } },
+      { clipTo: 21, at: function () { return dPt(21, 0.42, 0.50); }, draw: function (p, k) { strawberryBerryDecor(dTf(21), k); } },
+      { clipTo: 23, at: function () { return dPt(23, 0.48, 0.46); }, draw: function (p, k) { strawberryChocDecor(dTf(23), k); } }
     ]
   };
   function mushroomStemDecor(tf, k) {
@@ -4057,6 +4155,229 @@
     [[0.10, 0.44, 0.20, 0.44], [0.30, 0.43, 0.44, 0.43], [0.56, 0.43, 0.70, 0.43], [0.80, 0.44, 0.90, 0.44]].forEach(function (w) {
       ctx.beginPath(); ctx.moveTo(px(w[0]), py(w[1])); ctx.quadraticCurveTo(px((w[0] + w[2]) * 0.5), py(w[1] - 0.032), px(w[2]), py(w[3])); ctx.stroke();
     });
+    ctx.restore();
+  }
+  function bonsaiPotLegsDecor(tf, al) {
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    [[0.295, 0.372], [0.648, 0.725]].forEach(function (xr) {
+      var x0 = xr[0], x1 = xr[1], y0 = 0.578, y1 = 0.654;
+      ctx.beginPath();
+      ctx.moveTo(px(x0), py(y0)); ctx.lineTo(px(x1), py(y0));
+      ctx.lineTo(px(x1 - 0.008), py(y1 - 0.006));
+      ctx.quadraticCurveTo(px((x0 + x1) * 0.5), py(y1 + 0.004), px(x0 + 0.008), py(y1 - 0.006));
+      ctx.closePath();
+      ctx.fillStyle = '#DFAA36'; ctx.fill();
+      ctx.fillStyle = rgba('#9C6810', 0.48);
+      ctx.fillRect(px(x0 + 0.003), py(y0), px(x1 - 0.003) - px(x0 + 0.003), py(y0 + 0.024) - py(y0));
+      ctx.strokeStyle = rgba('#5E3E08', 0.85); ctx.lineWidth = Math.max(2.0, tf.s * 0.009);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+  function bonsaiPotDecor(tf, al) {
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Vành miệng chậu vàng sáng phía trên + đường gờ bóng đổ ngăn cách với thân chậu
+    ctx.fillStyle = rgba('#FFE28A', 0.82);
+    ctx.beginPath();
+    ctx.moveTo(px(0.05), py(0.375)); ctx.lineTo(px(0.95), py(0.375));
+    ctx.lineTo(px(0.95), py(0.448));
+    ctx.quadraticCurveTo(px(0.50), py(0.456), px(0.05), py(0.448));
+    ctx.closePath(); ctx.fill();
+    // Vệt sáng bóng men gốm trên mép trên chậu
+    ctx.strokeStyle = rgba('#FFF8DC', 0.80); ctx.lineWidth = Math.max(2.2, tf.s * 0.011);
+    ctx.beginPath(); ctx.moveTo(px(0.14), py(0.402)); ctx.lineTo(px(0.72), py(0.402)); ctx.stroke();
+    // Gờ khuất dưới vành miệng chậu
+    ctx.strokeStyle = rgba('#B87D14', 0.72); ctx.lineWidth = Math.max(2.0, tf.s * 0.009);
+    ctx.beginPath(); ctx.moveTo(px(0.08), py(0.448)); ctx.quadraticCurveTo(px(0.50), py(0.456), px(0.92), py(0.448)); ctx.stroke();
+    // Mảng bóng cel bên phải và đáy chậu gốm (#C98C1A)
+    ctx.fillStyle = rgba('#C98C1A', 0.44);
+    ctx.beginPath();
+    ctx.moveTo(px(0.66), py(0.448)); ctx.lineTo(px(0.94), py(0.448));
+    ctx.lineTo(px(0.90), py(0.64)); ctx.lineTo(px(0.16), py(0.64));
+    ctx.lineTo(px(0.18), py(0.556));
+    ctx.quadraticCurveTo(px(0.56), py(0.578), px(0.66), py(0.448));
+    ctx.closePath(); ctx.fill();
+    // Vệt ánh men dọc má trái chậu
+    ctx.fillStyle = rgba('#FFF2BA', 0.45);
+    ctx.beginPath(); ctx.ellipse(px(0.245), py(0.515), Math.max(3, tf.s * 0.022), Math.max(5, tf.s * 0.036), -0.35, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  function bonsaiTrunkDecor(tf, al) {
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Bóng vỏ cây sẫm bên phải và gầm nhánh Y (#7C3216)
+    ctx.fillStyle = rgba('#7C3216', 0.46);
+    ctx.beginPath();
+    ctx.moveTo(px(0.68), py(0.20)); ctx.lineTo(px(0.92), py(0.20));
+    ctx.lineTo(px(0.74), py(0.88)); ctx.lineTo(px(0.48), py(0.88));
+    ctx.quadraticCurveTo(px(0.57), py(0.62), px(0.54), py(0.40));
+    ctx.quadraticCurveTo(px(0.64), py(0.32), px(0.68), py(0.20));
+    ctx.closePath(); ctx.fill();
+    // Viền sáng nắng phía trái thân bonsai
+    ctx.strokeStyle = rgba('#EEB08F', 0.65); ctx.lineWidth = Math.max(2.0, tf.s * 0.022);
+    ctx.beginPath();
+    ctx.moveTo(px(0.275), py(0.20));
+    ctx.quadraticCurveTo(px(0.44), py(0.39), px(0.38), py(0.54));
+    ctx.quadraticCurveTo(px(0.31), py(0.69), px(0.245), py(0.80));
+    ctx.stroke();
+    // Đường vân vỏ cây & mắt xoắn bonsai đặc trưng
+    ctx.strokeStyle = rgba('#6D2B14', 0.48); ctx.lineWidth = Math.max(1.5, tf.s * 0.015);
+    ctx.beginPath(); ctx.moveTo(px(0.45), py(0.42)); ctx.quadraticCurveTo(px(0.50), py(0.56), px(0.38), py(0.76)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(0.57), py(0.52)); ctx.quadraticCurveTo(px(0.58), py(0.68), px(0.55), py(0.80)); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px(0.44), py(0.62), Math.max(2.5, tf.s * 0.036), 0.3, Math.PI * 1.65); ctx.stroke();
+    ctx.restore();
+  }
+  function bonsaiMossDecor(tf, al) {
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Tầng rêu sẫm phía chân sát miệng chậu
+    ctx.fillStyle = rgba('#225E0E', 0.46);
+    ctx.beginPath();
+    ctx.moveTo(px(0.14), py(0.545));
+    ctx.quadraticCurveTo(px(0.52), py(0.565), px(0.88), py(0.565));
+    ctx.lineTo(px(0.88), py(0.66)); ctx.lineTo(px(0.14), py(0.66));
+    ctx.closePath(); ctx.fill();
+    // 3 vệt sáng xanh non ôm đỉnh 3 ụ rêu
+    ctx.strokeStyle = rgba('#B2F288', 0.72); ctx.lineWidth = Math.max(1.8, tf.s * 0.018);
+    [[0.25, 0.51, 0.33, 0.45, 0.40, 0.49], [0.44, 0.43, 0.52, 0.39, 0.60, 0.44], [0.64, 0.49, 0.71, 0.47, 0.78, 0.54]].forEach(function (a) {
+      ctx.beginPath(); ctx.moveTo(px(a[0]), py(a[1])); ctx.quadraticCurveTo(px(a[2]), py(a[3]), px(a[4]), py(a[5])); ctx.stroke();
+    });
+    // Cọng rêu nhỏ tạo chất liệu mềm
+    ctx.strokeStyle = rgba('#1D520A', 0.36); ctx.lineWidth = Math.max(1.2, tf.s * 0.011);
+    [[0.46, 0.55, 0.44, 0.50], [0.55, 0.54, 0.56, 0.49], [0.66, 0.57, 0.68, 0.53]].forEach(function (g) {
+      ctx.beginPath(); ctx.moveTo(px(g[0]), py(g[1])); ctx.lineTo(px(g[2]), py(g[3])); ctx.stroke();
+    });
+    ctx.restore();
+  }
+  function bonsaiCanopyDecor(tf, al) {
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Tầng bóng gầm xanh đậm uốn lượn đáy tán lá bonsai (#2D8018)
+    ctx.fillStyle = rgba('#2D8018', 0.46);
+    ctx.beginPath();
+    ctx.moveTo(px(0.08), py(0.55));
+    ctx.quadraticCurveTo(px(0.26), py(0.62), px(0.44), py(0.59));
+    ctx.quadraticCurveTo(px(0.64), py(0.63), px(0.76), py(0.54));
+    ctx.quadraticCurveTo(px(0.84), py(0.47), px(0.92), py(0.48));
+    ctx.lineTo(px(0.94), py(0.75)); ctx.lineTo(px(0.08), py(0.75));
+    ctx.closePath(); ctx.fill();
+    // Đường vòm ngăn múi tán lá bên trong
+    ctx.strokeStyle = rgba('#318A1C', 0.42); ctx.lineWidth = Math.max(1.8, tf.s * 0.0085);
+    ctx.beginPath(); ctx.moveTo(px(0.24), py(0.61)); ctx.quadraticCurveTo(px(0.34), py(0.51), px(0.48), py(0.53)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(0.58), py(0.55)); ctx.quadraticCurveTo(px(0.70), py(0.47), px(0.81), py(0.55)); ctx.stroke();
+    // Vệt nắng xanh cốm trên đỉnh và gò tán trái
+    ctx.strokeStyle = rgba('#AEEC8E', 0.72); ctx.lineWidth = Math.max(2.2, tf.s * 0.011);
+    ctx.beginPath(); ctx.moveTo(px(0.32), py(0.395)); ctx.quadraticCurveTo(px(0.49), py(0.352), px(0.66), py(0.398)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(0.155), py(0.535)); ctx.quadraticCurveTo(px(0.21), py(0.455), px(0.295), py(0.445)); ctx.stroke();
+    // Cụm điểm lá sáng tạo nhịp khối tùng
+    ctx.fillStyle = rgba('#C2F4A4', 0.65);
+    [[0.39, 0.45, 0.011], [0.43, 0.435, 0.008], [0.66, 0.455, 0.010], [0.70, 0.445, 0.007], [0.22, 0.515, 0.009]].forEach(function (d) {
+      ctx.beginPath(); ctx.arc(px(d[0]), py(d[1]), Math.max(1.8, tf.s * d[2]), 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+  function strawberryBerryDecor(tf, k) {
+    var al = clamp(k, 0, 1);
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Cel-shading đỏ thẫm #C60017 ôm mép trái sau đài lá và vòng bụng dưới quả dâu
+    ctx.fillStyle = '#C60017';
+    ctx.beginPath();
+    ctx.moveTo(px(0.05), py(0.20));
+    ctx.lineTo(px(0.17), py(0.22));
+    ctx.quadraticCurveTo(px(0.12), py(0.48), px(0.21), py(0.68));
+    ctx.quadraticCurveTo(px(0.39), py(0.77), px(0.72), py(0.67));
+    ctx.lineTo(px(0.92), py(0.62));
+    ctx.lineTo(px(0.92), py(0.88));
+    ctx.lineTo(px(0.05), py(0.88));
+    ctx.closePath(); ctx.fill();
+    // Vệt bóng sáng cong gọn đặc trưng Color Page nằm lọt trong vòm trên quả dâu (chừa viền đỏ đậm phía trên)
+    ctx.fillStyle = rgba('#FF5870', 0.92);
+    ctx.beginPath();
+    ctx.moveTo(px(0.255), py(0.245));
+    ctx.quadraticCurveTo(px(0.405), py(0.185), px(0.560), py(0.255));
+    ctx.quadraticCurveTo(px(0.525), py(0.365), px(0.425), py(0.375));
+    ctx.quadraticCurveTo(px(0.310), py(0.365), px(0.255), py(0.245));
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = rgba('#FF8C9A', 0.50);
+    ctx.beginPath();
+    ctx.ellipse(px(0.395), py(0.248), Math.max(4, tf.s * 0.075), Math.max(2, tf.s * 0.022), -0.06, 0, Math.PI * 2);
+    ctx.fill();
+    // Hạt dâu tây thon nhỏ xếp so le tự nhiên (hướng ngang theo dáng quả)
+    var seeds = [
+      [0.255, 0.425, 0.08], [0.415, 0.455, -0.05], [0.215, 0.555, 0.10],
+      [0.355, 0.575, 0.02], [0.275, 0.668, -0.08], [0.435, 0.675, 0.06], [0.515, 0.505, -0.04]
+    ];
+    seeds.forEach(function (sd) {
+      ctx.save();
+      ctx.translate(px(sd[0]), py(sd[1]));
+      ctx.rotate(sd[2]);
+      ctx.fillStyle = rgba('#FF6E7E', 0.55);
+      ctx.beginPath(); ctx.ellipse(0, tf.s * 0.0042, Math.max(2.0, tf.s * 0.0185), Math.max(1.1, tf.s * 0.0092), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7E000C';
+      ctx.beginPath(); ctx.ellipse(0, 0, Math.max(2.0, tf.s * 0.018), Math.max(1.1, tf.s * 0.009), 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+  function strawberryLeavesDecor(tf, k) {
+    var al = clamp(k, 0, 1);
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Cel-shading xanh đậm #007200 ở nửa phải lá trên, nửa dưới lá giữa và lá dưới
+    ctx.fillStyle = '#007200';
+    ctx.beginPath();
+    ctx.moveTo(px(0.635), py(0.08));
+    ctx.quadraticCurveTo(px(0.61), py(0.32), px(0.58), py(0.45));
+    ctx.quadraticCurveTo(px(0.38), py(0.47), px(0.20), py(0.50));
+    ctx.lineTo(px(0.20), py(0.95));
+    ctx.lineTo(px(0.86), py(0.95));
+    ctx.lineTo(px(0.86), py(0.08));
+    ctx.closePath(); ctx.fill();
+    // Vệt nắng xanh non ở mép trên-trái 3 cánh đài lá
+    ctx.strokeStyle = rgba('#60EC4C', 0.72); ctx.lineWidth = Math.max(2.0, tf.s * 0.022);
+    ctx.beginPath(); ctx.moveTo(px(0.605), py(0.20)); ctx.quadraticCurveTo(px(0.56), py(0.30), px(0.545), py(0.38)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(0.32), py(0.462)); ctx.quadraticCurveTo(px(0.44), py(0.445), px(0.54), py(0.435)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(0.50), py(0.69)); ctx.quadraticCurveTo(px(0.48), py(0.76), px(0.465), py(0.81)); ctx.stroke();
+    // Gân lá tinh tế tỏa từ gốc đài lá sang 3 chóp lá
+    ctx.strokeStyle = rgba('#004E00', 0.45); ctx.lineWidth = Math.max(1.2, tf.s * 0.012);
+    ctx.beginPath(); ctx.moveTo(px(0.69), py(0.47)); ctx.quadraticCurveTo(px(0.64), py(0.34), px(0.615), py(0.21)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(0.68), py(0.50)); ctx.quadraticCurveTo(px(0.52), py(0.49), px(0.34), py(0.475)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px(0.67), py(0.55)); ctx.quadraticCurveTo(px(0.57), py(0.66), px(0.495), py(0.78)); ctx.stroke();
+    ctx.restore();
+  }
+  function strawberryChocDecor(tf, k) {
+    var al = clamp(k, 0, 1);
+    var px = function (u) { return tf.ox + u * tf.s; }, py = function (v) { return tf.oy + v * tf.s; };
+    ctx.save(); ctx.globalAlpha = al; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // Bóng cel sô-cô-la sẫm #330C0C mảnh mượt ôm mép trái gợn sóng, lượn vòng dưới bụng & viền giọt
+    ctx.fillStyle = '#330C0C';
+    ctx.beginPath();
+    ctx.moveTo(px(0.24), py(0.04));
+    ctx.lineTo(px(0.382), py(0.06));
+    ctx.quadraticCurveTo(px(0.352), py(0.26), px(0.326), py(0.47));
+    ctx.quadraticCurveTo(px(0.348), py(0.66), px(0.352), py(0.84));
+    ctx.quadraticCurveTo(px(0.415), py(0.67), px(0.465), py(0.645));
+    ctx.quadraticCurveTo(px(0.518), py(0.67), px(0.555), py(0.89));
+    ctx.quadraticCurveTo(px(0.605), py(0.65), px(0.73), py(0.45));
+    ctx.lineTo(px(0.75), py(0.98));
+    ctx.lineTo(px(0.24), py(0.98));
+    ctx.closePath(); ctx.fill();
+    // Vệt bóng sáng sô-cô-la mượt màu ca-cao ấm #8A3F37 cong theo vòm trên-phải
+    ctx.strokeStyle = rgba('#8A3F37', 0.92); ctx.lineWidth = Math.max(4, tf.s * 0.048);
+    ctx.beginPath(); ctx.moveTo(px(0.420), py(0.145)); ctx.quadraticCurveTo(px(0.545), py(0.235), px(0.602), py(0.355)); ctx.stroke();
+    ctx.strokeStyle = rgba('#AD6259', 0.55); ctx.lineWidth = Math.max(1.8, tf.s * 0.018);
+    ctx.beginPath(); ctx.moveTo(px(0.432), py(0.155)); ctx.quadraticCurveTo(px(0.535), py(0.235), px(0.585), py(0.335)); ctx.stroke();
+    // Điểm phản quang nhỏ gọn sáng bẩy trên 2 giọt sô-cô-la
+    ctx.fillStyle = rgba('#9A5046', 0.88);
+    ctx.beginPath();
+    ctx.ellipse(px(0.515), py(0.845), Math.max(1.4, tf.s * 0.011), Math.max(2.6, tf.s * 0.042), 0.08, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px(0.345), py(0.755), Math.max(1.2, tf.s * 0.009), Math.max(2.2, tf.s * 0.030), -0.05, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
   // Viền gợi ý chỗ đặt mảnh: nét trắng lót dưới nét đứt đậm để nổi trên cả nền lẫn mảnh đã ghép.

@@ -258,13 +258,13 @@ function pentaF(step, oct) {
 ### 7.6. [ĐÃ DUYỆT CHÍNH THỨC / APPROVED] Bộ Quy Chuẩn Thiết Kế Khoảng Cách An Toàn (Ergonomic Standards) & Tối Ưu Vạt Áo Chữ U
 
 - **Nguyên nhân cần chuẩn hóa**: Màn hình điện thoại có kích thước nhỏ ($390\text{px}$), trong khi ngón tay cái có diện tích tiếp xúc lớn ($44 - 50\text{px}$). Nếu khoảng cách giữa 2 node hoặc chiều dài cạnh uốn cong quá ngắn, ngón tay sẽ che lấp toàn bộ chi tiết và gây xung đột cảm ứng.
-- **Bảng quy chuẩn khoảng cách công thái học di động**:
-  1. **Khoảng cách giữa 2 Node ($L_{node-node}$)**:
-     - Tối thiểu tuyệt đối: $0.20$ ($72\text{px}$).
-     - Khuyến nghị: $0.25 - 0.35$ ($90 - 125\text{px}$).
+- **Bảng quy chuẩn khoảng cách công thái học di động (BẮT BUỘC — cưỡng chế bởi `startgen.js` & `check.js`)**:
+  1. **Khoảng cách giữa 2 Node ở lời giải ($L_{sol-nn}$) & khởi đầu ($L_{start-nn}$)**:
+     - **BẮT BUỘC $\ge 0.20$ ($72\text{px}$)** cho **mọi cặp node** ở cả `sol` lẫn `start` (`MIN_NODE_DIST = 0.20`, `startgen.MIN_GAP = 0.20`). `check.js` thất bại (exit code `1`) nếu có bất kỳ vi phạm nào.
+     - Mức mục tiêu ưu tiên: $0.25 - 0.35$ ($90 - 125\text{px}$); chỉ dùng khoảng $[0.20, 0.25)$ ở cổ/eo mảnh khi cần giữ nguyên hình dáng đặc trưng (không ép méo hình).
      - Đảm bảo 2 chốt thêu và ghim gỗ không chạm đè vào nhau.
   2. **Chiều dài cạnh uốn cong ($L_{bendFree}$)**:
-     - Tối thiểu tuyệt đối: $0.28$ ($100\text{px}$).
+     - **BẮT BUỘC $\ge 0.28$ ($100\text{px}$)** cho mọi cạnh thuộc `bendFree` (`MIN_BEND_LEN = 0.28`). `startgen.js` không chọn cạnh $< 0.28$ và `check.js` thất bại nếu vi phạm.
      - Đoạn giữa khả dụng ($u \in [0.25, 0.75]$) phải đạt $\ge 50\text{px}$ để vừa vặn tiết diện tiếp xúc của ngón tay cái.
   3. **Nguyên tắc Topology đường cong**:
      - Với đường cong liên tục (gấu áo bo tròn, cánh hoa, tai thỏ), dùng **1 cạnh cong duy nhất uốn `solBend`**, tuyệt đối không cắm thêm node ở đỉnh đường cong.

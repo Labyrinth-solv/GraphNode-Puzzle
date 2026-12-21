@@ -1,6 +1,6 @@
 // Test mô phỏng chạy toàn bộ các màn trên bản clone Prototype/web-v2 (gồm cả kéo node và kéo dây uốn cong)
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const dir = __dirname;
+const dir = fs.existsSync(path.join(__dirname, 'web')) ? path.join(__dirname, 'web') : __dirname;
 const texts = new Set();
 const ctxProxy = new Proxy({}, {
   get: (t, k) => {
@@ -100,7 +100,7 @@ function cen(li) {
 }
 
 function reward(p) {
-  const homes = p.levels.length === 3 ? [[78, 704], [195, 704], [312, 704]] : p.levels.length === 1 ? [[195, 704]] : [[118, 704], [292, 704]];
+  const homes = p.levels.length === 4 ? [[72, 704], [154, 704], [234, 704], [314, 704]] : p.levels.length === 3 ? [[78, 704], [195, 704], [312, 704]] : p.levels.length === 1 ? [[195, 704]] : [[118, 704], [292, 704]];
   p.levels.forEach((li, k) => {
     const c = cen(li), pl = p.place[li];
     const sc = pl[2] || 250, tx = pl[0] + c[0] * sc, ty = pl[1] + c[1] * sc;
@@ -109,7 +109,9 @@ function reward(p) {
     L.pointerup(ev(tx, ty)); step(30);
   });
   step(200);
+  // Nhấn giữ khuôn ép ~1.25s cho đủ ngưỡng 100%, rồi thả tay để bốc khói & lộ hình
   L.pointerdown(ev(195, 400));
+  step(80);
   L.pointerup(ev(195, 400));
   step(400);
 }
@@ -137,4 +139,4 @@ for (const p of P) {
     L.pointerdown(ev(195, 761)); L.pointerup(ev(195, 761)); step(70);
   }
 }
-console.log('🎉 Toàn bộ ' + P.length + ' sản phẩm (Kem, Cardigan, Trái tim gấp, Bé thỏ, Chậu hoa) chạy mượt mà với cơ chế Kéo Dây Uốn Cong!');
+console.log('🎉 Toàn bộ ' + P.length + ' sản phẩm (Kem, Cupcake, Vịt vàng, Nấm đỏ, Hạt dẻ, Hướng dương, Bonsai, Dâu tây sô-cô-la, Mèo trong hộp, Cáo nhỏ quấn khăn, Cún trong giỏ) chạy mượt mà với cơ chế Kéo Dây Uốn Cong!');
